@@ -1,1 +1,15 @@
-{"name":"Franchise","short_name":"Franchise","start_url":"./","display":"standalone","scope":"./","theme_color":"#0b0d10","background_color":"#0b0d10","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Franchise",
+  "short_name": "Franchise",
+  "description": "Own the market. Build your dynasty.",
+  "lang": "en-US",
+  "id": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "scope": "./",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "icons": [
+    {"src":"icon.png?v=1.1","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
