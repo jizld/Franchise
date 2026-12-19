@@ -10,6 +10,6 @@
   "theme_color": "#000000",
   "background_color": "#000000",
   "icons": [
-    {"src":"icon.png?v=1.1","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {"src":"icon.png?v=1.2","sizes":"512x512","type":"image/png","purpose":"any maskable"}
   ]
 }
