@@ -1062,7 +1062,7 @@ footer .version:before{content:'';width:6px;height:6px;background:var(--lime);bo
  <div class="launch-lockup">
   <div class="launch-art"></div>
   <div class="loading"><i></i></div>
-  <div class="release">VERSION 1.2</div>
+  <div class="release">VERSION 1.2.1</div>
  </div>
 </div>
 <script>
@@ -1874,11 +1874,13 @@ function portfolio(){
 function ledger(n){
  return g.events.filter(x=>x.n===n).reverse().map(x=>`<button class="row activity" onclick="detail(${x.i})">${person(x.i,pretty(x.day)+' · '+plain(x.shares)+' shares at '+usd(x.price),true)}<strong class="${x.side==='buy'?'lime':'purple'}">${x.side==='buy'?'Bought':'Sold'} ${compact(x.amount)}</strong></button>`).join('')||empty('No trades yet')
 }
+let matchupWeek=null;
+function allMatchups(){const w=matchupWeek??week(g),report=g.report[w-1],pairs=report?report.map(m=>[m.a,m.b]):schedule(g,w);return `<div class="inner"><label>Week<select onchange="matchupWeek=+this.value;refresh()">${Array.from({length:g.total},(_,k)=>`<option value="${k+1}" ${w===k+1?'selected':''}>Week ${k+1}</option>`).join('')}</select></label>${pairs.map(([a,b],k)=>`<div class="panel inner">${[a,b].map((n,j)=>`<button class="row activity" onclick="teamInfo(${n})">${E(g.teams[n].name)}<b>${report?pct(j?report[k].y:report[k].x):w===week(g)?pct(weekly(g,g.teams[n])):'—'}</b></button>`).join('')}</div>`).join('')||'<p>Matchups to be determined.</p>'}</div>`;}
 function standings(){
  const ranks=rank(g)
  return `<section class="panel tablecard">
- <div class="row cardheading wrap">${segments(['Standings','Schedule','Scores'],sub,'leagueTab')}<button class="link" onclick="matchup()">View matchup</button></div>
- ${sub==='Standings'?`<div class="standing tablehead"><span>Rank</span><span>Franchise</span><span>W–L–T</span><span>Week</span><span>Portfolio</span></div>${ranks.map((i,j)=>{const t=g.teams[i];return `<button class="standing datarow ${i===self?'selected':''}" onclick="teamInfo(${i})"><span>${j+1}</span><span class="identity">${emblem(t.logo,40)}<span><b>${E(t.name)}</b><small>${i===self?'You':role(g,i)} ${i===opp?' · Opponent':''}</small></span></span><span>${t.w}–${t.l}–${t.d}</span>${trend(weekly(g,t))}<span>${compact(value(g,t))}</span></button>`}).join('')}`:sub==='Schedule'?Array.from({length:g.total},(_,k)=>{
+ <div class="row cardheading wrap">${segments(['Standings','Matchups','Schedule','Scores'],sub,'leagueTab')}<button class="link" onclick="matchup()">View matchup</button></div>
+ ${sub==='Matchups'?allMatchups():sub==='Standings'?`<div class="standing tablehead"><span>Rank</span><span>Franchise</span><span>W–L–T</span><span>Week</span><span>Portfolio</span></div>${ranks.map((i,j)=>{const t=g.teams[i];return `<button class="standing datarow ${i===self?'selected':''}" onclick="teamInfo(${i})"><span>${j+1}</span><span class="identity">${emblem(t.logo,40)}<span><b>${E(t.name)}</b><small>${i===self?'You':role(g,i)} ${i===opp?' · Opponent':''}</small></span></span><span>${t.w}–${t.l}–${t.d}</span>${trend(weekly(g,t))}<span>${compact(value(g,t))}</span></button>`}).join('')}`:sub==='Schedule'?Array.from({length:g.total},(_,k)=>{
   let i=schedule(g,k+1).find(p=>p.includes(self))?.find(n=>n!==self),r=g.report[k]?.find(m=>m.a===self||m.b===self)
   return `<div class="row gameLine"><small>${k<14?'Week '+(k+1):k===14?'Playoffs':'Finals'}</small><span class="identity">${i===undefined?'To be decided':emblem(g.teams[i].logo,33)+E(g.teams[i].name)}</span><strong class="${r?r.win===self?'pos':r.win===-1?'muted':'neg':''}">${r?r.win===self?'Win':r.win<0?'Tie':'Loss':k+1===week(g)?'In play':'—'}</strong></div>`}).join(''):
  g.report.map((ms,k)=>`<div class="inner"><h3>Week ${k+1}</h3>${ms.map(m=>`<div class="row pair"><span>${E(g.teams[m.a].name)} ${trend(m.x)}</span><span>${E(g.teams[m.b].name)} ${trend(m.y)}</span></div>`).join('')}</div>`).reverse().join('')||empty('No completed weeks','Finish the week to see results.')}
@@ -1998,14 +2000,14 @@ function refresh(){
  const notice=!storageOK?'<div class="notice">Browser storage is unavailable. Export your league from Profile before leaving.</div>':''
  const need=Math.max(0,5-owned(me).length)
  const guide=!finished(g)&&((!g.day||need||g.auction||g.humans===2)&&view!=='League'||view==='Market')?`<div class="guide row"><div class="identity">${emblem(me.logo,42)}<span><b>${E(me.name)} · ${compact(me.cash)} cash</b><small>${g.auction?'Bid against other managers. Winning bids buy shares.':need?`Pick ${need} more athlete${need>1?'s':''} to start the day.`:`${owned(me).length} of ${maxPlayers(g)} holdings · ${compact(value(g,me))} total`}</small></span></div>${need&&!g.auction?'<button class="soft" onclick="autofill()">Quick picks</button>':'<button class="link" onclick="guide()">Rules</button>'}</div>`:''
- app.innerHTML=notice+(view==='Live'?scores.page():intro+guide+({Overview:dashboard,Market:market,Portfolio:portfolio,League:standings})[view]())+`<footer><span>${view==='Live'?'Franchise':g.feed?'Final scores · Model estimates':'Simulated stats & rosters'} · Virtual money</span><button onclick="guide()">How to play</button><button onclick="createForm()">New league</button><button class="version" aria-label="Franchise version 1.2" onclick="profile()">v1.2</button></footer>`
+ app.innerHTML=notice+(view==='Live'?scores.page():intro+`<p class="muted" id="market-status">${E(scores.marketStatus())}</p>`+guide+({Overview:dashboard,Market:market,Portfolio:portfolio,League:standings})[view]())+`<footer><span>${view==='Live'?'Franchise':g.feed?'Final scores · Model estimates':'Simulated stats & rosters'} · Virtual money</span><button onclick="guide()">How to play</button><button onclick="createForm()">New league</button><button class="version" aria-label="Franchise version 1.2.1" onclick="profile()">v1.2.1</button></footer>`
  if(view==='Market')marketList()
  if(view==='Live')scores.run()
 }
 function changeMovers(s){mover=s;refresh()}
 function changePeriod(s){period=s;refresh()}
 function portfolioTab(s){tab=s;refresh()}
-function leagueTab(s){sub=s;refresh()}
+function leagueTab(s){sub=s;matchupWeek=null;refresh()}
 function filterMarket(s){group=s;refresh()}
 function watch(i,detailPage=false){
  me.watch=me.watch.includes(i)?me.watch.filter(id=>id!==i):[...me.watch,i]
@@ -2075,9 +2077,9 @@ function detail(i,results=false){
  show('Athlete stock',`<div class="pane">
  <div class="row bigidentity">${person(i,p.team+' · '+p.pos+' · '+nextPlay(g,i))}<button class="circle ${w?'lime':''}" aria-label="Toggle watchlist" aria-pressed="${w}" onclick="watch(${i},true)">${icon('star',20,w)}</button></div>
  <div class="inlineprice"><strong>${usd(mark)}</strong>${trend(lastReturn(g,i))}<small>${g.day?'Daily change':'Opening price'}</small></div>
- <div id="live-athlete">${scores.athleteCard(i)}</div>
+ <div id="live-athlete">${scores.athleteCard(i)}</div><p id="next-opponent" class="muted">Checking upcoming opponent…</p>${insight(i)}<button class="soft" onclick="compareAthlete(${i})">Compare athlete</button>
  ${lastClose(i)}
- ${s.games.length?priceGraph(i):'<p class="muted">Price history begins after the first game.</p>'}
+ ${s.games.length?`<div id="athlete-chart">${rangeChart(i,'1M')}</div>`:'<p class="muted">Price history begins after the first game.</p>'}
  <div class="statgrid">${stat('Fair value',usd(fair(g,i)))}${stat('Model upside',trend(net(fair(g,i),mark)))}${stat('Next target',plain(target(g,i)))}${stat('Volatility',vol===null?'—':vol.toFixed(2)+'%')}</div>
  ${h?`<h3>Your investment</h3>${pair('Value',money(v))}${pair('Shares',plain(h.shares))}${pair('Average cost',usd(h.cost/h.shares))}${pair('Open return',trend(net(v,h.cost)))}`:''}
  <div class="row pair"><span>Opening price</span><b>${usd(p.ipo)}</b></div>
@@ -2085,11 +2087,17 @@ function detail(i,results=false){
  <div class="dialogactions">${finished(g)?'<strong>Season finished</strong>':who>=0&&who!==self?`<button class="soft wide" onclick="teamInfo(${who})">${emblem(g.teams[who].logo,29)}Owned by ${E(g.teams[who].name)}</button>`:
  `${h&&!g.auction?`<button class="danger" onclick="ticket(${i},'sell')">Sell shares</button>`:''}
  ${g.auction&&h?'<span>Won in the draft</span>':`<button class="primary" onclick="ticket(${i},'buy')">${g.auction?'Place bid':h?'Buy more':'Buy shares'}</button>`}`}</div>`,'stockdialog')
+ scores.upcoming(i,$('#next-opponent'),g);
  if(results){
   const title=$('#dialog-title')
   title.innerHTML='<button class="backclose" onclick="inbox()">Back to results</button>'
  }
 }
+function rangeChart(i,r){const a=g.stocks[i].prices,n=({'1D':1,'1W':7,'1M':30,'3M':90,'YTD':g.feedStart?Math.min(g.day,Math.max(0,Math.floor((Date.parse(scores.activeDate())-Date.parse(scores.activeDate().slice(0,4)+'-01-01'))/86400000))):g.day,'ALL':g.day})[r],start=Math.max(0,g.day-n),v=a.slice(start);return segments(['1D','1W','1M','3M','YTD','ALL'],r,'athleteRange','scroll')+graph([{vals:piece(v,start),color:v.at(-1)>=v[0]?colors[0]:'#ff687e'}],v=>usd(v),['Start','Latest'],{day:x=>x?pretty(x-1):'Opening',label:'Price history'})+`<p class="muted">Period return ${pct(net(v.at(-1),v[0]))}${r==='YTD'&&!g.feedStart?' · simulated season to date':''}</p>`;}
+function athleteRange(r){$('#athlete-chart').innerHTML=rangeChart(selection,r);}
+function insight(i){const h=g.stocks[i].games.slice(-10),a=h.map(x=>x.ret),avg=a.length?mean(a):0,vol=a.length?Math.sqrt(mean(a.map(x=>(x-avg)**2))):0;return `<div class="statgrid">${stat('Franchise Intelligence',h.length<3?'Insufficient history':avg>1?'Breakout':avg< -1?'Declining':vol<2?'Consistent':'Volatile')}${stat('Model valuation',fair(g,i)>price(g,i)*1.1?'Potentially undervalued':'Near or above model estimate')}</div>`;}
+function compareAthlete(i){show('Compare athletes',`<div class="pane"><label>Compare with<select id="compare-choice" onchange="compareRows(${i},+this.value)">${athletes.filter(p=>p.id!==i).map(p=>`<option value="${p.id}">${E(p.name)}</option>`).join('')}</select></label><div id="compare-rows"></div><button class="soft" onclick="detail(${i})">Back to athlete</button></div>`);compareRows(i,+$('#compare-choice').value);}
+function compareRows(i,j){$('#compare-rows').innerHTML=[i,j].map(k=>`<div class="panel inner">${person(k)}${pair('Price',usd(price(g,k)))}${pair('Daily return',pct(lastReturn(g,k)))}${pair('All-time return',pct(quotePeriod(k)))}${pair('Target',plain(target(g,k)))}${insight(k)}</div>`).join('');}
 function ticket(i,side){
  const buy=side==='buy',max=buy?maxBuy(g,self,i):holding(g,me,i),q=price(g,i)
  let defaultAmt=buy?Math.min(Math.floor(max/1e4)/100,5):round(max/1e6)
@@ -2177,7 +2185,7 @@ function createForm(){
  <label id="friendClub" hidden>Second franchise<input name="friend" maxlength="24" value="Chicago Panthers"></label>
  <label id="feedLabel">Game results<select name="feed"><option value="sim">Simulated box scores</option><option value="live">Live NBA · final box scores</option><option value="file">Import NBA box scores</option></select></label>
  <div id="feedNotice" hidden><p>For external results, import one JSON file per day, starting on a Monday. You can also fetch NBA finals at the close.</p><button type="button" class="link" onclick="template()">Save example JSON</button></div>
- <div id="liveNotice" class="stack" hidden><label>First game date (Eastern)<input type="date" name="firstDay" value="${scores.today()}" min="2000-01-01" max="${scores.today()}"></label><p>Watch the Live tab during games. Use NBA results to fetch and confirm one day of finals at a time. Weeks run for seven days from your start date.</p></div>
+ <div id="liveNotice" class="stack" hidden><label>First game date (Eastern)<input type="date" name="firstDay" value="${scores.today()}" min="2000-01-01" max="${scores.today()}"></label><p>Watch the Live tab during games. Prices settle automatically when all games for the day are final while the app is open. NBA results remains available for manual settlement. Weeks run for seven days from your start date.</p></div>
  <p id="explain"></p><button class="primary">Create league</button></form>`)
  const form=$('#create')
  form.onchange=()=>{
@@ -2839,7 +2847,28 @@ const scores=(()=>{
   }
  }
  modal.addEventListener('close',()=>{if(!modal.open)closing?.abort()})
- return {page,enter,leave,run,openSport,pick,toggleMine,changeDate,today,weekday,valid,add,activeDate,
+ let autoBusy=false, autoStatus='Waiting for final games', autoAt=null;
+ async function autoMarket(){
+  if(autoBusy||document.hidden||!g.feedStart||g.sport!=='NBA'||g.auction||finished(g)||g.humans!==1||modal.open||owned(me).length<5)return;
+  const league=g,index=g.day,date=activeDate(); if(date>today())return;
+  autoBusy=true; const req=new AbortController();
+  try{
+   const list=await scheduleFor('NBA',date,req.signal,true);
+   if(list.some(m=>!['final','out'].includes(m.phase))) {autoStatus='Waiting for all daily finals';return;}
+   const done=list.filter(m=>m.phase==='final'); if(!done.length&&date===today())return;
+   const players=[]; await pool(done,req.signal,async m=>players.push(...finalPlayers(m,await getBox('NBA',m,req.signal,true))));
+   if(g!==league||g.day!==index||modal.open||document.hidden)return;
+   const stored=getGame(g.id); if(stored&&stored.day!==index)return;
+   const feed=parseFeed({date,players}); const next=JSON.parse(JSON.stringify(g)); advance(next,feed); next.marketUpdated=Date.now(); g=next;save();autoAt=next.marketUpdated;autoStatus='Daily finals settled';refresh();announce('NBA market updated');
+  }catch(e){autoStatus='Final stats unavailable; prices unchanged';}
+  finally{autoBusy=false;const el=$('#market-status');if(el)el.textContent=marketStatus();}
+ }
+ function marketStatus(){return g.feedStart?autoStatus+' · Last settlement: '+(g.marketUpdated?new Date(g.marketUpdated).toLocaleString():g.dates.at(-1)||'None'):'Simulation prices are separate from live scores.';}
+ async function upcoming(i,el,league){
+  const p=rosters[league.sport][i],req=new AbortController();
+  try{for(let n=0;n<8;n++){const d=add(today(),n),list=await scheduleFor(league.sport,d,req.signal);if(g!==league||!el.isConnected)return;const m=list.find(m=>m.team.some(t=>isTeam(p,t))&&['pre','live','delay'].includes(m.phase));if(m){const j=m.team.findIndex(t=>isTeam(p,t));el.textContent=(j===0?'at ':'vs ')+m.team[1-j].code+' · '+dateText(d)+' · '+m.status;return;}}el.textContent='No upcoming game found in next 8 days';}catch{if(el.isConnected)el.textContent='Schedule unavailable';}
+ }
+ return {autoMarket,marketStatus,upcoming,page,enter,leave,run,openSport,pick,toggleMine,changeDate,today,weekday,valid,add,activeDate,
   side:n=>{mode=['all',0,1][n]??'all';render()},shift:n=>changeDate(add(day,n)),closeMenu,athleteCard}
 })()
 
@@ -2849,8 +2878,7 @@ if(!g){g=practice();save()}
 if(g.day>0)readDay=-1
 window.addEventListener('storage',e=>{if(e.key===key+'.'+g.id){const latest=getGame(g.id);if(latest){g=latest;modal.close();refresh();announce('Updated from another tab')}}})
 refresh()
-
-
+setInterval(()=>scores.autoMarket(),60000);setTimeout(()=>scores.autoMarket(),1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)scores.autoMarket()});
 
 </script>
 </body>
