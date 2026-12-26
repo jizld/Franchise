@@ -1588,13 +1588,46 @@ dialog.onlineSheet17{width:min(520px,100%);max-width:100%;background:#101513}
 @media(max-width:540px){dialog.onlineSheet17{min-height:min(76dvh,680px);margin:auto auto 0;border-radius:20px 20px 0 0}}
 @media(max-width:370px){.o17 .o17nav button{font-size:.71rem}.o17hero,.o17 .o17duel{padding:12px}.o17 .o17pair button{font-size:.79rem}.o17 .o17side small{font-size:.69rem}.o17stats b{font-size:.82rem}.o17 .o17item{gap:7px}.o17 .o17result{font-size:.76rem}}
 
+</style><style>.help182{display:flex;justify-content:flex-end;margin:8px 0 2px}
+.help182 button,.onlineSheet17 .dialogbar .link{font-size:.84rem;color:var(--lime);min-height:36px;white-space:nowrap}
+.onlineSheet17 .dialogbar{flex-wrap:wrap;gap:8px}
+.onlineSheet17 .dialogbar h2{flex:1;min-width:90px}
+#rules182{overflow:auto;overscroll-behavior:contain;max-height:88dvh}
+#rules182 .dialogbar{background:#101513;border-bottom:1px solid #25352c}
+#rules182 .body182{padding:16px 18px 24px;font-size:.95rem;line-height:1.5}
+#rules182 section{padding:17px;background:linear-gradient(140deg,#123224,#111c17);border:1px solid #29553e;border-radius:18px;margin-bottom:10px}
+#rules182 small,#rules182 li::marker,#rules182 summary:after{color:var(--lime);font-weight:700;letter-spacing:.06em}
+#rules182 h3{font-size:1.28rem;line-height:1.2;margin:9px 0}
+#rules182 p,#rules182 li{color:#c6d5cc;margin:9px 0;line-height:1.5}
+#rules182 b{color:#fff}
+#rules182 ol{padding-left:22px;margin-bottom:0}
+#rules182 details{border-bottom:1px solid #29352e;padding:0 2px}
+#rules182 summary{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:600;cursor:pointer;padding:14px 0;list-style:none}
+#rules182 summary::-webkit-details-marker{display:none}
+#rules182 summary:after{content:'+';font-size:1.2rem}
+#rules182 details[open] summary:after{content:'−'}
+#rules182 .primary{margin-top:20px}
+</style><style>
+body.online183 #top,body.online183 #app{display:none!important}
+#home183{padding-top:env(safe-area-inset-top);background:#000;border-bottom:1px solid var(--line)}
+#home183 .headerinner{justify-content:space-between}
+#home183 nav button{min-height:44px}
+#o17{margin:0 auto;max-width:850px;padding:18px 16px calc(110px + env(safe-area-inset-bottom));display:grid}
+#o17 .o17hero{border-radius:20px}
+#o17 .o17bar{margin:0}
+#o17 .o17room h3{font-size:1.45rem}
+#o17 .o17msg:empty{display:none}
+#o17 .o17line{display:flex}
+#o17 .o17line i{flex:1}
+#home183 .link{min-height:44px}
+@media(max-width:410px){#home183 .brand-word{width:82px}#home183 .headerinner{gap:4px}#home183 .link{font-size:.8rem}}
 </style></head>
 <body>
 <div id="launch" aria-hidden="true">
  <div class="launch-lockup">
   <div class="launch-art"></div>
   <div class="loading"><i></i></div>
-  <div class="release">VERSION <span id="app-version">1.8.1 Beta</span></div>
+  <div class="release">VERSION <span id="app-version">1.8.3 Beta</span></div>
  </div>
 </div>
 <script>
@@ -1619,6 +1652,56 @@ document.title='Franchise '+FRANCHISE_VERSION+' • Athlete exchange'
 
 <header id="top"></header>
 <main id="app"></main>
+<dialog id="rules182" aria-labelledby="rulesTitle182">
+ <div class="dialogbar row"><h2 id="rulesTitle182">How it works</h2><button autofocus class="circle" aria-label="Close guide" onclick="this.closest('dialog').close()">✕</button></div>
+ <div class="body182">
+  <section><small>FRANCHISE · QUICK START</small>
+   <h3>Beat your opponent’s weekly return.</h3>
+   <p>Start with $100M in virtual cash. Buy shares in athletes you think will beat their targets.</p>
+   <ol>
+    <li><b>Open Market.</b> Check the next game and injury status, then tap an available player.</li>
+    <li><b>Build your lineup.</b> Enter 5 to invest $5M. Confirm your purchase and aim for five players.</li>
+    <li><b>Follow the matchup.</b> Check Portfolio after games. The higher percentage return at the weekly close wins.</li>
+   </ol>
+  </section>
+  <details><summary>How do I play with a friend?</summary>
+   <p>Each manager needs a separate account and username. Open <b>Play online</b>. One person taps <b>Create</b>, chooses a sport and mode, then shares the private invite code. The other taps <b>Join by code</b> and enters it once.</p>
+   <p>The matchup starts when both managers join. To return, tap the sport at the top or open <b>My leagues</b> and select the online league by name. Each league has its own cash and players.</p>
+  </details>
+  <details><summary>Live or simulation?</summary>
+   <p><b>Live NBA and NFL</b> use real game results. Buy before tipoff or kickoff. Prices update after each verified final. Open the league to catch up on missed results. No Ready button is needed.</p>
+   <p><b>Online simulation</b> uses generated games. Both managers need at least five players. Tap <b>Mark ready</b> on Home. The day advances when both are ready. Undo Ready to trade while waiting.</p>
+   <p>The Live scoreboard lets you follow other sports without changing your league’s mode.</p>
+  </details>
+  <details><summary>How much can I buy or sell?</summary>
+   <p>Enter amounts in millions. At $100 per share, $5M buys 50,000 shares. If the price rises to $110, those shares are worth $5.5M.</p>
+   <p>A new position costs at least $1M. Hold up to 15 players. Purchases can bring one player up to 30% of your portfolio. Price gains can take you above that cap. The game reserves $1M per empty spot until you have five players.</p>
+   <p>Only one manager can own a player. Open the player from Portfolio to sell. Leave at least $1M invested or sell all to release the player. Proceeds go straight back to cash, with no fees.</p>
+  </details>
+  <details><summary>Why did my stock move?</summary>
+   <p>Each athlete has a performance target based on season and recent form. Game stats are weighted by sport. NBA scoring includes points, rebounds, assists, steals, blocks and turnovers. NFL scoring rewards yards and touchdowns and subtracts for interceptions.</p>
+   <p>Beating the target raises the price. Falling short lowers it. Even a star can drop after a team win. A bye, canceled game or missing verified stat line leaves the quote unchanged.</p>
+   <p><b>Season replay</b> models earlier prices from available game logs. The quote beside it is your league’s trading price. Earlier gains don’t count toward your return. Fair value is an estimate.</p>
+  </details>
+  <details><summary>Why can’t I buy a player?</summary>
+   <p>Choose <b>All players</b> and clear the search. <b>Taken</b> means your opponent owns the player. <b>Game locked</b> means trading is paused for that game until the final is verified.</p>
+   <p>If everyone is locked, the server may be checking schedules or catching up. Keep the matchup open or tap <b>Refresh now</b> if shown. Also check your cash, roster limit and Ready status.</p>
+   <p>Market shows the team’s next game in your local time. A scheduled game doesn’t guarantee the player will appear. Check injury updates before buying.</p>
+  </details>
+  <details><summary>How do I win the week and season?</summary>
+   <p>Portfolio value equals cash plus the current value of all shares. Your weekly return is the percentage change from the start of that week. Cash earns zero.</p>
+   <p><b>Example</b> · You go from $100M to $103M (+3%). Your friend goes from $110M to $112.2M (+2%). You win the week. A smaller loss also wins.</p>
+   <p>Returns tied to two decimal places count as a draw in the regular season. Cash and shares carry over. Each new week starts at 0%.</p>
+   <p>Simulated head-to-head lasts 14 weeks. Online live matchups run through the remaining regular season. The first matchup can be shorter. NFL weeks end Monday and NBA weeks end Sunday. A win earns two standings points and a draw earns one. Higher portfolio value breaks a tie in the standings. In an eight-team league, the top four advance to semifinals in Week 15 and the winners play for the title in Week 16.</p>
+  </details>
+  <details id="local182"><summary>Practice, local leagues and auctions</summary>
+   <p>Practice starts in Week 4 with sample holdings. Choose <b>New league</b> for a fresh start. In a local simulation, pick five players or use Quick picks before advancing. For a shared-device duel, take turns on the same device.</p>
+   <p>In an auction, choose an unowned player in Market and place a sealed bid. A higher computer bid wins. A winning bid becomes your investment at the opening price. Losing costs nothing. Win at least five players to complete your lineup.</p>
+   <p>In NBA import mode, fetch or import one complete game date and confirm it to close the day. Local leagues are saved on this device. Online matchups save automatically to your account.</p>
+  </details>
+  <button class="primary wide" onclick="this.closest('dialog').close()">Got it</button>
+ </div>
+</dialog>
 <dialog id="modal" aria-labelledby="dialog-title"></dialog>
 <div id="toast" role="status"></div>
 <input id="import" type="file" accept=".json,application/json" hidden>
@@ -2787,7 +2870,7 @@ function shortcuts14(){
  <button onclick="openActivity()">${icon('clock')} Market activity</button>
  <button onclick="inbox()">${icon('bell')} Results</button>
  <button onclick="createForm()">${icon('plus')} New league</button>
- <button onclick="guide()">${icon('info')} How to play</button>
+ <button onclick="guide()">${icon('info')} How it works</button>
  </div></div>`
 }
 function allMatchups(){
@@ -2952,7 +3035,7 @@ function announce(s){
 }
 function show(title,body,cls=''){
  modal.className=cls
- modal.innerHTML=`<div class="dialogbar row"><h2 id="dialog-title">${title}</h2><button class="circle" aria-label="Close" onclick="modal.close()">${icon('close',19)}</button></div>${body}`
+ modal.innerHTML=`<div class="dialogbar row"><h2 id="dialog-title">${title}</h2>${cls==='onlineSheet17'?'<button type="button" class="link" aria-haspopup="dialog" onclick="guide()">How it works</button>':''}<button class="circle" aria-label="Close" onclick="modal.close()">${icon('close',19)}</button></div>${body}`
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
@@ -2969,6 +3052,7 @@ function nav(name,player=null){
 }
 app.addEventListener('animationend',e=>{if(e.target===app)app.classList.remove('entering')})
 function startGame(x){
+ if(online17.here())online17.leave()
  matchupWeek=null
  g=x;save();mover='Gainers';period='1M';readDay=-1
  nav(g.day===0?'Market':'Overview')
@@ -2978,7 +3062,7 @@ function startGame(x){
 function currentText(){return finished(g)?'Final':g.auction?'Draft':`Week ${week(g)} · ${scores.weekday(g.day).slice(0,3)}<span class="suffix">${scores.weekday(g.day).slice(3)}</span>`}
 function refresh(){
  bind()
- const activeCharts=new Set(Array.from(modal.querySelectorAll('[data-chart]'),el=>+el.dataset.chart))
+ const activeCharts=new Set(Array.from(document.querySelectorAll('#modal [data-chart],#o17 [data-chart]'),el=>+el.dataset.chart))
  for(const k of charts.keys())if(!activeCharts.has(k))charts.delete(k)
  $('#top').innerHTML=`<div class="headerinner"><button class="brand" aria-label="Franchise home" onclick="nav('Overview')"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word" aria-hidden="true"></span></button>
  <nav aria-label="Main">${['Overview','Market','Portfolio','League','Live'].map(k=>`<button class="${k===view?'here':''}" ${k===view?'aria-current="page"':''} onclick="nav('${k}')">${icon(k)}${k==='Overview'?'Home':k}</button>`).join('')}</nav>
@@ -2993,10 +3077,10 @@ function refresh(){
  const control=primary?`<button class="primary advance" onclick="prepareDay()">${action}</button>`:liveLeague(g)?scores.marketBar():`<button class="link" onclick="profile()">${icon('flask',15)} Simulation ${icon('chev',14)}</button>`
  const meta=`<div class="context14"><button class="mode14" onclick="leagueMenu()"><i class="dot14 ${liveLeague(g)?'on':''}"></i>${E(label)} · ${finished(g)?'Final':weekLabel} ${icon('down',13)}</button>${control}</div>`
  const title=view==='Overview'?'':`<div class="row title14"><h1>${view}</h1>${view==='Market'?`<button onclick="breakdown()"><small class="${liveLeague(g)?'live14':''}">${liveLeague(g)?'Live':g.demo?'Practice':g.feed?'Imports':'Sim'}</small> · ${compact(me.cash)} cash</button>`:view==='League'?'<button onclick="leagueMenu()">My leagues '+icon('down',14)+'</button>':'<button onclick="openActivity()">Market activity '+icon('chev',14)+'</button>'}</div>`
- const setup=view==='Market'&&!finished(g)&&need?`<div class="starter14"><small>${need} more for a full lineup</small>${g.auction?'<button class="link" onclick="guide()">Auction rules</button>':'<button class="link" onclick="autofill()">Quick picks</button>'}</div>`:''
+ const setup=view==='Market'&&!finished(g)&&need?`<div class="starter14"><small>${need} more for a full lineup</small>${g.auction?'<button class="link" onclick="guide(true)">Auction rules</button>':'<button class="link" onclick="autofill()">Quick picks</button>'}</div>`:''
  const extra=primary&&view!=='Overview'?`<div class="row extra14">${control}</div>`:''
- app.innerHTML=notice+(view==='Live'?scores.page():(view==='Overview'?meta:title+extra)+setup+(g.auction&&['Market','League'].includes(view)?draftBoard():'')+({Overview:dashboard,Market:market,Portfolio:portfolio,League:standings})[view]())+
- `<footer><button onclick="guide()">How to play</button><button onclick="createForm()">New league</button>${!g.feed&&!g.auction&&['NFL','NBA'].includes(g.sport)?'<button onclick="liveCopy()">Go live</button>':''}
+ app.innerHTML='<div class="help182"><button type="button" class="link" aria-haspopup="dialog" onclick="guide()">How it works</button></div>'+notice+(view==='Live'?scores.page():(view==='Overview'?meta:title+extra)+setup+(g.auction&&['Market','League'].includes(view)?draftBoard():'')+({Overview:dashboard,Market:market,Portfolio:portfolio,League:standings})[view]())+
+ `<footer><button onclick="createForm()">New league</button>${!g.feed&&!g.auction&&['NFL','NBA'].includes(g.sport)?'<button onclick="liveCopy()">Go live</button>':''}
  <button class="version" aria-label="Franchise version ${FRANCHISE_VERSION}" onclick="profile()">v${FRANCHISE_VERSION.toLowerCase()}</button></footer>`
 
 
@@ -3533,7 +3617,7 @@ function leagueMenu(){
  ${items.map((x,j)=>`<div class="row savedline"><button class="identity openleague" data-n="${j}">${ball(x.sport)}<span><b>${E(x.title)}</b><small>${liveLeague(x)?'Live ':x.feed?'Imported ':'Sim '}${x.sport} · Week ${week(x)} · ${E(x.teams[x.current].name)}</small></span>${x.id===g.id?icon('check'):''}</button>${x.id!==g.id?`<button class="tiny del" aria-label="Remove league" data-n="${j}">${icon('close',18)}</button>`:''}</div>`).join('')}
  <button class="primary wide" onclick="createForm()">${icon('plus')}New league</button>
  <button class="soft" onclick="profile()">Profile & backups</button></div>`)
- modal.querySelectorAll('.openleague').forEach(el=>el.onclick=()=>{const x=items[el.dataset.n];if(x.id===g.id)modal.close();else {const current=getGame(x.id);if(current)startGame(current);else leagueMenu()}})
+ modal.querySelectorAll('.openleague').forEach(el=>el.onclick=()=>{const x=items[el.dataset.n];if(online17.here())online17.leave();if(x.id===g.id)modal.close();else {const current=getGame(x.id);if(current)startGame(current);else leagueMenu()}})
  modal.querySelectorAll('.del').forEach(el=>el.onclick=()=>{const x=items[el.dataset.n];if(confirm('Remove '+x.title+' and its saved progress from this browser?')){leagueStore15.remove(x.id);leagueMenu()}})
 }
 function createForm(){
@@ -3888,20 +3972,22 @@ function labReport(list){
 }
 
 
-function guide(){
- show('How to play',`<div class="pane"><h3>Win the week</h3><p>Grow your portfolio by a higher percentage than your opponent over the seven days of a matchup. A smaller loss can win. Your shares and cash carry over. Only the weekly return resets.</p>
- <h3>Trade before the close</h3><p>Tap an athlete in Market. Enter an investment in millions. A $5M buy at $100 gives you 50,000 shares. One franchise owns the athlete until it sells every share. Sales return cash immediately.</p>
- <p>Buy at least $1M to open a position. Aim for 5–${maxPlayers(g)} athletes. Simulations and drafts require five. Purchases are capped at 30% per athlete. A rising stock can grow past that limit. There are no transaction fees.</p>
- <h3>${liveLeague(g)?'Live '+g.sport:g.feed?'NBA imports':'Simulated games'}</h3>
- <p>${liveLeague(g)?'Prices follow final player box scores for each game. Trading pauses for that team during play and verification. The app checks every minute while visible and catches up on return. The last final closes the day. Cash earns zero. Start with five athletes for a full lineup.':g.feed?'Fetch or import one complete NBA date at a time and confirm to close.':'Only simulation moves your prices. Go live makes a separate NBA or NFL league using your current positions.'} ${g.humans===2?liveLeague(g)?'Use Switch team to pass the device. Both portfolios update automatically.':'Both managers take a turn before results.':''}</p>
- <h3>Live stats</h3><p>The Live tab shows all sports. Changing that scoreboard does not change your league. For live pricing, choose Live when creating an NBA or NFL league. Only matched players with verified lines receive a price. A bye, a missing line or a canceled game leaves the price unchanged.</p>
- ${g.sport==='NFL'?'<p>Passing yards earn 0.04 points, passing touchdowns 4, rushing and receiving yards 0.1, rushing and receiving touchdowns 6, and interceptions −2. Each athlete has an individual target.</p>':''}
-
- <h3>What moves a price?</h3><p>Players who beat their target gain value. A result below target lowers the price. On days off, the price stays the same. Open an athlete to see the latest change and how it affected your holdings.</p>
- ${g.sport==='MLB'?'<p>Hitters, starters and relievers have different targets. Starters pitch in rotation. A reliever might sit out even when the team plays.</p>':''}
- <p>Fair value is an estimate. The share price is what you pay or receive in a trade.</p>
- <h3>Play a fresh season</h3><p>The practice league starts in Week 4 with example investments. Choose New league to begin with $100M, or play a local duel with a friend.</p><button class="primary wide" onclick="createForm()">New league</button></div>`)
+function guide(auction=false){
+ const panel=document.getElementById('rules182')
+ for(const topic of panel.querySelectorAll('details'))topic.open=false
+ panel.showModal()
+ panel.scrollTop=0
+ if(auction){
+  const local=document.getElementById('local182')
+  local.open=true
+  panel.scrollTop=local.offsetTop-panel.querySelector('.dialogbar').offsetHeight
+ }
 }
+document.getElementById('rules182').addEventListener('click',e=>{
+ if(e.target!==e.currentTarget)return
+ const r=e.target.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()
+})
 function prepareDay(){
  if(finished(g)){seasonEnd();return}
  if(liveLeague(g)&&!g.auction){if(g.humans===2)switchSeat();else scores.gameDesk();return}
@@ -5584,7 +5670,61 @@ const cloud16=(()=>{
 ;
 
 // Online play is a separate server-managed league. Never pass its state to save() or encode14().
+// Regular season boundaries in Eastern dates. NFL weeks end Monday, NBA Sunday.
+function calendar183(sport,start){
+ const season={NFL:['2026-09-08','2027-01-10'],NBA:['2026-10-19','2027-04-11']}[sport]
+ if(!season||!start||start<season[0]||start>season[1])return null
+ const first=1+Math.floor((Date.parse(start)-Date.parse(season[0]))/604800000)
+ const last=1+Math.floor((Date.parse(season[1])-Date.parse(season[0]))/604800000)
+ const ends=[]
+ for(let n=first;n<=last;n++)ends.push(1+Math.min(Math.round((Date.parse(season[1])-Date.parse(start))/86400000),n*7-1-Math.round((Date.parse(start)-Date.parse(season[0]))/86400000)))
+ return {first,ends}
+}
+
 const online17=(()=>{
+ const savedKey='franchise.activeOnline183'
+ function remember(id){
+  try{if(id)localStorage.setItem(savedKey,id);else localStorage.removeItem(savedKey)}catch{}
+ }
+ function restore(){
+  try{const id=localStorage.getItem(savedKey);if(id&&!location.hash&&!location.search.includes('code='))open(id)}catch{}
+ }
+ function leave(){
+  remember(null);stop();modal.close();refresh();window.scrollTo(0,0)
+ }
+ function chrome183(){
+  const header=document.getElementById('home183')
+  if(!header)return
+  const nav=header.querySelector('nav')
+  nav.innerHTML=room?.joined?['Home','Market','Portfolio','League'].map((name,k)=>'<button type="button" data-index="'+k+'" '+(k===tab?'class="here" aria-current="page"':'')+'>'+icon(['Overview','Market','Portfolio','League'][k])+name+'</button>').join(''):''
+  nav.hidden=!room?.joined
+  nav.style.display=room?.joined?'':'none'
+  for(const button of nav.querySelectorAll('button'))button.onclick=()=>{
+   if(pending||!room)return
+   tab=+button.dataset.index;display()
+   if(tab===1&&room.mode==='live'&&!room.ended)refreshRoom(true)
+  }
+ }
+ function planFor(r){
+  if(r.mode!=='live')return null
+  if(r.plan183)return r.plan183
+  if(!r.date)return null
+  return calendar183(r.sport,new Date(Date.parse(r.date)-r.day*86400000).toISOString().slice(0,10))
+ }
+ function period183(r){
+  const p=r.plan183,idx=Math.max(0,(r.week||weekOf(r))-1)
+  const start=p?(p.ends[idx-1]||0):idx*7
+  return {size:p?p.ends[idx]-start:7,day:r.day-start}
+ }
+ function weekLabel183(r){
+  if(r.ended)return 'Final'
+  if(r.mode!=='live')return 'Week '+weekOf(r)
+  const p=planFor(r)
+  if(p&&r.plan183)return 'Week '+(p.first+r.week-1)
+  const current=calendar183(r.sport,r.date||new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'}))
+  return current?'Week '+current.first:'Live season'
+ }
+
  const directList=()=>'<div data-online18><small>Checking online leagues…</small></div>'
  let accountEpoch=0
  async function shortcuts(el){
@@ -5601,7 +5741,7 @@ const online17=(()=>{
     const b=document.createElement('button')
     b.type='button';b.className='identity openleague18'
     b.style.cssText='flex:1;text-align:left;padding:12px 0'
-    const state=!r.joined?'Waiting for friend':r.ended?'Final':'Week '+weekOf(r)
+    const state=!r.joined?'Waiting for friend':weekLabel183(r)
     b.innerHTML=ball(r.sport)+'<span><b>'+E(r.title)+'</b><small>Online · '+E(r.sport)+' · '+mode(r)+' · '+state+'</small></span>'+icon('chev',15)
     b.onclick=()=>open(r.id)
     row.append(b);el.append(row)
@@ -5620,25 +5760,27 @@ const online17=(()=>{
  const weekOf=r=>Math.min(14,1+Math.floor(r.day/7))
  const stat=(label,val)=>`<div><small>${label}</small><b>${val}</b></div>`
  const trend=v=>`<strong class="${tone(v)}">${pct(v)}</strong>`
- const seasonDay=r=>r.ended?'Season complete':'Week '+weekOf(r)+' · Day '+(r.day%7+1)
+ const seasonDay=r=>r.ended?'Season complete':weekLabel183(r)+(r.mode==='live'&&r.date?' · '+new Date(r.date+'T12:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}):' · Day '+(r.day%7+1))
  const number=n=>Math.round(n).toLocaleString('en-US')
  const tidy=code=>code.toUpperCase().replace(/[\s-]/g,'')
  const short=name=>name.length>15?name.slice(0,14)+'…':name
  const sleepError=(msg,status=0)=>Object.assign(new Error(msg),{showUser:true,status})
- const views=['Matchup','Market','Portfolio','Standings']
+ const views=['Home','Market','Portfolio','League']
  let root,uid='',timer,runId=0,pending=false,room=null,rooms=[],page='',tab=0,filter='',scope='All players',sort='Price',limit=35,choice=0,side='buy',lastSuccess=0
- function here(){return root&&root.isConnected&&modal.open&&root===$('#o17')}
+ function here(){return root&&root.isConnected&&root===$('#o17')}
  function stop(){
+  document.getElementById('main183')?.remove()
+  document.body.classList.remove('online183')
   clearTimeout(timer);runId++;uid='';room=null;rooms=[];pending=false;root=null
  }
- modal.addEventListener('close',()=>{if(!modal.open)stop()})
+
  function signChange(id){
   accountEpoch++
   for(const el of document.querySelectorAll('[data-online18]')){
    el.replaceChildren()
    if(id)setTimeout(()=>{if(el.isConnected)shortcuts(el)},0)
   }
-  if(here()&&uid&&uid!==id){stop();modal.close();announce('Reopen online play with your current account.')}
+  if(here()&&uid&&uid!==id){leave();announce('Reopen online play with your current account.')}
  }
  const active=k=>k===runId&&here()
  async function session(){
@@ -5690,13 +5832,16 @@ const online17=(()=>{
  window.addEventListener('online',resume)
  function paint(name,body,keep=false){
   if(!here())return
-  const y=keep?modal.scrollTop:0
+  for(const chart of root.querySelectorAll('[data-chart]'))charts.delete(+chart.dataset.chart)
+  const y=keep?window.scrollY:0
   page=name
+  if(name==='game')body+='<small style="text-align:center">Franchise 1.8.3 Beta</small>'
+  if(name==='lobby'||name==='error'||name==='account')body+='<button class="soft wide" onclick="online17.leave()">Back to local leagues</button>'
   const field=keep&&document.activeElement?.id==='o17search'?document.activeElement:null
   const caret=field&&[field.selectionStart,field.selectionEnd]
   root.innerHTML=`<div role="status" aria-live="polite" class="o17msg"></div>${body}`
   if(caret&&$('#o17search')){$('#o17search').focus({preventScroll:true});$('#o17search').setSelectionRange(...caret)}
-  modal.scrollTop=y
+  chrome183();window.scrollTo(0,y)
   plan()
  }
  function promptAccount(note){
@@ -5727,6 +5872,7 @@ const online17=(()=>{
    if(!active(k))return
    const reason=e.showUser?e.message:'Couldn’t confirm the update. Reconnect and refresh before trying again.'
    if(page==='loading'||(e.status===404&&room)){
+    if(e.status===404)remember(null)
     room=null
     paint('error',`<p>${E(reason)}</p>${btn('list','Refresh leagues','primary wide')}`)
    }else if(!silent)msg(reason,true)
@@ -5738,7 +5884,13 @@ const online17=(()=>{
  }
  function open(id){
   stop()
-  show(id?'Head-to-head':'Online leagues','<div class="pane o17" id="o17"></div>','onlineSheet17')
+  modal.close()
+  scores.leave()
+  document.body.classList.add('online183')
+  const host=document.createElement('div')
+  host.id='main183'
+  host.innerHTML='<header id="home183"><div class="headerinner"><button class="brand" aria-label="My leagues" onclick="leagueMenu()"><span class="brand-mark"></span><span class="brand-word"></span></button><nav aria-label="Main"></nav><button class="link" onclick="guide()">How it works</button><button class="sportpick" onclick="leagueMenu()">Leagues ▾</button></div></header><main class="pane o17" id="o17"></main>'
+  document.body.append(host)
   root=$('#o17')
   root.addEventListener('click',click)
   root.addEventListener('input',input)
@@ -5753,16 +5905,16 @@ const online17=(()=>{
   uid=auth.user.id
   const data=await send(k,'list')
   if(!active(k))return
-  rooms=data.rooms;room=null
+  rooms=data.rooms;room=null;remember(null)
   lobby()
  }
  function lobby(){
   paint('lobby',`<div class="o17hero">
-   <span class="o17tag">Two managers · 14 weeks</span>
+   <span class="o17tag">Two managers · Weekly matchups</span>
    <h3>Head-to-head</h3><p>Start with $100M each. Trade on one market and compete for the best weekly return.</p>
    <div class="o17pair">${btn('new',icon('plus',16)+' Create','primary')}${btn('code','Join by code')}</div></div>
    <div><div class="o17row"><h3>Your leagues</h3>${btn('list',icon('sync',15)+' Refresh','link')}</div>
-   ${rooms.map((r,i)=>btn('open'+i,`${ball(r.sport)}<span class="c16label"><b>${E(r.title)}</b><small>${r.sport} · ${mode(r)} · ${!r.joined?'Waiting for friend':r.ended?'Final':'Week '+weekOf(r)}</small></span>${icon('chev',17)}`,'o17item')).join('')||'<p class="o17empty">Create a league or enter a friend’s invite code.</p>'}</div>
+   ${rooms.map((r,i)=>btn('open'+i,`${ball(r.sport)}<span class="c16label"><b>${E(r.title)}</b><small>${r.sport} · ${mode(r)} · ${!r.joined?'Waiting for friend':weekLabel183(r)}</small></span>${icon('chev',17)}`,'o17item')).join('')||'<p class="o17empty">Create a league or enter a friend’s invite code.</p>'}</div>
    <small class="o17foot">Online leagues save automatically. Your existing leagues and backups stay separate.</small>`)
  }
  function create(){
@@ -5790,7 +5942,7 @@ const online17=(()=>{
    <button class="primary wide">Join league</button>${btn('back','Back','c16sub')}</form>`)
  }
  function bar(){
-  return `<div class="o17row o17bar">${btn('list','‹ Leagues','link')}<button data-go="refresh" type="button" class="o17sync"><span id="o17sync">Synced</span>${icon('sync',14)}</button></div>`
+  return `<div class="o17row o17bar">${btn('list','Online leagues','link')}<button data-go="refresh" type="button" class="o17sync"><span id="o17sync">Synced</span>${icon('sync',14)}</button></div>`
  }
  function display(keep=false){
   const r=room
@@ -5805,12 +5957,13 @@ const online17=(()=>{
   }
   const head=`<div class="o17room"><div class="o17row"><h3>${E(r.title)}</h3><span class="o17badge">${r.sport} · ${mode(r)}</span></div>
    <small>${seasonDay(r)}${r.mode==='live'&&!r.ended?' · '+E(r.feed):''}</small></div>
-   <div class="o17nav">${views.map((v,i)=>btn('tab'+i,v,'',`aria-pressed="${tab===i}"`)).join('')}</div>`
+`
   paint('game',bar()+head+[duelView,marketView,portfolioView,standingsView][tab](),keep)
  }
  function useRoom(data,old=null){
   const entering=!old||old.id!==data.id||!old.joined
   room=data
+  remember(data.id)
   if(entering){
    tab=0;filter='';scope='All players';sort='Price';limit=35
    if(room.mode==='live')scores.injuries14(room.sport).catch(()=>{})
@@ -5876,10 +6029,10 @@ const online17=(()=>{
    `${btn('ready',r.ready[a]?'Undo ready':r.ready[b]?'Ready · advance day':'Mark ready',r.ready[a]?'soft wide':'primary wide')}<small>${r.ready[a]?'Waiting for your opponent. Undo ready to trade again.':'Both managers must be ready to simulate the day.'}</small>`}</div>`:
    `${btn('tab1','Open market','primary wide')}<small>Players lock at game time. Confirmed finals update here while either manager has the league open. Missed games catch up on return.</small>`
   const finals=r.games.slice(0,3).map(m=>`<div class="o17row o17log"><span>${E(m.clubs[0])} ${m.final[0]} · ${E(m.clubs[1])} ${m.final[1]}</span><small>Final · priced</small></div>`).join('')
-  const progress=r.ended?7:r.day%7
+  const period=period183(r),progress=r.ended?period.size:period.day
   return `<div class="o17hero o17duel"><span class="o17tag">${r.ended?'Final week':'Weekly return'}</span>
    <div class="o17versus">${sides[0]}<span>vs</span>${sides[1]}</div>
-   <div class="o17line" aria-label="${progress} days complete">${Array.from({length:7},(_,i)=>`<i class="${i<progress?'done':i===progress?'now':''}"></i>`).join('')}</div>
+   <div class="o17line" aria-label="${progress} days complete">${Array.from({length:period.size},(_,i)=>`<i class="${i<progress?'done':i===progress?'now':''}"></i>`).join('')}</div>
    ${controls}</div>
    <div class="o17stats">${stat('Your cash',compact(t.cash))}${stat('Invested',compact(t.total-t.cash))}${stat('Players',size+'/15')}</div>
    ${finals?`<div><h3>Recent finals</h3>${finals}</div>`:''}
@@ -5926,10 +6079,10 @@ const online17=(()=>{
   ${r.rank.map((n,k)=>`<div class="o17item"><small>${k+1}</small>${emblem(r.teams[n].logo,36)}<span class="c16label"><b>${E(r.teams[n].name)}</b><small>${money(r.teams[n].total)}${n===r.pos?' · You':''}</small></span><b>${r.teams[n].w}–${r.teams[n].l}–${r.teams[n].d}</b></div>`).join('')}</div>
    <div><h3>Weekly matchups</h3>
     <div class="o17result o17legend"><small>Week</small><small>You</small><small>Rival</small><small>Result</small></div>
-    ${Array.from({length:14},(_,k)=>{
+    ${Array.from({length:r.plan183?.ends.length||14},(_,k)=>{
      const m=r.report[k],now=!m&&k===r.week-1
      const a=m?[m.x,m.y]:now?r.teams.map(t=>t.change):[]
-     return `<div class="o17result ${now?'current':''}"><b>${k+1}</b>${a.length?trend(a[r.pos])+trend(a[1-r.pos]):'<span>—</span><span>—</span>'}<small>${m?(m.win<0?'Tie':m.win===r.pos?'Win':'Loss'):now?'Now':'—'}</small></div>`
+     return `<div class="o17result ${now?'current':''}"><b>${k+(r.plan183?.first||1)}</b>${a.length?trend(a[r.pos])+trend(a[1-r.pos]):'<span>—</span><span>—</span>'}<small>${m?(m.win<0?'Tie':m.win===r.pos?'Win':'Loss'):now?'Now':'—'}</small></div>`
     }).join('')}</div>
    <small>The higher weekly return wins. Returns tied to two decimals count as a draw. Season ties are broken by portfolio value, then team order.</small>`
  }
@@ -5941,7 +6094,7 @@ const online17=(()=>{
  }
  function orderView(){
   const r=room,i=choice,p=player(i),t=my(),h=t.hold[i],owner=held(i),mine=owner===r.pos
-  const lock=r.ended?'Season complete':r.ready[r.pos]?'Undo Ready in Matchup before trading.':owner!==-1&&!mine?'The other manager owns this player.':r.locks[i]
+  const lock=r.ended?'Season complete':r.ready[r.pos]?'Undo Ready in Home before trading.':owner!==-1&&!mine?'The other manager owns this player.':r.locks[i]
   if(!mine)side='buy'
   const sale=side==='sell',max=sale?Math.floor(valuation(t,i)):buyingPower(i)
   const flag=health(i)
@@ -5997,7 +6150,7 @@ const online17=(()=>{
  function click(e){
   const key=e.target.closest('button[data-go]')?.dataset.go
   if(!key||!here()||pending)return
-  if(key==='account'){stop();cloud16.open();return}
+  if(key==='account'){leave();cloud16.open();return}
   if(key==='list')return work(loadList)
   if(key==='new')return create()
   if(key==='code')return join()
@@ -6029,7 +6182,7 @@ const online17=(()=>{
   if(key==='max'){root.querySelector('[name=millions]').value=(side==='buy'?buyingPower(choice):Math.floor(valuation(my(),choice)))/1e6;return}
   if(key==='liquidate'&&confirm('Sell all shares of '+player(choice).name+'?'))move('trade',{i:choice,side:'sell',all:true},'Position sold.')
  }
- return {entry,open,signChange,directList}
+ return {entry,open,signChange,directList,leave,restore,here}
 })()
 
 
@@ -6050,6 +6203,7 @@ document.addEventListener('visibilitychange',scores.onReturn)
 window.addEventListener('online',scores.startPolling)
 window.addEventListener('pageshow',event=>{if(event.persisted)scores.startPolling()})
 void cloud16.start()
+online17.restore()
 
 </script>
 </body>
