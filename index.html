@@ -1816,13 +1816,40 @@ body.online183 #top,body.online183 #app{display:none!important}
 #o17 .leagueActivity191 .identity{min-width:0;overflow-wrap:anywhere}
 @media(min-width:821px) and (max-width:1000px){#o17 .simple14 .holding14 .spark{display:none}#o17 .simple14 .holding14{grid-template-columns:38px minmax(0,1fr) auto;gap:10px}}
 
+
+#o17 .notice192{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 8px;padding:12px 14px;margin:0 0 14px;border:1px solid #2c4436;border-radius:14px;background:#101c16;line-height:1.4}
+#o17 .notice192 b{font-size:.89rem;font-weight:630;color:#f5f9f5}
+#o17 .notice192 small{display:block;font-size:.78rem;color:#b0bfb7}
+#o17 .notice192>small{grid-column:1/-1}
+#o17 .notice192 button{font-size:.82rem;font-weight:600;min-height:41px;white-space:nowrap}
+#o17 .notice192 button[aria-pressed=true]{color:#f0f6f3}
+@media(max-width:370px){#o17 .notice192{padding:9px 10px;gap:5px}#o17 .notice192 b{font-size:.8rem}#o17 .notice192 small{font-size:.72rem}#o17 .notice192 button{font-size:.75rem}}
+
+
+.savedline .trash192,#o17 .trash192{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;color:#da989a;border-radius:12px;padding:0}
+.savedline .trash192:hover,#o17 .trash192:hover,.trash192:focus-visible{background:#301c21;color:#ffb3b7}
+.leagueRow192{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.leagueRow192:first-of-type{border-top:0}
+#o17 .leagueRow192 .o17item{flex:1;min-width:0;border:0}
+#modal.confirm192 .warning192{gap:14px}
+#modal.confirm192 .warning192 .identity{padding:12px 13px;border:1px solid var(--line);background:#14211b;border-radius:14px}
+#modal.confirm192 .identity b{font-size:1.04rem;overflow-wrap:anywhere}
+#modal.confirm192 p{font-size:.96rem;line-height:1.5;color:#e5eae7;margin:0}
+#modal.confirm192 .warning192>small,#modal.confirm192 [role=alert]{color:#ffacad;line-height:1.4;font-size:.88rem}
+.choices192{display:flex;gap:10px}
+.choices192 button{flex:1;min-height:48px;border-radius:14px;padding:8px 5px;font-weight:650;font-size:.91rem}
+.choices192 .danger192{background:#ff848a;color:#24080c;flex:1.25}
+.choices192 button[hidden]{display:none}
+.choices192 button:disabled{opacity:.65}
+
+
 </style></head>
 <body>
 <div id="launch" aria-hidden="true">
  <div class="launch-lockup">
   <div class="launch-art"></div>
   <div class="loading"><i></i></div>
-  <div class="release">VERSION <span id="app-version">1.9.1 Beta</span></div>
+  <div class="release">VERSION <span id="app-version">1.9.2 Beta</span></div>
  </div>
 </div>
 <script>
@@ -2766,6 +2793,7 @@ const plain=x=>Number(x.toFixed(2)).toLocaleString('en-US')
 const record=t=>`${t.w}–${t.l}${t.d?'–'+t.d:''}`
 const pretty=(d)=>'W'+(Math.floor(d/7)+1)+' '+scores.weekday(d).slice(0,3)
 const iconD={
+ trash192:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
  Live:'M2 12h4l3-8 5 16 3-8h5',
  chev:'m9 5 7 7-7 7',
  sync:'M20 10a8.4 8.4 0 0 0-14-4L3 9m0-5v5h5m-4 5a8.4 8.4 0 0 0 14 4l3-3m0 5v-5h-5',
@@ -3815,14 +3843,86 @@ function matchup(){
 }
 
 
+// Confirm a particular saved league, never whichever league is open at submit time.
+function trash192(x,attrs){
+ return `<button type="button" class="trash192" aria-label="Delete league ${E(x.title)}" title="Delete league" ${attrs}>${icon('trash192',19)}</button>`
+}
+function confirmLeague192(x,kind,note,remove,back=leagueMenu){
+ show('Delete league?',`<div class="pane warning192">
+  <div class="identity">${ball(x.sport)}<span><b>${E(x.title)}</b><small>${E(x.sport)} · ${E(kind)}</small></span></div>
+  <p>${E(note)}</p><small>This can’t be undone.</small>
+  <div role="alert" hidden></div>
+  <div class="choices192">
+   <button type="button" class="soft" id="cancel192">Cancel</button>
+   <button type="button" class="danger192" id="delete192">Delete league</button>
+  </div></div>`,'confirm192')
+ const cancel=modal.querySelector('#cancel192'),commit=modal.querySelector('#delete192')
+ const problem=modal.querySelector('[role=alert]'),close=modal.querySelector('.circle')
+ cancel.onclick=back
+ cancel.focus({preventScroll:true})
+ commit.onclick=async()=>{
+  if(commit.disabled||!modal.open||!commit.isConnected)return
+  commit.disabled=cancel.disabled=close.disabled=true
+  commit.textContent='Deleting…'
+  const guard=e=>{e.preventDefault();e.stopImmediatePropagation()}
+  const outside=e=>{if(e.target===modal)guard(e)}
+  modal.addEventListener('cancel',guard)
+  modal.addEventListener('click',outside,true)
+  try{await remove()}catch(err){
+   if(!commit.isConnected)return
+   problem.textContent=err.showUser?err.message:'Couldn’t confirm deletion. Refresh your leagues to check.'
+   problem.hidden=false
+   close.disabled=cancel.disabled=false
+   cancel.textContent='Back'
+   commit.hidden=true
+   cancel.focus()
+  }finally{
+   modal.removeEventListener('cancel',guard)
+   modal.removeEventListener('click',outside,true)
+  }
+ }
+}
+function switchAfterDelete192(id){
+ if(g.id!==id)return
+ const next=leagueStore15.ids().filter(k=>k!==id).map(getGame).find(Boolean)
+ g=next||practice()
+ if(next){raw14=leagueStore15.read(g.id);leagueStore15.activate(g.id);storageOK=true}
+ else save()
+ matchupWeek=null;mover='Gainers';period='1M';readDay=-1
+ nav(g.day===0?'Market':'Overview')
+ if(liveLeague(g))scores.startPolling()
+ scores.background14()
+}
+function deleteLocal192(x,only){
+ let before
+ try{before=leagueStore15.read(x.id)}catch{announce('Cannot access saved leagues.');return}
+ const note=only&&x.id==='practice'?'This removes your progress and restarts the built-in practice league.':
+  'This removes the league and its progress from this device. Cloud backups and online leagues stay saved.'
+ confirmLeague192(x,'On this device',note,()=>{
+  if(leagueStore15.read(x.id)!==before)throw Object.assign(Error('This save changed. Reopen your leagues to review it.'),{showUser:true})
+  leagueStore15.remove(x.id)
+  switchAfterDelete192(x.id)
+  leagueMenu()
+  announce('League deleted')
+ })
+}
+window.addEventListener('storage',e=>{
+ if(e.newValue!==null||!g||e.key!==key+'.'+g.id||leagueStore15.read(g.id)!==null)return
+ switchAfterDelete192(g.id)
+ announce('League deleted in another tab')
+})
+
+
 function leagueMenu(){
  const items=saved()
  show('Your leagues',`<div class="pane">${online17.directList()}${online17.entry()}<p>Saved on this device</p>
- ${items.map((x,j)=>`<div class="row savedline"><button class="identity openleague" data-n="${j}">${ball(x.sport)}<span><b>${E(x.title)}</b><small>${liveLeague(x)?'Live ':x.feed?'Imported ':'Sim '}${x.sport} · Week ${week(x)} · ${E(x.teams[x.current].name)}</small></span>${x.id===g.id?icon('check'):''}</button>${x.id!==g.id?`<button class="tiny del" aria-label="Remove league" data-n="${j}">${icon('close',18)}</button>`:''}</div>`).join('')}
+ ${items.map((x,j)=>`<div class="row savedline"><button class="identity openleague" data-n="${j}">${ball(x.sport)}<span><b>${E(x.title)}</b><small>${liveLeague(x)?'Live ':x.feed?'Imported ':'Sim '}${x.sport} · Week ${week(x)} · ${E(x.teams[x.current].name)}</small></span>${x.id===g.id?icon('check'):''}</button>${trash192(x,'data-n="'+j+'"')}
+</div>`).join('')}
  <button class="primary wide" onclick="createForm()">${icon('plus')}New league</button>
  <button class="soft" onclick="profile()">Profile & backups</button></div>`)
  modal.querySelectorAll('.openleague').forEach(el=>el.onclick=()=>{const x=items[el.dataset.n];if(online17.here())online17.leave();if(x.id===g.id)modal.close();else {const current=getGame(x.id);if(current)startGame(current);else leagueMenu()}})
- modal.querySelectorAll('.del').forEach(el=>el.onclick=()=>{const x=items[el.dataset.n];if(confirm('Remove '+x.title+' and its saved progress from this browser?')){leagueStore15.remove(x.id);leagueMenu()}})
+ modal.querySelectorAll('.trash192').forEach(el=>el.onclick=()=>deleteLocal192(items[el.dataset.n],items.length===1))
+
 }
 function createForm(){
  show('New league',`<form class="pane" id="create">${online17.entry()}<p>Start with $100M in virtual cash. Your current league stays saved.</p>
@@ -6062,6 +6162,24 @@ function makeArena191(shared){
  }
  function searchMarket(v){search=v;limit14=40;marketList()}
  function clearFilters(){position=scope14=risk14=group='All';sortBy='Value';limit14=40;dismiss();refresh()}
+
+ function toggle192(){
+  if(view!=='Market')return
+  scope14=scope14==='Available'?'All':'Available'
+  limit14=40;refresh()
+ }
+ function status192(){
+  const f=room.market192
+  if(!f||!room.joined||room.ended||g.auction||!g.feed||f.missing||!(f.saved||f.delayed||f.behind))return ''
+  const available=athletes.filter(p=>owner(g,p.id)===-1&&!tradeLock(g,p.id)).length
+  const title=f.behind?'Catching up on finals':f.delayed?'Game stats delayed':'Using saved game times'
+  const note=f.locked?'Games in progress and unverified finals stay locked.':'Prices update after verified finals.'
+  return `<div class="notice192"><div><b>${title}</b><small>${available.toLocaleString()} available · ${f.locked.toLocaleString()} game locks</small></div>
+   <button type="button" class="link" aria-pressed="${scope14==='Available'}" onclick="arena191.toggle192()">${scope14==='Available'?'Clear filter':'Available only'}</button>
+   <small>${note}</small></div>`
+ }
+
+
  function more(){limit14+=40;marketList()}
  function setWeek(w){matchupWeek=w;refresh()}
  function availability14(i){return shared.availability14(i,g.sport)}
@@ -7065,7 +7183,7 @@ function weekDetail(w,a,b){
   const setup=index===1&&room.joined&&!g.auction&&!room.ended&&need?`<div class="starter14"><small>${need} more for a full lineup</small>${!g.feed?'<button type="button" class="link" data-go="quick">Quick picks</button>':''}</div>`:''
   const activity=index===3&&sub==='Standings'&&room.trades?.length?`<details class="details14 leagueActivity191"><summary>Recent league activity ${icon('down',16)}</summary>
    ${room.trades.map(t=>`<button class="row activity trade13" onclick="arena191.detail(${t.i})">${person(t.i,E(g.teams[t.n].name)+' · '+pretty(t.day),true)}<b class="${t.side==='buy'?'lime':'purple'}">${t.side==='buy'?'Bought':'Sold'} ${compact(t.amount)}</b></button>`).join('')}</details>`:''
-  return title+setup+[dashboard,market,portfolio,standings,scores.page][index]()+activity
+  return title+(index===1?status192():'')+setup+[dashboard,market,portfolio,standings,scores.page][index]()+activity
  }
  function mount(){
   if(view==='Market')marketList()
@@ -7078,7 +7196,7 @@ function weekDetail(w,a,b){
   }
  }
  function updateLive(){scores.render();if(modal.open&&$('#amt')&&order)updateOrder();else if(modal.open&&$('#live-athlete'))renewDetail15()}
- return {bind,suspend,stop,dismiss,content,mount,updateLive,reports,nav,detail,breakdown,watch,more,searchMarket,filterMarket,filters14,clearFilters,
+ return {bind,suspend,stop,dismiss,content,mount,updateLive,reports,nav,detail,breakdown,watch,more,toggle192,searchMarket,filterMarket,filters14,clearFilters,
   setWeek,matchup,teamInfo,weekDetail,leagueTab,portfolioTab,changePeriod,compareAthlete,research15,athleteRange,ticket,submitTrade,setAmt,editOrder,
   updateOrder,nominate,keepPlaying,gameDesk,retry,scores}
 }
@@ -7441,10 +7559,15 @@ const online17=(()=>{
     const b=document.createElement('button')
     b.type='button';b.className='identity openleague18'
     b.style.cssText='flex:1;text-align:left;padding:12px 0'
-    const state=!r.joined?'Waiting for friend':weekLabel183(r)
+    const state=!r.joined?'Invite open':weekLabel183(r)
     b.innerHTML=ball(r.sport)+'<span><b>'+E(r.title)+'</b><small>Online · '+E(r.sport)+' · '+mode(r)+' · '+state+'</small></span>'+icon('chev',15)
     b.onclick=()=>open(r.id)
-    row.append(b);el.append(row)
+    row.append(b)
+    if(r.pos===0&&r.deleteStamp192){
+     row.insertAdjacentHTML('beforeend',trash192(r,''))
+     row.querySelector('.trash192').onclick=()=>askDelete192(r,true)
+    }
+    el.append(row)
    }
   }catch{if(el.isConnected&&epoch===accountEpoch)el.textContent='Online leagues unavailable. Open Play online to retry.'}
  }
@@ -7538,7 +7661,7 @@ const online17=(()=>{
    timer=setTimeout(()=>refreshRoom(true),1000)
    return
   }
-  timer=setTimeout(()=>refreshRoom(true),room.joined?(room.feed==='Catching up on finals'?2200:12000):6500)
+  timer=setTimeout(()=>refreshRoom(true),room.joined?(room.feed==='Catching up on finals'&&!room.market192?.delayed?2200:12000):6500)
  }
  function resume(){
   if(!here())return
@@ -7557,7 +7680,7 @@ const online17=(()=>{
   for(const chart of root.querySelectorAll('[data-chart]'))charts.delete(+chart.dataset.chart)
   const y=keep?window.scrollY:0
   page=name
-  if(name==='game')body+='<small style="text-align:center">Franchise 1.9.1 Beta</small>'
+  if(name==='game')body+='<small style="text-align:center">Franchise 1.9.2 Beta</small>'
   if(name==='lobby'||name==='error'||name==='account')body+='<button class="soft wide" onclick="online17.leave()">Back to local leagues</button>'
   const field=keep&&root.contains(document.activeElement)&&document.activeElement.type==='search'?document.activeElement:null
   const caret=field&&[field.selectionStart,field.selectionEnd]
@@ -7634,13 +7757,42 @@ const online17=(()=>{
   rooms=data.rooms;room=null;remember(null)
   lobby()
  }
+ function askDelete192(r,fromMenu=false){
+  if(!r||r.pos!==0||!r.deleteStamp192)return
+  const {id,rev,deleteStamp192:stamp}=r
+  const epoch=accountEpoch
+  const note=!r.joined?'This deletes the empty league and permanently cancels the invite code.':
+    'Both managers will lose this league, including both portfolios, the draft and all matchup history. Other leagues stay saved.'
+  const back=()=>{if(fromMenu)leagueMenu();else modal.close()}
+  confirmLeague192(r,(r.test?'Shared test':r.joined?'Online 1v1':'Pending invite')+' · '+mode(r),note,async()=>{
+   const auth=await session()
+   if(epoch!==accountEpoch)throw sleepError('Account changed. Reopen your leagues.')
+   const result=await request18(auth,'delete192',{id,rev,stamp,confirmId:id})
+   if(!result.removed)throw sleepError('Refresh your leagues to check this change.')
+   if(epoch!==accountEpoch)return
+   try{localStorage.removeItem('franchise.1v1.watch.'+id+'.'+r.pos)}catch{}
+   rooms=rooms.filter(v=>v.id!==id)
+   try{if(localStorage.getItem(savedKey)===id)remember(null)}catch{}
+   if(room?.id===id)open()
+   else if(fromMenu)leagueMenu()
+   else{modal.close();if(here()&&page==='lobby')lobby()}
+   announce('League deleted')
+  },back)
+ }
+ function onlineRow192(r,i){
+  const enter=btn('open'+i,`${ball(r.sport)}<span class="c16label"><b>${E(r.title)}</b><small>${r.sport} · ${mode(r)} · ${!r.joined?'Waiting for friend':weekLabel183(r)}</small></span>${icon('chev',17)}`,'o17item')
+  const bin=r.pos===0&&r.deleteStamp192?trash192(r,'data-go="trash192-'+i+'"'):''
+  return `<div class="leagueRow192">${enter}${bin}</div>`
+ }
+
  function lobby(){
   paint('lobby',`<div class="o17hero">
    <span class="o17tag">Two managers · Weekly matchups</span>
    <h3>Head-to-head</h3><p>Start with $100M each. Draft together or go straight to the market.</p>
    <div class="o17pair">${btn('new',icon('plus',16)+' Create','primary')}${btn('code','Join by code')}</div></div>
    <div><div class="o17row"><h3>Your leagues</h3>${btn('list',icon('sync',15)+' Refresh','link')}</div>
-   ${rooms.map((r,i)=>btn('open'+i,`${ball(r.sport)}<span class="c16label"><b>${E(r.title)}</b><small>${r.sport} · ${mode(r)} · ${!r.joined?'Waiting for friend':weekLabel183(r)}</small></span>${icon('chev',17)}`,'o17item')).join('')||'<p class="o17empty">Create a league or enter a friend’s invite code.</p>'}</div>
+   ${rooms.map(onlineRow192).join('')
+||'<p class="o17empty">Create a league or enter a friend’s invite code.</p>'}</div>
    <small class="o17foot">Online leagues save automatically. Your existing leagues and backups stay separate.</small>`)
  }
  function create(){
@@ -7725,14 +7877,17 @@ const online17=(()=>{
   }
   const playing=r.joined&&!drafting19(r)
   const status=playing?access184(r):''
-  const paused=playing&&tab===1&&!r.test&&stalled184(r)
-  const notice=paused?`<div class="paused191"><div><b>${r.feed?.includes('unavailable')?'Scores unavailable':'Checking games'}</b><small>Browse prices while trades are paused.</small></div>${btn('refresh','Retry','link')}${btn('test184','Keep playing','link')}</div>`:''
+  const paused=playing&&tab===1&&!r.test&&stalled184(r)&&(!r.market192||r.market192.missing)
+  const notice=paused?`<div class="paused191"><div><b>${!r.market192?'League server update needed':'Waiting for schedule'}</b><small>${r.market192?'The schedule for this date is unavailable.':'Install the 1.9.2 league function for backup game times.'}</small></div>${btn('refresh','Retry','link')}${btn('test184','Keep playing','link')}</div>`:''
   let message=''
   if(!playing&&tab===1)message=r.joined?'Browse opening prices. Choose a player to view the draft.':'Opening prices · Trading starts when your friend joins.'
   if(playing&&tab===0){
    if(r.ended)message=r.champion===r.pos?'You won the season':E(r.teams[r.champion]?.name||'Your opponent')+' won the season'
    else if(r.mode==='sim')message=count(my())<5?'Choose at least five players. Both managers mark ready to advance.':r.ready[r.pos]?'Waiting for your opponent. Undo ready to trade.':r.ready[1-r.pos]?'Your opponent is ready.':'Both managers mark ready to advance the day.'
-   else message=E(r.feed||'')
+   else if(r.market192&&!r.market192.missing&&(r.market192.saved||r.market192.delayed||r.market192.behind)){
+    const f=r.market192
+    message=(f.behind?'Waiting for finals':f.delayed?'Game stats delayed':'Using saved game times')+' · '+(r.prices.length-f.locked).toLocaleString()+' of '+r.prices.length.toLocaleString()+' unlocked'
+   }else message=E(r.feed||'')
   }
   if(playing&&tab===1&&r.ready?.[r.pos])message='Undo ready on Home to trade.'
   const extra=playing&&tab===0&&r.mode==='sim'&&count(my())<5&&!r.ended?btn('quick','Quick picks','link'):''
@@ -7911,6 +8066,7 @@ const online17=(()=>{
   if(!key||!here()||pending)return
   if(key==='account'){leave();cloud16.open();return}
   if(key==='list')return work(loadList)
+  if(key.startsWith('trash192-'))return askDelete192(rooms[+key.slice(9)])
   if(key==='new')return create()
   if(key==='code')return join()
   if(key==='back')return lobby()
@@ -7923,7 +8079,16 @@ const online17=(()=>{
    try{startSolo184(room,testPick184)}catch(e){msg(e.message,true)}
    return
   }
-  if(key==='source184'&&room.testDetails)return enter('view',{id:room.testDetails.source})
+  if(key==='source184'&&room.testDetails)return work(async k=>{
+   const id=room.testDetails.source
+   try{
+    const data=await send(k,'view',{id})
+    if(active(k))useRoom(data.room)
+   }catch(e){
+    if(e.status!==404)throw e
+    if(active(k))msg('The original league is no longer available. This test league is still playable.')
+   }
+  })
   if(key==='refresh')return refreshRoom()
   if(key==='copy'){
    const code=room.invite
