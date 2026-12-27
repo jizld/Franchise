@@ -1621,13 +1621,208 @@ body.online183 #top,body.online183 #app{display:none!important}
 #o17 .o17line i{flex:1}
 #home183 .link{min-height:44px}
 @media(max-width:410px){#home183 .brand-word{width:82px}#home183 .headerinner{gap:4px}#home183 .link{font-size:.8rem}}
+
+/* Price labels reserve their own column, even inside the online grid. */
+.gridline span{width:max-content;max-width:none;white-space:nowrap;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
+.season18{min-width:0;width:100%}
+.season18 .plot{padding-right:calc(8ch + 16px);font-size:12px}
+.season18 .gridline span{font-size:inherit;left:calc(100% + 11px);top:0;transform:translateY(-50%)}
+.o17 .season18{margin:5px 0 2px}
+.o17 .season18 h3{font-size:.96rem;font-weight:600;letter-spacing:-.015em}
+.o17 .season18 small{font-size:.76rem}
+.o17 .season18 .canvas{height:clamp(100px,16svh,165px)}
+.o17 .season18 .plot{margin:20px 0 35px}
+.o17 .test184panel{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#14261c;border:1px solid #345740;border-radius:14px;font-size:.9rem}
+.o17 .test184panel button{flex-shrink:0}
+.o17 .test184panel small{font-size:.77rem;line-height:1.4}
+.o17 .o184link{justify-self:center;font-size:.85rem}
+.o17 .pause184{gap:9px;margin:0 0 10px}
+.o17 .p184label{font-size:.75rem;line-height:1.35;color:#bccbc2}
+.o17 .p184test{color:var(--lime)}
+.o17 .p184quote{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.o17 .p184quote b{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.o17 .p184quote small{font-size:.75rem}
+@media(max-width:365px){.o17 .test184panel{flex-wrap:wrap}.o17 .pause184 .o17pair button{font-size:.8rem}.o17 .season18 .plot{padding-right:67px}}
+
+
+
+/* Franchise 1.9 – shared draft */
+#o17:has(.draft19),#o17:has(.setupForm19),#o17:has(#setup19){max-width:622px;padding-bottom:calc(env(safe-area-inset-bottom) + 38px)}
+#o17:has(.draft19){gap:10px;padding-top:8px}
+#o17 .setup19,#o17 .draft19,#o17 .spot19,#o17 #bidForm19,#o17 .seat19{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:14px}
+#o17 .setup19,#o17 .start19,#o17 .spot19{border:1px solid #2b4c38;border-radius:18px;background:linear-gradient(140deg,#16291e,#0f1915);padding:16px}
+#o17 .setup19 .intro19,#o17 .seat19>div,#o17 .win19,#o17 .athlete19,#o17 .leading19,#o17 .amount19>div,#o17 .sold19,#o17 .live19{display:flex;align-items:center;gap:9px;min-width:0}
+#o17 .setup19 .intro19{flex-wrap:wrap;gap:6px;font-size:.81rem;color:var(--lime);font-weight:660}
+#o17 .setup19 .intro19 span{color:#bccbc1;margin-left:auto}
+#o17 label.slot19{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#o17 .slot19 select{width:82px}
+#o17 .setup19 small{font-size:.78rem;color:#b7c8be}
+#o17 #local19{margin-top:-8px;color:#a3eeba}
+#o17 .setup19 input[type=datetime-local]{width:100%;max-width:100%;min-width:0;display:block;appearance:none;-webkit-appearance:none;color-scheme:dark;padding:10px;font-family:inherit;box-sizing:border-box}
+#o17 .setup19 input[type=datetime-local]::-webkit-date-and-time-value{line-height:24px;text-align:left}
+#o17 .date19{gap:5px}
+#o17 .date19 button{justify-self:start}
+#o17 .title19{gap:8px}
+#o17 .title19 h3{margin:4px 0 0;font-size:1.58rem;letter-spacing:-.055em}
+#o17 .title19 .o17tag{font-size:.66rem}
+#o17 .title19 .o17badge{border-radius:99px;padding:7px 11px;font-size:.77rem}
+#o17 .start19{display:grid;gap:4px;padding:12px 16px 16px}
+#o17 .start19 .o17row{min-height:30px}
+#o17 .start19 strong{font-size:clamp(1.9rem,9vw,2.55rem);font-weight:680;letter-spacing:-.06em;line-height:1.1;font-variant-numeric:tabular-nums}
+#o17 .start19 small{color:#bfd3c7}
+#o17 .seats19{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#o17 .seat19{padding:11px 13px;gap:9px;background:#101613;border:1px solid var(--edge);border-radius:15px}
+#o17 .seat19.ahead19{background:#12251b;border-color:#386149}
+#o17 .seat19>div{gap:6px}
+#o17 .seat19 b{display:block;white-space:nowrap;letter-spacing:-.025em;overflow:hidden;text-overflow:ellipsis;font-size:.82rem}
+#o17 .seat19 strong{font-size:1.07rem;line-height:1;letter-spacing:-.035em}
+#o17 .seat19 small{font-size:.71rem;line-height:1.15;margin-left:auto}
+#o17 .seat19 .dots19{gap:3px}
+#o17 .dots19 i{height:4px;flex:1;border-radius:10px;background:#2c3931}
+#o17 .dots19 i.got19{background:var(--lime)}
+#o17 .nav19{background:#141c18}
+#o17 .nav19 button{height:39px;font-size:.86rem}
+#o17 .nav19 button[aria-pressed=true]{background:#244331;color:#7df4ad}
+#o17 .hint19{margin:-3px 0}
+#o17 .filter19{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(110px,1fr);gap:9px;align-items:center}
+#o17 .filter19 label{display:block;position:relative;min-width:0}
+#o17 .filter19 .ico{position:absolute;left:11px;top:15px;color:#9cb0a4}
+#o17 #search19{padding-left:34px;padding-right:6px;letter-spacing:-.035em}
+#o17 #search19::placeholder{font-size:.84rem;letter-spacing:-.02em}
+#o17 .filter19 select{font-size:.86rem;padding-inline:10px}
+#o17 .legend19{padding:15px 0 5px}
+#o17 .legend19 small{font-weight:510;font-size:.73rem}
+#o17 .pool19 .o17item{gap:11px;padding:10px 0;min-height:65px}
+#o17 .pool19 .o17item .jersey,#o17 .win19 .jersey{width:34px;height:37px;flex:none}
+#o17 .pool19 .bidPrice19{font-size:.9rem;font-weight:595;letter-spacing:-.02em}
+#o17 .more19{margin-top:12px}
+#o17 .spot19{padding:18px;gap:15px;background:radial-gradient(ellipse at 80% 0,#21473177,transparent 58%),#101a15;border-color:#30553d}
+#o17 .spot19 .link{min-height:28px;font-size:.8rem}
+#o17 .athlete19{gap:13px}
+#o17 .athlete19 .jersey{width:49px;height:52px;flex:none}
+#o17 .athlete19 h3{font-size:clamp(1.22rem,5.5vw,1.5rem);font-weight:675;letter-spacing:-.038em;line-height:1.15}
+#o17 .athlete19 small{margin-top:4px;font-size:.8rem;color:#b2c1b8}
+#o17 .live19{border-block:1px solid #2a4134;justify-content:space-between;padding:15px 0}
+#o17 .live19>div:first-child{display:grid;gap:3px;min-width:0}
+#o17 .live19 strong{font-size:2.55rem;line-height:1.05;letter-spacing:-.055em;font-weight:730}
+#o17 .live19>div:first-child span{color:var(--lime);font-size:.91rem;font-weight:560}
+#o17 .clock19{--ink19:var(--lime);position:relative;display:grid;place-items:center;width:80px;height:80px;flex:none}
+#o17 .clock19.urgent19{--ink19:#ffc077}
+#o17 .clock19 svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:5px;stroke:#263a2e}
+#o17 #arc19{stroke:var(--ink19);transition:stroke-dashoffset .1s linear}
+#o17 .clock19 span{text-align:center;line-height:1;display:grid;gap:3px}
+#o17 .clock19 strong{font-size:1.84rem;line-height:1;color:var(--ink19);font-variant-numeric:tabular-nums}
+#o17 .clock19 small{font-size:.56rem;line-height:1;letter-spacing:.135em;color:var(--ink19);font-weight:680}
+#o17 #bidForm19{gap:10px}
+#o17 #bidForm19 label{font-weight:600;font-size:.88rem}
+#o17 #bidForm19 small{font-size:.76rem}
+#o17 .amount19{display:grid;grid-template-columns:46px minmax(58px,1fr) 46px 63px;gap:7px}
+#o17 .amount19>div{height:48px;background:#080f0b;border:1px solid #395846;border-radius:11px;justify-content:center;gap:0;padding:0 8px;color:#9eb6a6;font-weight:660;cursor:text}
+#o17 .amount19>div:focus-within{border-color:var(--lime);box-shadow:0 0 0 2px #44ec8a40}
+#o17 #bidAmount19{width:2.8ch;min-width:0;min-height:0;margin:0;padding:0;line-height:1.1;height:42px;outline:none;border:0;background:transparent;color:#fff;text-align:center;font-size:1.24rem;font-weight:680;appearance:textfield;-moz-appearance:textfield}
+#o17 #bidAmount19::-webkit-inner-spin-button,#o17 #bidAmount19::-webkit-outer-spin-button{appearance:none;-webkit-appearance:none}
+#o17 .amount19 button{font-size:1.3rem;font-weight:570;min-height:46px;border:1px solid #324638;border-radius:11px;background:#203127}
+#o17 .amount19 .limit19{font-size:.85rem;color:#baf5d0}
+#o17 #bid19{font-size:1.02rem;font-weight:690;min-height:50px}
+#o17 #after19{text-align:center;margin-top:-3px}
+#o17 .leading19,#o17 .sold19{border-radius:11px;background:#183725;color:#85f3af;justify-content:center;font-size:.88rem;font-weight:600;line-height:1.4;padding:12px}
+#o17 .sold19{justify-content:flex-start;font-size:.83rem;font-weight:460}
+#o17 .sold19 .ico{flex:none}
+#o17 .bids19{min-width:0}
+#o17 .bids19>div{display:flex;overflow:auto;gap:6px;padding:6px 0 2px;scrollbar-width:thin}
+#o17 .bids19 span{flex:none;font-size:.75rem;color:#c0d0c7;padding:7px 9px;background:#27342d;border-radius:8px}
+#o17 .bids19 span:first-child{background:#1e402b;color:#86f2ab}
+#o17 .bids19 b{color:#fff;margin-left:2px}
+#o17 .win19{padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+#o17 .win19 small{font-size:.76rem}
+#o17 .recap19{min-width:0}
+#o17 .recap19 summary{display:flex;gap:8px;align-items:center;padding:12px 0}
+#o17 .recap19 summary .ico:last-child{margin-left:auto}
+#o17 .foot19{text-align:center;font-size:.74rem;padding:3px 10px}
+@media(max-width:368px){
+ #o17:has(.draft19),#o17:has(#setup19){padding-inline:12px}
+ #o17 .draft19{gap:11px}
+ #o17 .spot19,#o17 .setup19{padding:12px}
+ #o17 .spot19{gap:11px}
+ #o17 .seat19{padding:9px}
+ #o17 .seat19 small{font-size:.65rem}
+ #o17 .seat19 strong{font-size:.94rem}
+ #o17 .filter19{grid-template-columns:minmax(0,1fr) 106px;gap:7px}
+ #o17 .filter19 select{font-size:.79rem;padding-inline:6px}
+ #o17 .amount19{grid-template-columns:44px minmax(58px,1fr) 44px 54px;gap:6px}
+ #o17 .athlete19 .jersey{width:40px;height:43px}
+ #o17 #bidForm19 label{font-size:.81rem}
+ #o17 .clock19{width:68px;height:68px}
+}
+@media(prefers-reduced-motion:reduce){#o17 #arc19{transition:none}}
+
+
+
+/* Same layout as the local views, with league sync and waiting/draft affordances. */
+#o17.shared191{display:block;width:100%;min-width:0;max-width:1192px;padding:6px 26px calc(100px + env(safe-area-inset-bottom))}
+#o17.shared191:has(.market14){max-width:922px}
+#o17 .header191{display:flex;align-items:center;justify-content:space-between;min-width:0;margin:4px 0 12px;gap:7px;flex-wrap:wrap}
+#o17 .header191 button{min-height:40px}
+#o17 .header191 .primary{font-size:.84rem;font-weight:650;padding:9px 15px}
+#o17 .header191 .buttons191{display:flex;gap:14px;margin-left:auto;align-items:center;min-width:0}
+#o17 .header191 .buttons191>button:last-child{color:var(--muted);font-size:.77rem;gap:6px}
+#o17 .header191 #o17sync.bad{color:#ffd395}
+#o17 .title14{margin:4px 0 14px;gap:12px}
+#o17 .title14>small{max-width:48%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#o17 .hint191,#o17 .paused191{display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4;margin:0 0 17px}
+#o17 .hint191>button{white-space:nowrap}
+#o17 .paused191{border:1px solid #574129;background:#201b15;border-radius:14px;padding:12px 14px;flex-wrap:wrap;gap:6px 14px}
+#o17 .paused191 div{flex:1 1 240px}
+#o17 .paused191 b{color:#ffd493;font-size:.91rem}
+#o17 .paused191 small{display:block;font-size:.79rem;margin-top:2px}
+#o17 .paused191 button{min-height:32px;font-size:.85rem}
+#o17 .info191{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:26px auto 16px;border-top:1px solid var(--line);padding-top:14px;gap:8px}
+#o17 .info191>*:not(.link){flex:1 1 100%}
+#o17 .info191>button.link{min-height:42px}
+#o17.shared191>.o17msg:not(:empty){background:#153828;color:#96fcc2;padding:12px;margin:8px 0;border-radius:12px;font-size:.85rem}
+#o17.shared191>.o17msg.err:not(:empty){background:#36271e;color:#ffcb96}
+#o17.shared191>small:last-child{display:block;font-size:.73rem;color:var(--muted);margin:32px auto}
+#o17.shared191>.o17:has(.test184panel){margin-bottom:15px}
+#o17 .context14 + .score-page{margin-top:0}
+#o17:has(.draft19){padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+#o17 .hint191 small{font-size:.8125rem}
+#o17 .small14{max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#o17 .listing14 i[data-lock-icon]{padding:0 0 0 3px}
+#o17 .game-rail,#o17 .box-scroll{min-width:0}
+@media(max-width:820px){
+ #o17.shared191{padding:4px 17px calc(100px + env(safe-area-inset-bottom))}
+ #o17 .header191{margin:4px 0 10px}
+ #o17 .header191 .buttons191{gap:9px}
+ #o17 .header191 .buttons191>button:last-child{min-width:31px}
+ #o17 #o17sync:not(.bad){position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+ #o17 .header191:has(.bad) .buttons191{flex-wrap:wrap}
+ #home183 nav button{min-width:0}
+ #o17 .paused191{gap:3px 15px}
+ #o17 .paused191 div{flex-basis:100%}
+}
+@media(max-width:365px){
+ #o17.shared191{padding-inline:12px}
+ #home183 .headerinner>.brand .brand-word{width:62px}
+ #home183 .headerinner>.link{font-size:.74rem}
+ #home183 .headerinner>.sportpick{font-size:.75rem;padding-inline:8px}
+ #o17 .header191 .mode14{font-size:.74rem}
+}
+
+
+#o17 .leagueActivity191{margin:18px 0}
+#o17 .leagueActivity191 summary{padding:12px 0}
+#o17 .leagueActivity191 .activity{width:100%;padding-inline:4px}
+#o17 .leagueActivity191 .activity>b{white-space:nowrap}
+#o17 .leagueActivity191 .identity{min-width:0;overflow-wrap:anywhere}
+@media(min-width:821px) and (max-width:1000px){#o17 .simple14 .holding14 .spark{display:none}#o17 .simple14 .holding14{grid-template-columns:38px minmax(0,1fr) auto;gap:10px}}
+
 </style></head>
 <body>
 <div id="launch" aria-hidden="true">
  <div class="launch-lockup">
   <div class="launch-art"></div>
   <div class="loading"><i></i></div>
-  <div class="release">VERSION <span id="app-version">1.8.3 Beta</span></div>
+  <div class="release">VERSION <span id="app-version">1.9.1 Beta</span></div>
  </div>
 </div>
 <script>
@@ -1666,7 +1861,13 @@ document.title='Franchise '+FRANCHISE_VERSION+' • Athlete exchange'
   </section>
   <details><summary>How do I play with a friend?</summary>
    <p>Each manager needs a separate account and username. Open <b>Play online</b>. One person taps <b>Create</b>, chooses a sport and mode, then shares the private invite code. The other taps <b>Join by code</b> and enters it once.</p>
-   <p>The matchup starts when both managers join. To return, tap the sport at the top or open <b>My leagues</b> and select the online league by name. Each league has its own cash and players.</p>
+   <p>The market opens when both managers join or once an optional bid draft finishes. To return, tap the sport at the top or open <b>My leagues</b> and select the online league by name. Each league has its own cash and players.</p>
+  </details>
+  <details><summary>How does a bid draft work?</summary>
+   <p>In <b>Play online → Create</b>, choose <b>Bid draft</b>. Each manager starts with $100M. The host sets 5–15 picks per manager and a start time. Your device shows local time. Bidding requires both managers to have joined.</p>
+   <p>Either manager can select an available player and open bidding at $1M or more. You bid on one player at a time. Each raise must be at least $1M higher, in whole millions. The clock restarts at 10 seconds with every accepted bid. The server must receive and accept your bid before time runs out.</p>
+   <p>At $30M the bidder wins immediately. Otherwise the highest bid at zero wins. Only the winner pays. The bid buys shares at the displayed price. Leave $1M for each remaining pick.</p>
+   <p>Once both rosters are full, trading opens. Only games starting after the final pick count for live leagues. Reopen a draft from My leagues to see the latest bids and results.</p>
   </details>
   <details><summary>Live or simulation?</summary>
    <p><b>Live NBA and NFL</b> use real game results. Buy before tipoff or kickoff. Prices update after each verified final. Open the league to catch up on missed results. No Ready button is needed.</p>
@@ -2507,6 +2708,7 @@ function advance(g,feed=null){
 }
 
 function completeDay(g){
+ if(g.solo184&&g.day===0)seedBots(g)
  delete g.simCap14
  g.day++
  if(g.day%7===0)finishWeek(g,g.day/7)
@@ -2516,7 +2718,7 @@ function completeDay(g){
    const drop=owned(t).sort((a,b)=>lastReturn(g,a)-lastReturn(g,b))[0]
    const picks=marketOrder(g,n).slice(0,8).sort((a,b)=>fair(g,b)/price(g,b)-fair(g,a)/price(g,a))
    const i=picks[0]
-   if(i!==undefined&&maxBuy(g,n,i)>=1e6){
+   if(drop!==undefined&&i!==undefined&&maxBuy(g,n,i)>=1e6){
     let out=holding(g,t,drop)
     trade(g,n,drop,out,'sell','CPU')
     let stake=Math.min(maxBuy(g,n,i),Math.max(1e6,out))
@@ -2596,9 +2798,10 @@ function ball(sport){
 const emblem=(id,s=40)=>`<i aria-hidden="true" class="crest" style="--size:${s}px;background-position:${(id%4)*100/3}% ${id<4?0:100}%"></i>`
 const palette={MIL:'008755 f5e9b5',GSW:'205cd9 ffcd34',MIN:'163b68 a3ee4d',LAL:'ffbf18 7028ac',BOS:'0c935c ffffff',DEN:'284272 ffc736',OKC:'138be3 ff8243',SAS:'575e72 e4ecfc',NYK:'2461d3 ff8626',HOU:'ce1d45 ffffff',CLE:'951344 fcc970',PHX:'6829ae ff9439',PHI:'1665c7 ff3941',DAL:'1966af c5efff',DET:'2459a2 ed4455',ORL:'146bbc eafaff',CHA:'098fa7 9044b1',TOR:'e5263f 151515',CHI:'dd2643 202020',ATL:'e83438 ffe353',MIA:'8a204d ffbe4b',GB:'196443 ffce40'}
 let g,me,them,self,opp,athletes,selection=0,view='Overview',period='1M',mover='Gainers',tab='Holdings',sub='Standings',group='All',search='',sortBy='Value',position='All',matchTab='Returns',notification=false,chartId=0
-function jersey(p){
- const [main,trim]=(palette[p.team]||['3776cf e7efff','964dc9 ffa554','db5126 ffeab0','109789 e6f5ff','475269 cfcddd'][p.id%5]).split(' ')
- const dark=main==='ffbf18',hoops=g.sport==='NBA'
+const uniforms19={"NBA":{"DET":"1d428a c8d2d0","MEM":"5d76a9 c8d2d0","OKC":"007ac1 c8d2d0","DAL":"0064b1 c8d2d0","ATL":"c8102e c8d2d0","SAC":"5a2d81 c8d2d0","PHI":"1d428a c8d2d0","BKN":"000000 c8d2d0","BOS":"008348 c8d2d0","WSH":"e31837 c8d2d0","DEN":"0e2240 c8d2d0","CHI":"ce1141 c8d2d0","MIL":"00471b c8d2d0","HOU":"ce0e2d c8d2d0","MIA":"98002e c8d2d0","POR":"e03a3e c8d2d0","NO":"0a2240 c8d2d0","SA":"000000 c8d2d0","PHX":"29127a c8d2d0","LAL":"552583 c8d2d0","IND":"0c2340 c8d2d0","TOR":"d91244 c8d2d0","CHA":"008ca8 c8d2d0","LAC":"12173f c8d2d0","CLE":"860038 c8d2d0","MIN":"266092 c8d2d0","UTAH":"4e008e c8d2d0","GS":"fdb927 c8d2d0","NY":"1d428a c8d2d0","ORL":"0150b5 c8d2d0","WAS":"e31837 c8d2d0","GSW":"fdb927 c8d2d0","SAS":"000000 c8d2d0","NYK":"1d428a c8d2d0","NOP":"0a2240 c8d2d0","UTA":"4e008e c8d2d0"},"NFL":{"DAL":"002a5c b0b7bc","PHI":"06424d 000000","ARI":"a40227 ffffff","JAX":"007487 d7a22a","NYJ":"115740 ffffff","DEN":"0a2343 fc4c02","TB":"bd1c36 3e3a35","LV":"000000 a5acaf","PIT":"000000 ffb612","GB":"204e32 ffb612","TEN":"4495d2 001532","KC":"e31837 ffb612","CAR":"0085ca 000000","CLE":"472a08 ff3c00","HOU":"021018 eb0028","MIA":"008e97 fc4c02","WSH":"5a1414 ffb612","NO":"d3bc8d 000000","CHI":"0b1c3a e64100","LAC":"0080c6 ffc20e","SF":"aa0000 b3995d","DET":"0076b6 bbbbbb","MIN":"4f2683 ffc62f","BAL":"29126f 000000","ATL":"a71930 000000","LAR":"003594 ffd100","NE":"002a5c c60c30","CIN":"fb4f14 000000","NYG":"003c7f c9243f","IND":"003b75 ffffff","BUF":"00338d d50a0a","SEA":"002a5c 69be28","WAS":"5a1414 ffb612","NOP":"d3bc8d 000000"},"NHL":{"CGY":"dd1a32 c8d2d0","NYI":"00529b c8d2d0","VAN":"003e7e c8d2d0","MIN":"124734 c8d2d0","LA":"121212 c8d2d0","SEA":"000d33 c8d2d0","PIT":"000000 c8d2d0","COL":"860038 c8d2d0","UTAH":"000000 c8d2d0","VGK":"344043 c8d2d0","CAR":"e30426 c8d2d0","DET":"e30526 c8d2d0","WPG":"002d62 c8d2d0","MTL":"c41230 c8d2d0","TOR":"003e7e c8d2d0","NSH":"fdba31 c8d2d0","SJ":"00788a c8d2d0","FLA":"e51937 c8d2d0","WSH":"d71830 c8d2d0","EDM":"00205b c8d2d0","TB":"003e7e c8d2d0","CHI":"e31937 c8d2d0","OTT":"dd1a32 c8d2d0","BUF":"00468b c8d2d0","DAL":"20864c c8d2d0","PHI":"fe5823 c8d2d0","ANA":"fc4c02 c8d2d0","NJ":"e30b2b c8d2d0","CBJ":"002d62 c8d2d0","BOS":"231f20 c8d2d0","NYR":"0056ae c8d2d0","STL":"0070b9 c8d2d0","WAS":"d71830 c8d2d0","UTA":"000000 c8d2d0"},"MLB":{"PIT":"000000 c8d2d0","DET":"0a2240 c8d2d0","LAD":"005a9c c8d2d0","NYM":"002d72 c8d2d0","SEA":"005c5c c8d2d0","TOR":"134a8e c8d2d0","KC":"004687 c8d2d0","STL":"be0a14 c8d2d0","COL":"33006f c8d2d0","MIA":"00a3e0 c8d2d0","CLE":"002b5c c8d2d0","SF":"000000 c8d2d0","TEX":"003278 c8d2d0","CHC":"0e3386 c8d2d0","ARI":"aa182c c8d2d0","HOU":"002d62 c8d2d0","MIN":"031f40 c8d2d0","BAL":"df4601 c8d2d0","LAA":"ba0021 c8d2d0","SD":"2f241d c8d2d0","CIN":"c6011f c8d2d0","CHW":"000000 c8d2d0","MIL":"13294b c8d2d0","WSH":"ab0003 c8d2d0","ATH":"003831 c8d2d0","TB":"092c5c c8d2d0","ATL":"0c2340 c8d2d0","PHI":"e81828 c8d2d0","NYY":"132448 c8d2d0","BOS":"0d2b56 c8d2d0","WAS":"ab0003 c8d2d0"}}
+function jersey(p,sport=g.sport){
+ const [main,trim]=((arguments.length>1&&uniforms19[sport]?.[p.team])||palette[p.team]||['3776cf e7efff','964dc9 ffa554','db5126 ffeab0','109789 e6f5ff','475269 cfcddd'][p.id%5]).split(' ')
+ const dark=parseInt(main.slice(0,2),16)*.299+parseInt(main.slice(2,4),16)*.587+parseInt(main.slice(4,6),16)*.114>161,hoops=sport==='NBA'
  return `<svg class="jersey" viewBox="0 0 52 54" aria-hidden="true">
  <path d="M16 3Q26 7 36 3L42 21H10Z" fill="#${trim}"/>
  <path d="M17 4Q26 12 35 4L34 14H18Z" fill="#101420"/>
@@ -2644,7 +2847,7 @@ async function fill18(el){
   el.title=label
   if(mini){el.innerHTML=sparkPath18(v);return}
   el.innerHTML='<h3>'+label+'</h3>'+graph([{vals:piece(v),color:v.at(-1)>=v[0]?colors[0]:'#ff687e'}],n=>usd(n),['Open',dates.at(-1)],{day:k=>dates[k],label})+
-   '<small>Modeled from available game logs · '+usd(v[0])+' → '+usd(v.at(-1))+' ('+pct(net(v.at(-1),v[0]))+'). League prices and returns are separate.</small>'
+   '<small>Replay estimate · '+usd(v[0])+' → '+usd(v.at(-1))+' ('+pct(net(v.at(-1),v[0]))+'). Trades use the league price above.</small>'
  }catch{el.textContent=mini?'—':'Season replay unavailable · No usable game logs.'}
 }
 const waiting18=[]
@@ -3062,13 +3265,13 @@ function startGame(x){
 function currentText(){return finished(g)?'Final':g.auction?'Draft':`Week ${week(g)} · ${scores.weekday(g.day).slice(0,3)}<span class="suffix">${scores.weekday(g.day).slice(3)}</span>`}
 function refresh(){
  bind()
- const activeCharts=new Set(Array.from(document.querySelectorAll('#modal [data-chart],#o17 [data-chart]'),el=>+el.dataset.chart))
+ const activeCharts=new Set(Array.from(document.querySelectorAll('#modal [data-chart],#o17 [data-chart],#online-player191 [data-chart]'),el=>+el.dataset.chart))
  for(const k of charts.keys())if(!activeCharts.has(k))charts.delete(k)
  $('#top').innerHTML=`<div class="headerinner"><button class="brand" aria-label="Franchise home" onclick="nav('Overview')"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word" aria-hidden="true"></span></button>
  <nav aria-label="Main">${['Overview','Market','Portfolio','League','Live'].map(k=>`<button class="${k===view?'here':''}" ${k===view?'aria-current="page"':''} onclick="nav('${k}')">${icon(k)}${k==='Overview'?'Home':k}</button>`).join('')}</nav>
  <div class="toolbar"><button class="sportpick" aria-label="Switch sport or league" onclick="leagueMenu()">${ball(g.sport)}${g.sport}${icon('down',15)}</button><button class="bell ${readDay<g.day?'unread':''}" aria-label="Game results" onclick="inbox()">${icon('bell',21)}</button><button class="profile" aria-label="Profile and settings" onclick="profile()">${E(me.name[0].toUpperCase())}</button></div></div>`
 
- const label=g.demo?'Practice':liveLeague(g)?'Live '+g.sport:g.feed?'NBA imports':'Simulation'
+ const label=g.solo184?'Solo test':g.demo?'Practice':liveLeague(g)?'Live '+g.sport:g.feed?'NBA imports':'Simulation'
  const need=Math.max(0,5-owned(me).length)
  const primary=finished(g)||g.auction||g.humans===2||g.feed&&!liveLeague(g)
  const action=finished(g)?'Recap':g.auction?'Finish draft':liveLeague(g)?'Switch team':g.humans===2&&!g.passed?'End turn':g.feed?'NBA results':'Advance day'
@@ -3084,6 +3287,7 @@ function refresh(){
  <button class="version" aria-label="Franchise version ${FRANCHISE_VERSION}" onclick="profile()">v${FRANCHISE_VERSION.toLowerCase()}</button></footer>`
 
 
+ if(finished(g)&&['Overview','Market'].includes(view))app.insertAdjacentHTML('afterbegin','<button type="button" class="primary wide" onclick="startSolo184()">Keep playing · Solo test</button>')
  if(view==='Market')marketList()
  if(view==='Live')scores.run()
  if(view==='Overview'||view==='Portfolio')scores.calendar15.refreshRows()
@@ -3628,7 +3832,7 @@ function createForm(){
  <label>Your franchise<input name="club" required maxlength="24" value="${E(me.name)}"></label>
  <label>Competition<select name="mode">
  <option value="season">8 teams · Season</option>
- <option value="draft">8 teams · Auction draft</option>
+ <option value="draft">8 teams · Solo auction</option>
  <option value="friend">2 teams · Pass & play</option>
  <option value="duel">2 teams · Solo duel</option>
  </select></label>
@@ -4807,6 +5011,7 @@ const scores=(()=>{
   return !a.risk||!!$('#risk-ack')?.checked
  }
  function showReports14(code){
+  if(online17.here())arena191.reports(code)
   if(!g||g.sport!==code)return
   if(view==='Market')marketList()
   if(view==='Overview'&&$('#flags14'))$('#flags14').innerHTML=flags14()
@@ -5288,7 +5493,7 @@ const calendar15=(()=>{
    el.textContent=calendar15.next(league.sport,p.team,Date.now())[0]
   }).catch(()=>{})
  }
- return {localToday,calendar15,autoMarket,updateTradeButtons,marketBar,report14,injuries14,availability14,marker14,info14,ticketReport14,background14,rosterText14,refreshClubs14,tradeLock,lockText,gameDesk,startPolling,onReturn,skipBlockedDay,updateLockLabels,marketStatus,upcoming,page,enter,leave,run,openSport,pick,toggleMine,changeDate,today,weekday,valid,add,activeDate,
+ return {engine191:{paths,localMidnight,localBoard,dateText,asDay,isTeam,cache,getBox,pool,validLine,nbaScore,nbaLine,when,today},localToday,calendar15,autoMarket,updateTradeButtons,marketBar,report14,injuries14,availability14,marker14,info14,ticketReport14,background14,rosterText14,refreshClubs14,tradeLock,lockText,gameDesk,startPolling,onReturn,skipBlockedDay,updateLockLabels,marketStatus,upcoming,page,enter,leave,run,openSport,pick,toggleMine,changeDate,today,weekday,valid,add,activeDate,
   side:n=>{mode=['all',0,1][n]??'all';render()},shift:n=>changeDate(add(day,n)),closeMenu,athleteCard}
 })()
 
@@ -5681,7 +5886,1501 @@ function calendar183(sport,start){
  return {first,ends}
 }
 
+
+// Start a device-only practice run at the current quotes. The original league
+// stays in its own slot. The online token and private history never enter this save.
+function startSolo184(snapshot=null,pick=null){
+ const source=snapshot||g
+ if(!snapshot&&!confirm('Play a separate simulation with your current players and cash? Your original league will stay saved.'))return
+ try{
+  const sport=source.sport
+  const pos=snapshot?source.pos:source.current
+  const teams=source.teams
+  if(!teams||!teams[pos])throw Error()
+  const x=makeGame(sport,teams.length===2?'duel':'season',newId())
+  while(leagueStore15.read(x.id)!==null||x.id===g.id)x.id=sport+'-'+newId()
+  x.title='Test · '+String(source.title).slice(0,30).replace(/[\uD800-\uDBFF]$/,'')
+  x.solo184=true
+  x.stocks.forEach((s,i)=>{
+   const p=snapshot?source.prices[i]:source.stocks[i]?.prices.at(-1)
+   if(p!==undefined)s.prices=[p]
+  })
+  const order=[pos,...teams.map((_,i)=>i).filter(i=>i!==pos)]
+  x.events=[]
+  for(const [n,t] of x.teams.entries()){
+   const old=teams[order[n]]
+   t.name=old.name;t.logo=old.logo;t.cash=old.cash
+   t.hold=JSON.parse(JSON.stringify(old.hold))
+   t.watch=Array.isArray(old.watch)?old.watch.slice():[]
+   t.open=value(x,t);t.history=[t.open];t.ticks=[[0,t.open]]
+  }
+  if(!validate(x))throw Error()
+  leagueStore15.write(x.id,encode14(x))
+  try{leagueStore15.activate(x.id)}catch(e){leagueStore15.remove(x.id);throw e}
+  startGame(x);announce('Solo test started. Your original league is saved.')
+  if(pick!==null&&x.stocks[pick])detail(pick)
+ }catch(e){
+  const text=e?.name==='QuotaExceededError'?'Storage full. Free space on this device and retry.':'Could not save a test copy. Your original league is unchanged.'
+  if(snapshot)throw Error(text)
+  alert(text)
+ }
+}
+
+
+
+// The online screens read the server's league. This copy never becomes the
+// selected solo league, enters local saves or runs a simulation on the phone.
+function makeArena191(shared){
+ const names=['Overview','Market','Portfolio','League','Live']
+ let app,g,me,them,self,opp,athletes,room,host,order,selection=0,watchKey=''
+ let search='',position='All',group='All',sortBy='Value',tab='Holdings',sub='Standings',period='1M',view='',matchupWeek=null
+ const modal=document.createElement('dialog')
+ modal.id='online-player191'
+ modal.setAttribute('aria-labelledby','title191')
+ document.body.append(modal)
+ const $=s=>modal.querySelector(s)||app?.querySelector(s)
+ const segments=(items,active,fn,cls='')=>`<div class="segments ${cls}">${items.map(x=>`<button aria-pressed="${x===active}" onclick="arena191.${fn}('${x}')">${x}</button>`).join('')}</div>`
+ const lastReturn=(x,i)=>room.change?.[i]||0
+ const rank=()=>room.rank||[0,1],weekly=(x,t)=>t.change||0,value=(x,t)=>t.total
+ const week=()=>room.week||1,finished=()=>!!room.ended
+ const start=w=>w===1?0:(room.plan183?.ends?.[w-2]??(w-1)*7)
+ const weekStart=()=>start(week()),weekNumber=w=>host.weekNumber(w-1)
+ const schedule=()=>[[0,1]],role=(x,n)=>n===self?'You':'Opponent'
+ const pretty=d=>g.feedStart?new Date(shared.add(g.feedStart,d)+'T12:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'}):'W'+weekNumber(Math.floor(d/7)+1)+' '+days[d%7].slice(0,3)
+ const tradeLock=(x,i)=>!room.joined?'Waiting for a friend':g.auction?'Bid draft':room.ended?'Season complete':room.ready?.[self]?'Undo ready on Home to trade':owner(x,i)===opp?'Owned by your opponent':room.locks?.[i]||''
+ const maxBuy=(x,n,i)=>host.buyingPower(i)
+ const nextPlay=(x,i)=>g.auction?'Draft':room.ended?'Season complete':x.feed?'Live '+x.sport:'Simulation'
+ function bind(r,controls){
+  const first=!room||r.id!==room.id||r.pos!==room.pos
+  if(first){stop();resetFields();period='1M'}
+  host=controls;app=host.root;room=r
+  self=r.pos||0;opp=1-self
+  watchKey='franchise.1v1.watch.'+r.id+'.'+self
+  let watch=[]
+  try{watch=JSON.parse(localStorage.getItem(watchKey))||[]}catch{}
+  const prices=r.prices||rosters[r.sport].slice(0,fixed14[r.sport]).map(p=>p.ipo)
+  athletes=prices.map((_,i)=>livePlayer(r.sport,i))
+  const hist=r.history191,day=r.day||0,feed=r.mode==='live'
+  const teams=(r.teams||[r.host||'You','Waiting for a friend'].map((name,logo)=>({name,logo,total:1e8,cash:1e8,open:1e8,hold:{},w:0,l:0,d:0,change:0}))).map((t,n)=>{
+   const [history,ticks]=hist?.teams?.[n]||[[1e8],[[0,1e8]]]
+   return {...t,history,ticks,watch:n===self&&Array.isArray(watch)?[...new Set(watch.filter(i=>Number.isInteger(i)&&athletes[i]))]:[]}
+  })
+  me=teams[self];them=teams[opp]
+  const stocks=prices.map(v=>({prices:Array(day+1).fill(v),games:[]}))
+  for(const [i,opening,marks] of hist?.marks||[]){
+   const st=stocks[i];let from=0,prev=opening
+   for(const [d,close,score,exp,owner,units,stats=[]] of marks){
+    st.prices.fill(prev,from,d+1)
+    st.games.push({day:d,score,exp,owner,units,stats,ret:net(close,prev)})
+    st.prices[d+1]=close
+    from=d+1;prev=close
+   }
+   st.prices.fill(prev,from)
+   st.prices[st.prices.length-1]=prices[i]
+  }
+  g={id:r.id,title:r.title,sport:r.sport,day,teams,stocks,humans:2,current:self,mode:'friend',feed,
+   total:hist?.total||r.plan183?.ends?.length||14,auction:!!host.draft,feedStart:feed&&r.date?shared.add(r.date,-day):null,
+   dates:hist?.dates||[],marketBook:(hist?.finals||[]).map(([id,day,ids,values])=>({id,day,ids,values})),
+   report:(r.report||[]).map(m=>[m]),events:hist?.events||[],full:!!hist||!day}
+ }
+ function resetFields(){
+  search='';group=position=scope14=risk14='All';sortBy='Value';limit14=40
+  tab='Holdings';sub='Standings';matchupWeek=null
+ }
+ function dismiss(){
+  if(modal.open)modal.close()
+  for(const c of modal.querySelectorAll('[data-chart]'))charts.delete(+c.dataset.chart)
+  modal.replaceChildren();order=null
+ }
+ function show(title,body,cls=''){
+  for(const c of modal.querySelectorAll('[data-chart]'))charts.delete(+c.dataset.chart)
+  modal.className=cls
+  modal.innerHTML=`<div class="dialogbar row"><h2 id="title191">${title}</h2><button type="button" class="circle" aria-label="Close" onclick="arena191.dismiss()">${icon('close',18)}</button></div>${body}`
+  if(!modal.open)modal.showModal()
+  modal.scrollTop=0
+ }
+ modal.addEventListener('click',e=>{
+  if(e.target!==modal)return
+  const b=modal.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dismiss()
+ })
+ modal.addEventListener('cancel',e=>{e.preventDefault();dismiss()})
+ function suspend(){scores.leave();view='';dismiss()}
+ function stop(){suspend();room=null;app=null;host=null}
+ function refresh(){if(host&&view)host.redraw(view!=='Live')}
+ function nav(k,i=null){if(host){dismiss();host.go(names.indexOf(k),i)}}
+ function submitTrade(e){
+  e.preventDefault()
+  updateOrder()
+  if($('#confirmOrder').disabled)return
+  const {i,side,amt,full}=order
+  if(host.busy()){$('#estimate').textContent='Syncing your league. Confirm again in a moment.';return}
+  const all=side==='sell'&&full
+  dismiss()
+  host.move('trade',{i,side,...(all?{all:true}:{amount:Math.round(amt)})},(side==='sell'?'Sold ':'Bought ')+athletes[i].name+'.')
+ }
+ function editOrder(){order.full=false;updateOrder()}
+ function watch(i,again=false){
+  const previous=me.watch
+  me.watch=previous.includes(i)?previous.filter(k=>k!==i):[...previous,i]
+  try{localStorage.setItem(watchKey,JSON.stringify(me.watch))}
+  catch{me.watch=previous;host.message('Unable to save your watchlist on this device.',true);return}
+  if(view==='Market')marketList()
+  if(view==='Live')scores.render()
+  if(again)detail(i)
+ }
+ function nominate(i){dismiss();host.nominate(i)}
+ function actions(i){
+  const n=owner(g,i),lock=tradeLock(g,i),h=me.hold[i]
+  if(!room.joined)return '<button class="soft wide" onclick="arena191.nav(\'Overview\')">Waiting for opponent · View invite</button>'
+  if(n===opp)return `<button class="soft wide" onclick="arena191.teamInfo(${n})">${emblem(them.logo,29)}Owned by ${E(them.name)}</button>`
+  if(g.auction)return h?'<strong>Won in the draft</strong>':`<button class="primary wide" onclick="arena191.nominate(${i})">${room.draft19.current||room.draft19.state==='scheduled'?'View bid draft':'Place bid'}</button>`
+  if(lock&&!room.test&&(room.ended||room.mode==='live'&&room.prices.every((_,j)=>!!room.locks?.[j])))return `<button class="soft" onclick="arena191.gameDesk()">${room.ended?'Final':'Trading paused'}</button><button class="primary" onclick="arena191.keepPlaying(${i})">Keep playing</button>`
+  if(lock)return `<button class="soft wide" onclick="arena191.gameDesk()">${E(lock)} ${icon('chev',15)}</button>`
+  return `${h?`<button class="danger" onclick="arena191.ticket(${i},'sell')">Sell shares</button>`:''}<button class="primary" onclick="arena191.ticket(${i},'buy')">${h?'Buy more':'Buy shares'}</button>`
+ }
+ function keepPlaying(i){host.test(i)}
+ function gameDesk(){
+  const r=room
+  const latest=(r.games||[]).filter(m=>m.final?.length===2).map(m=>pair(E(m.clubs.join(' vs ')),m.final.join(' – '))).join('')
+  show('Game updates',`<section class="pane"><h3>${E(r.title)} · ${r.sport}</h3><p>${E(host.status())}</p>
+   ${latest?'<h3>Recent finals</h3>'+latest:''}
+   ${!r.ended&&r.joined&&!g.auction?'<button class="soft wide" onclick="arena191.retry()">Refresh league</button>':''}
+   <button class="primary wide" onclick="arena191.nav('Overview')">League home</button></section>`)
+ }
+ function retry(){dismiss();host.retry()}
+ function reports(code){
+  if(!room||room.sport!==code||!view)return
+  if(view==='Market')marketList()
+  if(view==='Overview'&&$('#flags14'))$('#flags14').innerHTML=flags14()
+  if(view==='Live')scores.render()
+  for(const el of app.querySelectorAll('[data-health]'))el.innerHTML=scores.marker14(+el.dataset.health)
+  if(!modal.open)return
+  if($('#health14'))$('#health14').innerHTML=scores.info14(selection)
+  if($('#compare-choice'))research15.redraw()
+  if($('#amt')&&order)updateOrder()
+ }
+ function searchMarket(v){search=v;limit14=40;marketList()}
+ function clearFilters(){position=scope14=risk14=group='All';sortBy='Value';limit14=40;dismiss();refresh()}
+ function more(){limit14+=40;marketList()}
+ function setWeek(w){matchupWeek=w;refresh()}
+ function availability14(i){return shared.availability14(i,g.sport)}
+ const {dateText,today}=shared.engine191
+
+
+ const {when}=shared.engine191
+ function marker14(i){
+  const a=availability14(i)
+  return ['Not listed','Active','Checking…'].includes(a.status)?'':`<span class="signal14 ${a.tone}">${E(a.status)}</span>`
+ }
+ function info14(i,short=false){
+  const {status,tone,r,checked,fresh}=availability14(i)
+  const label=status==='Not listed'?'No injury listed':status
+  const text=status==='Not listed'?'Participation is unconfirmed.':status==='Active'?'Active roster. Playing time is unconfirmed.':
+    status==='Unknown'?'No verified availability report.':status==='Off roster'?'Outside the current team directory.':
+    status==='Checking…'?'Checking the latest report.':r?.body||''
+  const issued=r?.date?'Reported '+when(r.date):'',checkedAt=checked?'Checked '+when(checked):''
+  const date=r?.back&&r.back>=today()?'Estimated return '+dateText(r.back,true):''
+  return `<div class="availability14 ${tone}"><div class="row"><b>${E(label)}</b>${short?'':`<button type="button" class="link" onclick="arena191.scores.refreshHealth()" aria-label="Refresh availability">${icon('sync',16)}</button>`}</div>
+   ${text?`<span>${E(text)}</span>`:''}${date?`<small>${E(date)}</small>`:''}
+   ${!short?`<small>${E([issued,checkedAt].filter(Boolean).join(' · ')||'Source · ESPN') }${!fresh&&checked?' · Last check expired':''}</small>`:''}</div>`
+ }
+ function ticketReport14(i){
+  const el=$('#order-risk')
+  if(!el||!order||order.side!=='buy')return true
+  const a=availability14(i)
+  const code=JSON.stringify([i,a.status,a.r?.date,a.r?.body,a.r?.back])
+  if(el.dataset.stamp!==code){
+   el.dataset.stamp=code
+   el.innerHTML=info14(i,true)+(a.risk?`<label class="ack14"><input type="checkbox" id="risk-ack" onchange="arena191.updateOrder()">I understand this player may miss the game.</label>`:'')
+  }
+  return !a.risk||!!$('#risk-ack')?.checked
+ }
+
+ const scores=(()=>{
+  const {paths,localMidnight,localBoard,asDay,isTeam,cache,getBox,pool,validLine,nbaScore,nbaLine}=shared.engine191
+  const {valid,add,localToday}=shared
+  const isMine=i=>i!=null&&!!me.hold[i],tracked=i=>i!=null&&(isMine(i)||me.watch.includes(i))
+  const due=x=>add(x.feedStart,x.day)
+ let sport='NBA',day='',games=[],chosen='',onlyMine=false,focus=null,mode='all'
+ let incomplete=false,screenToday="",loading=false,stale=false,checked=0,badBoxes=new Set(),controller,timer,bindDay=false
+ const selected=()=>games.find(x=>x.id===chosen)
+ const hasBox=m=>m?.showScore===true
+ const targets=m=>{
+  const b=dataOf(m)
+  if(b&&hasBox(m)&&b.sides.some(side=>side.some(section=>section.rows.some(r=>tracked(r.id))||section.absent?.some(i=>tracked(i)))))return true
+  return m.team.some(t=>athletes.some(p=>tracked(p.id)&&isTeam(p,t)))
+ }
+ const watchDot=i=>sport!==g.sport||!tracked(i)?'':isMine(i)?'<i class="mine-dot" title="In your portfolio" aria-label="In your portfolio"></i>':icon('star',12,true)
+ const time=v=>new Date(v).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'})
+ const labelDay=()=>day===localToday()?'Today':day===add(localToday(),-1)?'Yesterday':day===add(localToday(),1)?'Tomorrow':dateText(day,true).split(',')[0]
+ const state=m=>m.phase==='live'&&!stale?`<span class="air"><i></i>Live</span>`:''
+ const dataOf=m=>cache.get(sport+m.id)
+ function enter(player=null){
+  sport=g.sport;day=localToday();bindDay=true;focus=Number.isInteger(player)?player:null
+  onlyMine=false;mode='all';reset()
+ }
+ function leave(){
+  clearTimeout(timer);controller?.abort();controller=null;loading=false
+ }
+ function reset(){
+  leave();games=[];chosen='';checked=0;stale=false;incomplete=false;badBoxes.clear()
+ }
+ function openSport(code){
+  if(code===sport||!Object.hasOwn(paths,code))return
+  sport=code;focus=null;onlyMine=false;mode='all';reset();refresh()
+ }
+ function changeDate(d){
+  if(!valid(d)||d<'2000-01-01'||d>'2099-12-31')return
+  day=d;bindDay=d===localToday();mode='all';reset();refresh()
+ }
+ function pick(id){
+  if(!games.some(x=>x.id===id))return
+  leave();chosen=id;focus=null;mode='all';onlyMine=false
+  run(false,false)
+ }
+ function toggleMine(v){
+  if(onlyMine===v)return
+  leave();onlyMine=v;mode='all';focus=null
+  run(false,false)
+ }
+ function page(){
+  screenToday=localToday()
+  return `<div class="score-page">
+  <div class="score-top row"><h1>Live</h1><div class="rowlabel">
+   <button class="link score-today" onclick="arena191.scores.changeDate(arena191.scores.localToday())" ${day===localToday()?'hidden':''}>Today</button>
+   ${liveLeague(g)?'<button class="link" onclick="arena191.scores.gameDesk()">Game updates</button>':''}
+   <button class="circle" id="score-refresh"  aria-label="Refresh live stats" onclick="arena191.scores.run(true)">${icon('sync',18)}</button></div></div>
+  <div class="score-tools row"><div class="score-sports" role="group" aria-label="Sport">
+   ${Object.keys(paths).map(s=>`<button aria-pressed="${s===sport}" onclick="arena191.scores.openSport('${s}')">${ball(s)}${s}</button>`).join('')}
+  </div><div class="score-date">
+   <button aria-label="Previous day" onclick="arena191.scores.shift(-1)">${icon('chev',18)}</button>
+   <label>${icon('date',17)}<b>${labelDay()}</b> · ${dateText(day)}${day.slice(0,4)!==localToday().slice(0,4)?', '+day.slice(0,4):''}<input type="date" aria-label="Game date, local time" min="2000-01-01" max="2099-12-31" value="${day}" onchange="arena191.scores.changeDate(this.value)" onclick="try{this.showPicker()}catch{}"></label>
+   <button aria-label="Next day" onclick="arena191.scores.shift(1)">${icon('chev',18)}</button>
+  </div></div>
+  <div class="score-line row"><div id="score-filters" class="score-filters"></div><small role="status" id="score-fresh"></small></div>
+  <div id="score-warning"></div><div id="score-main"></div>
+  <div class="score-credit"><small>Scores and box scores from ESPN. Dates and start times use your device’s time zone. Live games refresh about every 30 seconds. Feeds can be delayed.</small>
+  <small>${liveLeague(g)?'Your '+g.sport+' market prices each verified final separately.':g.feed?'League pricing starts after the invitation and draft are complete.':'Live stats are for viewing. Your league uses simulated results.'}</small></div></div>`
+ }
+ function card(m){
+  return `<button class="game-tile ${m.showScore?"":"pregame-tile"}" data-key="game-${m.id}" aria-pressed="${!onlyMine&&chosen===m.id}" onclick="arena191.scores.pick('${m.id}')">
+  <span class="row tile-heading">${state(m)}<span>${E(m.status)}</span>${sport===g.sport&&liveLeague(g)&&knownGame(g,m.id)?'<span class="pos">· Settled</span>':''}${sport===g.sport&&targets(m)?'<i class="track-star">'+icon('star',12,true)+'</i>':''}</span>
+  ${m.team.map((t,i)=>`<span class="team-line"><i style="--tc:#${t.color}"></i><b>${E(t.code)}</b><small>${E(t.name)}</small><strong>${m.showScore?t.score??'–':i?'Home':'Away'}</strong></span>`).join('')}</button>`
+ }
+ function periods(m){
+  const size=Math.max(...m.team.map(t=>t.periods.length))
+  if(size===0||!m.showScore)return ''
+  const normal={NBA:4,MLB:9,NFL:4,NHL:3}[sport]
+  const head=Array.from({length:Math.max(size,normal)},(_,i)=>i<normal||sport==='MLB'?i+1:sport==='NHL'&&i===4?'SO':i===normal?'OT':(i-normal+1)+'OT')
+  return `<div class="score-scroll" data-scroll="periods"><table class="periods"><thead><tr><th scope="col">Team</th>${head.map(x=>'<th scope="col">'+x+'</th>').join('')}<th scope="col">${sport==='MLB'?'R':'Total'}</th></tr></thead><tbody>
+  ${m.team.map(t=>`<tr><th scope="row">${E(t.code)}</th>${head.map((x,i)=>'<td>'+(t.periods[i]??'–')+'</td>').join('')}<td>${t.score??'–'}</td></tr>`).join('')}</tbody></table></div>`
+ }
+ function matchupHead(m){
+  const [a,b]=m.team
+  const side=t=>`<div class="score-club"><b><i style="--tc:#${t.color}"></i>${E(t.code)}</b><span>${E(t.name)}</span>${!m.showScore&&t.record?'<small>'+E(t.record)+'</small>':''}</div>`
+  return `<div class="score-hero">
+  <div class="game-kicker">${state(m)}${E(m.status)}${sport===g.sport&&liveLeague(g)&&knownGame(g,m.id)?' · Prices posted':''}${stale?' · Last known':''}</div>
+  <div class="score-match">${side(a)}<div class="score-numbers">${m.showScore?`<strong>${a.score??'–'}</strong><span>–</span><strong>${b.score??'–'}</strong>`:'<span>at</span>'}</div>${side(b)}</div>
+  ${m.venue?`<small class="score-venue">${E(m.venue)}</small>`:''}</div>${periods(m)}`
+ }
+ function playerName(r){
+  const market=sport===g.sport&&r.id!=null&&!!athletes[r.id]
+  const text=`${watchDot(r.id)}${E(r.name)}`
+  return market?`<button class="ath-link" data-key="ath-${r.id}" onclick="arena191.detail(${r.id})">${text}</button>`:text
+ }
+ function pregame(m){
+  if(m.phase!=='pre')return message('Game on hold',E(m.status)+'. Box scores will appear when play resumes.')
+  const hasLeaders=m.team.some(t=>t.leaders.length)
+  const entries=m.team.map(t=>`<div class="pregame-side"><h3>${E(t.full)}</h3>${t.leaders.map(l=>`<div class="row">${playerName(l)}<strong>${E(l.value)} <small>${E(l.unit)}</small></strong></div>`).join('')||'<small>No leaders posted.</small>'}</div>`).join('')
+  return (hasLeaders?`<div class="pregame"><h2>Season leaders</h2>${entries}</div>`:'')+message('Waiting for the game','Player stats will appear here once play begins.')
+ }
+ function message(title,copy,extra=''){
+  return `<div class="score-empty"><h3>${title}</h3><p>${copy}</p>${extra}</div>`
+ }
+ const retry=()=>`<button class="link" onclick="arena191.scores.run(true)" ${loading?'disabled':''}>Try again</button>`
+ function table(block,t,matchId,index){
+  const {fields,caption,rows,dnp}=block
+  if(!rows.length)return ''
+  return `<div class="box-group"><h3><i style="--tc:#${t.color}"></i>${E(t.name)}${caption?' · '+E(caption):''}</h3>
+   <div class="score-scroll" data-scroll="${matchId}-${E(t.code)}-${index}"><table class="box-table" aria-label="${E(t.full)} ${E(caption)} box score">
+   <thead><tr><th scope="col">Player</th>${fields.map(k=>`<th scope="col">${E(k)}</th>`).join('')}</tr></thead>
+   <tbody>${rows.map(r=>`<tr class="${sport===g.sport&&tracked(r.id)?'owned-line':''} ${sport===g.sport&&focus!==null&&focus===r.id?'focus-line':''}"><th scope="row">${playerName(r)}</th>${r.values.map(val=>`<td>${E(val)}</td>`).join('')}</tr>`).join('')}</tbody>
+   </table></div>
+   ${dnp.length&&!onlyMine?`<small class="dnp">${games.find(x=>x.id===matchId)?.phase==='final'?'DNP':'No appearance yet'} · ${E(dnp.join(', '))}</small>`:''}</div>`
+ }
+ function warning(m){
+  const old=dataOf(m)
+  const msg=old?'Player stats haven’t refreshed since '+time(old.at)+'.':'Player stats haven’t arrived for this game.'
+  return `<div class="score-attn">${msg} ${retry()}</div>`
+ }
+ function details(m){
+  if(!m)return ''
+  let html=matchupHead(m)
+  if(!hasBox(m))return html+pregame(m)
+  const box=dataOf(m),bad=badBoxes.has(m.id)
+  if(bad)html+=warning(m)
+  if(!box)return html+(bad?'':message('Loading player stats','Checking both teams…'))
+  if(!bad&&Date.now()-box.at>65000&&m.phase!=='final')html+=`<small class="panel-caption">Player stats as of ${time(box.at)}</small>`
+  const trackedInGame=box.sides.some(side=>side.some(b=>b.rows.some(r=>tracked(r.id))))
+  const switches=['All',...m.team.map(t=>t.code)]
+  html+=`<div class="box-top row wrap"><h2>Box score</h2><div class="segments">${switches.map((k,j)=>`<button data-key="team-${j}" aria-pressed="${mode===['all',0,1][j]}" onclick="arena191.scores.side(${j})">${E(k)}</button>`).join('')}</div></div>`
+  if(sport===g.sport&&trackedInGame)html+='<div class="score-legend"><i class="mine-dot"></i> Portfolio '+icon('star',12,true)+' Watchlist</div>'
+  const parts=box.sides.map((side,j)=>mode==='all'||mode===j?(side.map((b,k)=>table(b,m.team[j],m.id,k)).join('')||message(E(m.team[j].name),'No player lines reported yet.')):'')
+  return html+parts.join('')
+ }
+
+ function lines14(m,i){
+  const box=dataOf(m)
+  const groups=box?.sides.flat()||[]
+  const rows=groups.flatMap(b=>b.rows.filter(r=>r.id===i).map(r=>({r,b})))
+  const absent=groups.some(b=>b.absent?.includes(i)),inactive=groups.some(b=>b.inactive?.includes(i))
+  return {rows,absent,inactive,box}
+ }
+ function games14(i){
+  const log=ledgerGames(g)
+  const exact=games.filter(m=>{
+   const {rows,absent}=lines14(m,i)
+   return rows.length||absent||liveLeague(g)&&log.some(x=>x.id===m.id&&x.ids.includes(i))
+  })
+  const club=games.filter(m=>m.team.some(t=>isTeam(athletes[i],t)))
+  return exact.length&&!club.includes(exact[0])?exact:club
+ }
+ function rowText14({b,r}){
+  const names=sport==='NBA'?['PTS','REB','AST','STL','BLK','TO']:
+   sport==='NFL'?({passing:['YDS','TD','INT'],rushing:['CAR','YDS','TD'],receiving:['REC','YDS','TD']}[b.category]||b.fields.slice(0,4)):b.fields.slice(0,5)
+  const text=names.filter(k=>r.by[k]!=null&&r.by[k]!=='—').map(k=>r.by[k]+' '+k).join(' · ')
+  return text?(b.caption?b.caption+' · ':'')+text:''
+ }
+ function gameInfo14(m,i){
+  if(!m)return {stage:stale||incomplete?'Schedule unavailable':athletes[i].team==='FA'?'Off roster':'Off day',tone:'gray',clock:'',note:'',stats:[]}
+  const {rows,absent,inactive,box}=lines14(m,i)
+  const stats=rows.map(rowText14).filter(Boolean),warn=badBoxes.has(m.id)
+  const posted=liveLeague(g)&&ledgerGames(g).find(b=>b.id===m.id)
+  const line=posted&&posted.ids.includes(i)&&g.stocks[i].games.find(r=>r.day===posted.day)
+  const info=day===localToday()?availability14(i):null
+  let stage='',tone='gray',note='',clock=m.status
+  if(stale){stage='Last known';note='Game feed unavailable'}
+  else if(m.phase==='out'||m.phase==='delay'){stage=m.status;tone='amber';clock=''}
+  else if(m.phase==='pre'){stage='Upcoming';tone='blue'}
+  else if(m.phase==='live'){
+   stage='In game';tone='green'
+   if(!rows.length){
+    note=warn?'Team is playing · stats unavailable':'Team is playing · awaiting individual stats'
+    if(inactive||info?.tone==='red'){stage=inactive?'Inactive':info.status;tone='red';note='Team game in progress'}
+   }else if(warn)note='Stats last checked '+time(box.at)
+  }else if(m.phase==='final'){
+   if(line){stage='Market updated';tone='green';note='Final change '+pct(line.ret)}
+   else if(!rows.length&&absent&&box?.status?.completed&&box.phase==='final'){stage='DNP';note='Did not play · price unchanged'}
+   else if(posted){stage='Final';note='No priced stat line'}
+   else if(liveLeague(g)&&!finished(g)&&asDay(m.start)>=due(g)&&asDay(m.start)<add(g.feedStart,(room.plan183?.ends?.at(-1)??g.total*7))){stage='Processing';tone='amber';note=warn?'Stats unavailable · retry pending':'Waiting for verified results'}
+   else {stage='Final';if(!stats.length)note='Stats unavailable'}
+  }else {stage='Status pending';tone='amber'}
+  return {stage,tone,clock,note,stats,line}
+ }
+ function tracked14(i,m){
+  const p=athletes[i],s=gameInfo14(m,i)
+  const match=m?m.team.map(t=>t.code+(m.showScore&&t.score!=null?' '+t.score:'')).join(m.showScore?'  ·  ':' at '):''
+  const injury=day===localToday()&&availability14(i).status!==s.stage?marker14(i):''
+  return `<article class="player14">
+   <button class="who14" data-key="ath-${i}" onclick="arena191.detail(${i})">${jersey(p,g.sport)}<span><b>${E(p.name)}</b><small>${watchDot(i)} ${E(p.team)} · ${E(p.pos)} ${injury}</small></span>
+   <span class="quote14"><b>${usd(price(g,i))}</b><small>${s.line?trend(s.line.ret):scores.tradeLock(g,i)?'Trading paused':isMine(i)?'Owned':'Watching'}</small></span></button>
+   <div class="trackline14"><b class="signal14 ${s.tone}">${E(s.stage)}</b>${m?`<button onclick="arena191.scores.pick('${m.id}')">${E(match)} ${s.clock?' · '+E(s.clock):''} ${icon('chev',14)}</button>`:''}</div>
+   ${s.stats.map(v=>`<div class="line14">${E(v)}</div>`).join('')}
+   ${s.note&&!s.line?`<small class="note14">${E(s.note)}</small>`:''}
+  </article>`
+ }
+ function myPlayers(){
+  const ids=[...new Set([...owned(me),...me.watch])]
+  if(!ids.length)return message('Your list is empty','Buy or star an athlete to follow their games.','<button class="link" onclick="arena191.nav(&quot;Market&quot;)">Open market</button>')
+  const priority={live:0,delay:1,final:2,pre:3,wait:4,out:5}
+  return ids.flatMap(i=>{
+   const list=games14(i)
+   return (list.length?list:[null]).map(m=>({i,m,sort:priority[m?.phase]??6}))
+  }).sort((a,b)=>a.sort-b.sort).map(({i,m})=>tracked14(i,m)).join('')+
+   '<small class="panel-caption">In game follows the team clock. Individual stats confirm appearances. '+(liveLeague(g)?'Quotes update after verified finals.':'This scoreboard is separate from your market.')+'</small>'
+ }
+
+
+ function render(){
+  const main=$('#score-main')
+  if(view!=='Live'||!main)return
+  const active=document.activeElement?.dataset.key
+  const positions=new Map([...main.querySelectorAll('[data-scroll]')].map(el=>[el.dataset.scroll,[el.scrollLeft,el.scrollTop]]))
+  const before=main.querySelector('[aria-pressed=true].game-tile')?.dataset.key
+  const btn=$('#score-refresh')
+  btn.disabled=loading;btn.classList.toggle('turning',loading)
+  const count=games.filter(m=>m.phase==='live').length
+  $('#score-filters').innerHTML=sport===g.sport?`<button data-key="games" aria-pressed="${!onlyMine}" onclick="arena191.scores.toggleMine(false)">Games${games.length?' ('+games.length+')':''}</button><button data-key="mine" aria-pressed="${onlyMine}" onclick="arena191.scores.toggleMine(true)">My players</button>`:`<b>${sport} · ${games.length} game${games.length===1?'':'s'}</b>`
+  $('#score-fresh').innerHTML=loading?'Refreshing…':stale?checked?'Last check '+time(checked):'No connection':(count?`<span class="air"><i></i>${count} live</span> · `:'')+(checked?time(checked):'')
+  $('#score-warning').innerHTML=stale&&checked?`<div class="score-attn">Showing saved scores from ${time(checked)}. Live updates are unavailable. ${retry()}</div>`:incomplete?`<div class="score-attn">Some games could not be loaded. ${retry()}</div>`:''
+  if(!checked){
+   main.innerHTML=`<section class="panel">${stale?message('Scores unavailable','Check your connection or try again in a moment. Your league hasn’t changed.',retry()):message('Loading '+sport+' games','Checking the schedule…')}</section>`
+  }else if(!games.length&&!onlyMine){
+   main.innerHTML=`<section class="panel">${message('No '+sport+' games','There are no games listed for '+dateText(day,true)+'.','<button class="link" onclick="arena191.scores.shift(-1)">Previous day</button>')}</section>`
+  }else if(onlyMine){
+   main.innerHTML=`<section class="panel tracked-panel">${myPlayers()}</section>`
+  }else{
+   main.innerHTML=`<div class="game-layout"><div class="game-rail" role="group" aria-label="Games" data-scroll="rail">${games.map(card).join('')}</div><section class="panel game-details">${details(selected())}</section></div>`
+  }
+  for(const el of main.querySelectorAll('[data-scroll]')){
+   const old=positions.get(el.dataset.scroll)
+   if(old){el.scrollLeft=old[0];el.scrollTop=old[1]}
+  }
+  const tile=main.querySelector('[aria-pressed=true].game-tile'),rail=main.querySelector('.game-rail')
+  if(tile&&tile.dataset.key!==before){
+   if(rail.scrollWidth>rail.clientWidth)rail.scrollLeft=tile.offsetLeft-(rail.clientWidth-tile.offsetWidth)/2
+   else rail.scrollTop=tile.offsetTop-(rail.clientHeight-tile.offsetHeight)/2
+  }
+  if(active)app.querySelector('[data-key="'+CSS.escape(active)+'"]')?.focus({preventScroll:true})
+  const cardEl=modal.open&&modal.querySelector('#live-athlete')
+  if(cardEl)cardEl.innerHTML=athleteCard(selection)
+ }
+ function plan(){
+  clearTimeout(timer)
+  if(view!=='Live'||document.hidden)return
+  const delay=stale||incomplete||badBoxes.size?60000:games.some(m=>['live','delay'].includes(m.phase))?30000:
+   games.some(m=>m.phase==='pre'&&Math.abs(m.start-Date.now())<900000)?60000:300000
+  const untilMidnight=Math.max(100,localMidnight(localToday(),1)-Date.now()+50)
+  const poll=day>=localToday()||bindDay||games.some(m=>['live','delay','wait'].includes(m.phase))||stale||incomplete||badBoxes.size
+  timer=setTimeout(()=>run(),poll?Math.min(untilMidnight,delay):untilMidnight)
+ }
+ async function run(force=false,board=true){
+  if(view!=='Live'||!$('#score-main')||document.hidden)return
+  if(bindDay&&day!==localToday()){changeDate(localToday());return}
+  if(screenToday!==localToday()){refresh();return}
+  leave()
+  const request=new AbortController(),signal=request.signal
+  controller=request;loading=true
+  render()
+  try{
+   if(board||!checked){
+    const fresh=await localBoard(sport,day,signal)
+    if(signal.aborted)return
+    games=fresh.list;incomplete=fresh.gaps;checked=Date.now();stale=false
+    if(!selected()){
+     const preferred=focus!==null?(games.find(m=>dataOf(m)?.sides.flat().some(section=>section.rows.some(r=>r.id===focus)))
+      ||games.find(m=>m.team.some(t=>t.leaders.some(row=>row.id===focus)))
+      ||games.find(m=>m.team.some(t=>isTeam(athletes[focus],t)))):null
+     chosen=(preferred||games[0])?.id||'';mode='all'
+    }
+   }
+   badBoxes.clear()
+   const need=(onlyMine?(owned(me).length||me.watch.length?games:[]):[selected()]).filter(hasBox)
+   if(need.length)render()
+   await pool(need,signal,async m=>{
+    try{await getBox(sport,m,signal,force)}
+    catch{if(!signal.aborted)badBoxes.add(m.id)}
+   })
+  }catch{if(!signal.aborted)stale=true}
+  finally{
+   if(!signal.aborted){
+    controller=null;loading=false;render();plan()
+   }
+  }
+ }
+ function athleteCard(i){
+  const cta=`<button class="row athlete-live" onclick="arena191.nav('Live',${i})"><span>${icon('Live',18)} Today's games</span>${icon('chev',16)}</button>`
+  if(view!=='Live'||sport!==g.sport||!checked)return cta
+  const entries=[]
+  for(const m of games){
+   const box=dataOf(m)
+   if(!box||!m.showScore)continue
+   const posted=liveLeague(g)&&ledgerGames(g).find(e=>e.id===m.id&&e.ids.includes(i))
+   const result=posted&&g.stocks[i].games.find(e=>e.day===posted.day)
+   const lines=box.sides.flat().flatMap(b=>b.rows.filter(r=>r.id===i).map(r=>{
+    const text=r.values.map((v,k)=>v+' '+b.fields[k]).join(' · ')
+    const a=sport==='NBA'?nbaLine(r):null
+    const at=g.feed?g.dates.indexOf(asDay(m.start)):-1
+    const goal=at>=0?g.stocks[i].games.find(x=>x.day===at)?.exp:target(g,i)
+    const points=!result&&a&&validLine(a)?`<small>Franchise score <b>${plain(nbaScore(a))}</b>${goal!=null?' · '+(at>=0?'Game':'League')+' target '+plain(goal):''}</small>`:''
+    return `<div>${b.caption?E(b.caption)+' · ':''}${E(text)}</div>${points}`
+   }))
+   if(result)lines.push(`<small>Franchise score <b>${plain(result.score)}</b> · Game target ${plain(result.exp)} · ${trend(result.ret)}</small>`)
+   if(lines.length)entries.push(`<div class="athlete-box"><div class="row"><b>${E(m.team.map(t=>t.code).join(' at '))}</b><small>${dateText(day)} · ${stale||badBoxes.has(m.id)?'Saved '+time(box.at):E(m.status)}</small></div>${lines.join('')}</div>`)
+  }
+  if(entries.length)return entries.join('')
+  const m=games14(i)[0],s=gameInfo14(m,i)
+  return `<small>${E(s.stage)} ${m?' · '+E(m.team.map(t=>t.code).join(' at '))+' · '+E(s.clock):''}</small>`
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(view==='Live'){
+   if(document.hidden)leave()
+   else run()
+  }
+ })
+ window.addEventListener('online',()=>{if(view==='Live')run(true)})
+ window.addEventListener('pageshow',e=>{if(e.persisted&&view==='Live')run()})
+ window.addEventListener('pagehide',leave)
+
+  return {enter,page,leave,run,render,openSport,pick,toggleMine,changeDate,localToday,today,add,tradeLock,gameDesk,athleteCard,
+   weekday:n=>shared.weekday(n,g),report14:shared.report14,injuries14:shared.injuries14,refreshHealth:()=>shared.injuries14(g.sport,true),availability14,info14,marker14,ticketReport14,
+   side:n=>{mode=['all',0,1][n]??'all';render()},shift:n=>changeDate(add(day,n))}
+ })()
+function person(i,detail='',short=false){
+ const p=athletes[i]
+ return `<span class="identity">${jersey(p,g.sport)}<span><b title="${E(p.name)}">${E(short?p.name[0]+'. '+p.name.slice(p.name.indexOf(' ')+1):p.name)}</b><small>${detail||p.team+' · '+p.pos}</small></span></span>`
+}
+function spark(i){
+ const arr=g.stocks[i].games.slice(-14).map(x=>g.stocks[i].prices[x.day+1]);arr.unshift(g.stocks[i].prices[g.stocks[i].games.at(-14)?.day||0])
+ if(arr.length===1)arr.push(arr[0])
+ return sparkPath18(arr)
+}
+const quotePeriod=(i)=>{let a=g.stocks[i].prices;return net(a.at(-1),a[0])}
+function portfolioGraph(){
+ const live=partial(g),daysBack=({'1D':live?0:1,'1W':7,'1M':30,'All':g.day,'YTD':g.day})[period]
+ let start=Math.max(0,g.day-daysBack)
+ if(period==='YTD'&&liveLeague(g)){
+  const now=scores.add(g.feedStart,Math.max(0,g.day-(live?0:1)))
+  start=Math.max(0,Math.round((Date.parse(now.slice(0,4)+'-01-01')-Date.parse(g.feedStart))/86400000))
+ }
+ const t=me,total=value(g,t),base=t.history[start]??t.history[0],delta=total-base,ret=net(total,base),positive=delta>=0
+ const vals=t.ticks.filter(([i])=>i>=start).concat(trailed(g,self)),ranked=rank(g).indexOf(self)+1
+ const moneyLabel=(v,axis)=>axis?'$'+(v/1e6).toFixed(1)+'M':money(v)
+ const label=x=>x===0?'Season open':liveLeague(g)?scores.add(g.feedStart,Math.ceil(x)-1):pretty(Math.ceil(x)-1)
+ const periodName=({'1D':'Today','1W':'Past week','1M':'Past month','YTD':'Year to date','All':'All time'})[period]
+ return `<section class="hero14">
+ <div class="row"><button class="label14" onclick="arena191.breakdown()">Portfolio value ${icon('info',15)}</button><button class="small14" onclick="leagueMenu()">${E(g.title)} ${icon('down',14)}</button></div>
+ <div class="balance14">${money(total)}</div>
+ <div class="growth14 ${tone(delta)}"><b>${signedCash(delta)} <span>${pct(ret)}</span></b><small>${g.full?periodName:'Since opening'}</small></div>
+ ${!g.full?'<p>Update the league server for daily charts and full profiles.</p>':vals.length>1?graph([{vals,color:positive?'#40ee8a':'#ff7487'}],moneyLabel,[],{day:label}):`<div class="open14">${icon('chart',30)} <p>${owned(me).length?'Your chart starts after the first result.':'Choose your first athletes to build your portfolio.'}</p><button class="primary" onclick="arena191.nav('Market')">Browse market ${icon('chev',16)}</button></div>`}
+ ${vals.length>1?segments(range14,period,'changePeriod','period14'):''}
+ <div class="foot14"><button onclick="arena191.nav('Portfolio')"><small>Buying power</small><b>${compact(t.cash)}</b></button><button onclick="arena191.nav('League')"><small>League rank</small><b>${ranked} <em>/ ${g.teams.length}</em></b></button><button onclick="arena191.nav('Portfolio')"><small>Holdings</small><b>${owned(t).length} <em>/ ${maxPlayers(g)}</em></b></button></div>
+ </section>`
+}
+function battle(){
+ const spread=round(weekly(g,me))-round(weekly(g,them))
+ return `<section class="battle14">
+ <div class="row"><span class="over14">Week ${weekNumber(week())} matchup</span><button class="link" onclick="arena191.matchup()">Details ${icon('chev',14)}</button></div>
+ ${[me,them].map((t,n)=>`<button class="team14" onclick="arena191.teamInfo(${n?opp:self})">${emblem(t.logo,45)}<b>${E(t.name)}</b>${trend(weekly(g,t))}</button>`).join('')}
+ <div class="lead14"><span>${finished(g)?'Final':spread===0?'Tied':(spread>0?'Leading':'Trailing')+' by '+plain(Math.abs(spread))+' pts'}</span><button onclick="arena191.nav('League');arena191.leagueTab('Matchups')">All matchups ${icon('chev',14)}</button></div>
+ </section>`
+}
+function flags14(){
+ const n=owned(me).filter(i=>['red','amber'].includes(scores.availability14(i).tone)).length
+ return n?`<button class="attention14" onclick="arena191.nav('Portfolio')">${icon('info',16)} Check availability · ${n} flagged ${icon('chev',14)}</button>`:''
+}
+function dashboard(){
+ const ids=owned(me).sort((a,b)=>holding(g,me,b)-holding(g,me,a))
+ const movers=athletes.map(p=>p.id).filter(i=>lastReturn(g,i)!==0).sort((a,b)=>Math.abs(lastReturn(g,b))-Math.abs(lastReturn(g,a)))
+ 
+ return `<div class="home14">${portfolioGraph()}${battle()}
+ <section class="simple14"><div class="row"><h2>Your holdings</h2><button class="link" onclick="arena191.nav('Portfolio')">View all ${icon('chev',14)}</button></div>
+ <div id="flags14">${flags14()}</div>
+${ids.slice(0,4).map(i=>holding14(i)).join('')||empty('No holdings yet','Visit Market to buy your first shares.')} </section>
+ <section class="simple14"><div class="row"><h2>${movers.length?'Top movers':'Opening prices'}</h2><button class="link" onclick="arena191.nav('Market');arena191.filterMarket('${movers.length?'Movers':'All'}')">Market ${icon('chev',14)}</button></div>
+ ${(movers.length?movers:athletes.map(p=>p.id).sort((a,b)=>price(g,b)-price(g,a))).slice(0,4).map(i=>holding14(i,true)).join('')}</section></div>`
+}
+function holding14(i,quote=false){
+ const p=athletes[i],amt=holding(g,me,i)
+ return `<button class="who14 holding14${quote?'':' with15'}"  onclick="arena191.detail(${i})">${jersey(p,g.sport)}<span><b>${E(p.name)}</b><small>${E(p.team)} · ${quote?E(p.pos):usd(price(g,i))} <span data-health="${i}">${scores.marker14(i)}</span></small></span>${spark(i)}
+ <span class="quote14"><b>${quote?usd(price(g,i)):compact(amt)}</b>${trend(quote?lastReturn(g,i):net(amt,me.hold[i].cost))}</span>${quote?'':`<small class="tip15" data-code="${g.sport}" data-tip15="${i}">Checking schedule…</small>`}</button>`
+}
+function holdRow(i){return holding14(i)}
+
+
+let limit14=40,scope14='All',risk14='All'
+function market(){
+ return `<section class="market market14">
+ <div class="find14"><label class="search">${icon('search',19)}<input type="search" aria-label="Search athletes" value="${E(search)}" placeholder="Player or team" oninput="arena191.searchMarket(this.value)"></label>
+ <button class="tune14 ${position!=='All'||scope14!=='All'||risk14!=='All'||sortBy!=='Value'?'active':''}" onclick="arena191.filters14()" aria-label="Filter and sort">${icon('tune',21)}</button></div>
+ ${segments(['All','Watchlist','Movers','Injuries'],group,'filterMarket','tabs14')}
+ <div class="row meta14"><small id="found"></small><button onclick="arena191.filters14()">${group==='Movers'?'Biggest change':sortBy==='Value'?'Highest price':sortBy} ${icon('down',14)}</button></div>
+ <small>Season replay · League price · Team times local</small><div id="list"></div></section>`
+}
+function filters14(){
+ const select=(label,name,options,current)=>`<label>${label}<select name="${name}">${options.map(v=>`<option value="${E(v)}" ${current===v?'selected':''}>${v==='Value'?'Highest price':E(v)}</option>`).join('')}</select></label>`
+ const pos=[...new Set(athletes.map(p=>p.pos))].sort()
+ show('Market filters',`<form id="filters14" class="pane">
+ ${select('Position','pos',['All',...(g.sport==='MLB'?['Hitters']:[]),...pos],position)}
+ ${select('Ownership','scope',['All','Available','Owned',],scope14)}
+ ${select('Availability','health',['All','Hide flagged','Flagged','Out','Questionable','Unknown'],risk14)}
+ ${select('Sort by','sort',['Value','Lowest price','Gainers','Losers','Fair value','Name'],sortBy)}
+ <div class="actions"><button class="soft" type="button" onclick="arena191.clearFilters()">Reset</button>
+ <button class="primary wide">Show players</button></div></form>`)
+ $('#filters14').onsubmit=e=>{
+  e.preventDefault();const v=Object.fromEntries(new FormData(e.target))
+  position=v.pos;scope14=v.scope;sortBy=v.sort;risk14=v.health
+  if(group==='Movers'||group==='Injuries'&&risk14==='Hide flagged')group='All'
+  limit14=40;dismiss();refresh()
+ }
+}
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+function marketList(){
+ if(!$('#list')||view!=='Market')return
+ const query=normalize(search.trim()).replace(/[.'’ -]/g,'')
+ const entries=[]
+ for(const p of athletes){
+  const i=p.id,n=owner(g,i)
+  if(query&&!normalize(p.name+' '+p.team+' '+p.pos).replace(/[.'’ -]/g,'').includes(query))continue
+  if(position!=='All'&&p.pos!==position&&!(position==='Hitters'&&positionType(p)==='BAT'))continue
+  if(scope14==='Available'&&(n!==-1||room.joined&&!g.auction&&tradeLock(g,i))||scope14==='Owned'&&n!==self||scope14==='Today'&&!scheduled(g,i))continue
+  const a=scores.availability14(i),flag=a.tone==='red'||a.tone==='amber'
+  if(group==='Watchlist'&&!me.watch.includes(i)||group==='Injuries'&&(!flag||!a.r||['Off roster','Practice squad'].includes(a.status)))continue
+  if(risk14==='Hide flagged'&&a.risk||risk14==='Flagged'&&!flag||risk14==='Out'&&a.tone!=='red'||['Unknown','Questionable'].includes(risk14)&&a.status!==risk14)continue
+  const move=lastReturn(g,i)
+  if(group==='Movers'&&!move)continue
+  const value=group==='Movers'?Math.abs(move):sortBy==='Lowest price'?-price(g,i):sortBy==='Gainers'?move:sortBy==='Losers'?-move:sortBy==='Fair value'?fair(g,i)/price(g,i):price(g,i)
+  entries.push({i,p,n,value})
+ }
+ entries.sort((a,b)=>sortBy==='Name'&&group!=='Movers'?a.p.name.localeCompare(b.p.name):b.value-a.value)
+ $('#found').textContent=[entries.length.toLocaleString()+(entries.length===1?' player':' players'),...[position,scope14,risk14].filter(v=>v!=='All')].join(' · ')
+ const report=scores.report14(g.sport)
+ const notice=group!=='Injuries'?'':`<div class="explain14"><span>${report.failed?'Report unavailable. Check again before buying.':report.checked?'Team reports · '+new Date(report.checked).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'Checking injury reports…'}</span><button class="link" onclick="arena191.scores.refreshHealth()">Refresh</button></div>`
+ const list=entries.slice(0,limit14).map(({i,p,n})=>{
+  const star=me.watch.includes(i),status=group==='Injuries'?scores.availability14(i).r?.body:''
+  return `<div class="listing14" data-market-id="${i}">
+   <button class="favorite ${star?'lime':''}" aria-label="Watch ${E(p.name)}" aria-pressed="${star}" onclick="arena191.watch(${i})">${icon('star',17,star)}</button>
+   <button class="who14" onclick="arena191.detail(${i})">${jersey(p,g.sport)}
+   <span><b>${E(p.name)}</b><small>${E(p.team)} · ${E(p.pos)} ${n===self?'<strong>· Yours</strong>':n>=0?'· Held':''} ${scores.marker14(i)}<i data-lock-icon ${!room.joined||g.auction||!room.locks?.[i]?'hidden':''} aria-label="Trading paused">${icon('lock',12)}</i></small>${status?`<small>${E(status)}</small>`:''}</span>
+   ${season18(g.sport,i,true)}<span class="quote14"><b>${usd(price(g,i))}</b>${trend(lastReturn(g,i))}</span><small class="tip15" data-code="${g.sport}" data-tip15="${i}">Checking schedule…</small></button></div>`
+ }).join('')
+ $('#list').innerHTML=notice+(list||empty(group==='Watchlist'?'No matches on your watchlist':group==='Movers'?'No price moves yet':'No matching players',group==='Watchlist'?'Star players in All to follow them here.':group==='Injuries'?'An empty list does not verify availability.':'Try changing the filters.'))+
+ (entries.length>limit14?`<button class="soft wide more14" onclick="arena191.more()">Show more · ${entries.length-limit14} left</button>`:'')
+ shared.calendar15.refreshRows()
+}
+
+
+function portfolio(){
+ const ids=owned(me).sort((a,b)=>holding(g,me,b)-holding(g,me,a)),profit=sum(ids.map(i=>holding(g,me,i)-me.hold[i].cost)),sold=g.events.filter(x=>x.n===self&&x.side==='sell'),gain=round(value(g,me)-me.history[0]-profit)
+ return `<div class="panel summary">${stat('Portfolio value',money(value(g,me)))}${stat('Cash',compact(me.cash))}${stat('Open profit',`<span class="${tone(profit)}">${signedCash(profit)}</span>`)}${stat('Realized profit',`<span class="${tone(gain)}">${signedCash(gain)}</span>`)}</div>
+ <section class="panel tablecard"><div class="row cardheading wrap">${segments(['Holdings','Activity','Analytics'],tab,'portfolioTab')}<button class="link" onclick="arena191.nav('Market')">Trade</button></div>
+ ${tab==='Holdings'?ids.length?`<div class="row holds14"><small>Athlete · Price</small><small>Value · Return</small></div>${ids.map(i=>holdRow(i)).join('')}`:empty('No holdings','Visit the market to start trading.'):tab==='Activity'?ledger(self):
+ `<div class="inner"><div class="statgrid">${stat('Profitable sales · recent',sold.length?sold.filter(x=>x.amount>x.basis).length+' / '+sold.length:'—')}${stat('All-time return',trend(net(value(g,me),me.history[0])))}${stat('Cash allocation',(me.cash/value(g,me)*100).toFixed(1)+'%')}${stat('Weekly return',trend(weekly(g,me)))}</div>${diversification()}<h3>By athlete</h3>${ids.map(i=>{const x=holding(g,me,i)/value(g,me)*100;return `<div class="allocation">${pair(E(athletes[i].name),x.toFixed(1)+'%')}<meter value="${x}" max="100"></meter></div>`}).join('')}<h3>What if you held? · recent sales</h3>${sold.length?sold.slice().reverse().map(x=>{const d=x.amount-x.shares*price(g,x.i);return pair(E(athletes[x.i].name)+' · '+pretty(x.day),money(d)+(d>=0?' saved':' missed'))}).join(''):'<p>No sales yet. Each sale will be compared with today’s quote.</p>'}</div>`}</section>`
+}
+function ledger(n){
+ if(!g.events.length&&room.trades?.length)return room.trades.filter(x=>x.n===n).map(x=>pair(E(athletes[x.i].name),(x.side==='sell'?'Sold ':'Bought ')+compact(x.amount))).join('')||empty('No recent trades')
+ return (g.events.length>=32?'<p class="muted">Showing the league’s latest 32 trades.</p>':'')+(g.events.filter(x=>x.n===n).reverse().map(x=>{
+  const title=x.reason==='Carryover'?'Opening holding':x.side==='buy'?'Bought':'Sold'
+  const stamp=x.at?' · '+new Date(x.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''
+  return `<button class="row activity trade13" onclick="arena191.detail(${x.i})">${person(x.i,pretty(x.day)+stamp+'<br>'+plain(x.shares)+' shares at '+usd(x.price),true)}
+  <span><b class="${x.side==='buy'?'lime':'purple'}">${title} ${compact(x.amount)}</b>
+  ${x.side==='sell'?`<small class="${tone(x.amount-x.basis)}">${signedCash(x.amount-x.basis)} realized</small>`:x.reason?`<small>${E(x.reason)}</small>`:''}</span></button>`
+ }).join('')||empty('No trades yet'))
+}
+function allMatchups(){
+ const w=matchupWeek??week(g),report=g.report[w-1],pairs=report?report.map(m=>[m.a,m.b]):schedule(g,w)
+ const sorted=pairs.map(([a,b],k)=>({a,b,k})).sort((x,y)=>Number([y.a,y.b].includes(self))-Number([x.a,x.b].includes(self)))
+ return `<div class="inner"><div class="row week14"><button aria-label="Previous week" ${w===1?'disabled':''} onclick="arena191.setWeek(${w-1})">${icon('chev')}</button>
+ <select aria-label="Week" onchange="arena191.setWeek(+this.value)">${Array.from({length:g.total},(_,k)=>`<option value="${k+1}" ${w===k+1?'selected':''}>Week ${weekNumber(k+1)} ${k+1===week(g)?'· Current':''}</option>`).join('')}</select>
+ <button aria-label="Next week" ${w===g.total?'disabled':''} onclick="arena191.setWeek(${w+1})">${icon('chev')}</button></div>
+ <div class="pairgrid14">${sorted.map(({a,b,k})=>`<section class="pair14 ${[a,b].includes(self)?'mine14':''}">
+ ${[a,b].map((n,j)=>`<button class="team14" onclick="arena191.teamInfo(${n})">${emblem(g.teams[n].logo,35)}<b>${E(g.teams[n].name)}</b>${report?trend(j?report[k].y:report[k].x):w===week(g)?trend(weekly(g,g.teams[n])):'—'}</button>`).join('')}
+ <button class="link" onclick="arena191.weekDetail(${w},${a},${b})">${w<=week(g)?'Contributions':'Preview'} ${icon('chev',13)}</button></section>`).join('')||'<p>Matchups to be determined.</p>'}</div></div>`
+}
+
+
+function standings(){
+ const ranks=rank(g)
+ return `<section class="panel tablecard">
+ <div class="row cardheading wrap">${segments(['Standings','Matchups','Schedule','Scores'],sub,'leagueTab')}</div>
+ ${sub==='Matchups'?allMatchups():sub==='Standings'?`<div class="standing tablehead"><span>Rank</span><span>Franchise</span><span>W–L–T</span><span>Week</span><span>Portfolio</span></div>${ranks.map((i,j)=>{const t=g.teams[i];return `<button class="standing datarow ${i===self?'selected':''}" onclick="arena191.teamInfo(${i})"><span>${j+1}</span><span class="identity">${emblem(t.logo,40)}<span><b>${E(t.name)}</b><small>${i===self?'You':role(g,i)}</small></span></span><span>${t.w}–${t.l}–${t.d}</span>${trend(weekly(g,t))}<span>${compact(value(g,t))}</span></button>`}).join('')}`:sub==='Schedule'?Array.from({length:g.total},(_,k)=>{
+  let i=schedule(g,k+1).find(p=>p.includes(self))?.find(n=>n!==self),r=g.report[k]?.find(m=>m.a===self||m.b===self)
+  return `<div class="row gameLine"><small>${'Week '+weekNumber(k+1)}</small><span class="identity">${i===undefined?'To be decided':emblem(g.teams[i].logo,33)+E(g.teams[i].name)}</span><strong class="${r?r.win===self?'pos':r.win===-1?'muted':'neg':''}">${r?r.win===self?'Win':r.win<0?'Tie':'Loss':k+1===week(g)?'In play':'—'}</strong></div>`}).join(''):
+ g.report.map((ms,k)=>`<div class="inner"><h3>Week ${weekNumber(k+1)}</h3>${ms.map(m=>`<div class="row pair"><span>${E(g.teams[m.a].name)} ${trend(m.x)}</span><span>${E(g.teams[m.b].name)} ${trend(m.y)}</span></div>`).join('')}</div>`).reverse().join('')||empty('No completed weeks','Finish the week to see results.')}
+ </section>`
+}
+function changePeriod(s){period=s;refresh()}
+function portfolioTab(s){tab=s;refresh()}
+function leagueTab(s){sub=s;matchupWeek=null;refresh()}
+function filterMarket(s){group=s;limit14=40;if(group==='Injuries'&&risk14==='Hide flagged')risk14='All';refresh()}
+function breakdown(){
+ show('Portfolio value',`<div class="pane">${pair('Cash available',money(me.cash))}${pair('Current holdings',money(value(g,me)-me.cash))}${pair('Total value',money(value(g,me)))}${pair('Week opened at',money(me.open))}${pair('This week',trend(weekly(g,me)))}<p>Cash and the current price of your shares make up your total value. Selling turns shares into cash without adding profit a second time.</p><button class="primary wide" onclick="arena191.nav('Portfolio')">My portfolio</button></div>`)
+}
+function boxLine(i,result){
+ const {stats}=result
+ if(g.sport!=='MLB'||stats.length===6){
+  return stats.map((v,k)=>plain(v)+' '+leagues[g.sport].columns[k]).join(' · ')
+ }
+ if(positionType(athletes[i])!=='BAT'){
+  const [outs,k,win,sv,hold,er,hits,walks,hbp]=stats
+  const innings=Math.floor(outs/3)+['','⅓','⅔'][outs%3]
+  return [innings+' IP',k+' K',er+' ER',hits+' H',walks+' BB',hbp?hbp+' HBP':'',win?'Win':'',sv?'Save':'',hold?'Hold':''].filter(Boolean).join(' · ')
+ }
+ const [singles,doubles,triples,hr,runs,rbi,bb,hbp,sb,k,cs]=stats
+ return [singles+doubles+triples+hr+' H',doubles?doubles+' 2B':'',triples?triples+' 3B':'',hr+' HR',runs+' R',rbi+' RBI',bb+' BB',sb?sb+' SB':'',k+' K',hbp?hbp+' HBP':'',cs?cs+' CS':''].filter(Boolean).join(' · ')
+}
+function gameImpact(i,day){
+ let shares=0
+ const savedLine=g.stocks[i].games.find(e=>e.day===day)
+ if(savedLine?.owner!==undefined)shares=savedLine.owner===self?savedLine.units:0
+ else for(const ev of g.events){
+  if(ev.n===self&&ev.i===i&&ev.day<=day)shares+=ev.side==='sell'?-ev.shares:ev.shares
+ }
+ if(shares<.00001)return ''
+ const a=g.stocks[i].prices,delta=round(shares*(a[day+1]-a[day]))
+ return '<div class="impact"><span>Portfolio impact</span><b class="'+tone(delta)+'">'+signedCash(delta)+'</b></div>'
+}
+function closeReport(i,day,game,latest=false){
+ const prices=g.stocks[i].prices,open=prices[day],close=prices[day+1],move=round(close-open)
+ const gain=game?round(game.score-game.exp):0
+ const caption=!game?'No priced appearance · Price unchanged':gain===0?'Met target':(gain>0?'Above':'Below')+' target by '+plain(Math.abs(gain))+' pts'
+ return `<div class="price-report ${latest?'latest':''}">
+ ${latest?`<div class="report-top"><h3>Price breakdown</h3><small>${pretty(day)}</small></div>`:''}
+ <div class="report-totals">
+ <span><small>Previous</small><b>${usd(open)}</b></span>
+ <span><small>Close</small><b>${usd(close)}</b></span>
+ <span><small>Per share</small><b class="${tone(move)}">${sign(move)}${usd(Math.abs(move))}</b></span>
+ </div>
+ <div class="report-note">${game?`<div class="row"><small>Target <b>${plain(game.exp)}</b></small><small>Actual <b>${plain(game.score)}</b></small></div>`:''}
+ <span class="${tone(gain)}">${caption}</span></div>
+ ${game?gameImpact(i,day):''}</div>`
+}
+function lastClose(i){
+ if(priced(g,i))return closeReport(i,g.day,g.stocks[i].games.at(-1),true)
+ if(partial(g))return '<small>No price change for this player in the current slate.</small>'
+ if(!g.day||!g.full)return ''
+ const s=g.stocks[i],entry=s.games.at(-1)
+ if(g.sport==='MLB'&&positionType(athletes[i])!=='BAT'&&g.day===(g.pitchersAdded??-1))return '<p class="muted">New to your league. This price will update after the first appearance.</p>'
+ return closeReport(i,g.day-1,entry?.day===g.day-1?entry:null,true)
+}
+function marketHistory(i){
+ const a=g.stocks[i].games.slice(-6).reverse()
+ return a.length?`<h3>Recent games</h3><div class="logs">${a.map(x=>`<details class="gameentry">
+ <summary><span class="row"><b>${pretty(x.day)}</b><small>${plain(x.score)} vs ${plain(x.exp)} target</small>${trend(x.ret)}${icon('down',15)}</span>
+ <small class="box">${boxLine(i,x)}</small></summary>
+ ${closeReport(i,x.day,x)}${g.sport==='MLB'&&x.stats.length===6?'<small>Recorded in Franchise 1.0</small>':''}
+ </details>`).join('')}</div>`:''
+}
+
+let fromResults=false
+function renewDetail15(){
+ const opened=[...modal.querySelectorAll('details[open]')].map(el=>[...modal.querySelectorAll('details')].indexOf(el))
+ const previous=modal.querySelector('[data-form15]')
+ const top=modal.scrollTop,team=previous?.dataset.team,range=$('#athlete-chart [aria-pressed="true"]')?.textContent
+ detail(selection,fromResults)
+ const current=modal.querySelector('[data-form15]')
+ if(current&&previous&&team===athletes[selection].team&&previous.querySelector('.caption15')&&previous.querySelector('.link'))current.replaceWith(previous)
+ const all=modal.querySelectorAll('details')
+ for(const i of opened)if(all[i])all[i].open=true
+ if(range&&$('#athlete-chart'))athleteRange(range)
+ modal.scrollTop=top
+}
+function detail(i,results=false){
+ if(!athletes[i])return;order=null;fromResults=results
+ selection=i
+ const p=athletes[i],s=g.stocks[i],h=me.hold[i],who=owner(g,i),v=holding(g,me,i),w=me.watch.includes(i),mark=price(g,i)
+ const ret=s.games.slice(-10).map(x=>x.ret),vol=ret.length>=3?Math.sqrt(mean(ret.map(x=>(x-mean(ret))**2))):null
+ scores.injuries14(g.sport)
+ show('Player profile',`<div class="pane profile14">
+ <div class="row bigidentity">${person(i,p.team+' · '+p.pos+' · <span id="next-status">'+(!g.feed?'Sim · ':'')+nextPlay(g,i)+'</span>')}<button class="circle ${w?'lime':''}" aria-label="Toggle watchlist" aria-pressed="${w}" onclick="arena191.watch(${i},true)">${icon('star',20,w)}</button></div>
+ <div class="inlineprice"><strong>${usd(mark)}</strong>${trend(lastReturn(g,i))}<small>${g.day||partial(g)?'Daily change':'Opening price'}</small></div>
+
+ <div id="health14">${scores.info14(i)}</div>
+ <div class="when14"><p class="tip15" data-code="${g.sport}" data-tip15="${i}">Checking upcoming opponent…</p><div id="live-lock" data-quotes="${s.prices.length}" data-day="${g.day}">${E(tradeLock(g,i)||'Trading open')}</div></div>
+ <div id="live-athlete">${scores.athleteCard(i)}</div>
+ <div class="roles15"><details class="details14" ontoggle="if(this.open)arena191.research15.show(${i})"><summary>Stats & depth chart ${icon('down',16)}</summary><div class="form15" data-form15="${i}" data-team="${E(p.team)}"></div></details>
+ <button class="soft compare15" onclick="arena191.compareAthlete(${i})">Compare</button></div>
+ ${season18(g.sport,i)}
+ ${s.games.length?`<h3>League history</h3><div id="athlete-chart">${rangeChart(i,'1M')}</div>`:'<p class="muted">League history starts with the first game.</p>'}
+ ${h?`<section class="owned14"><h3>Your investment</h3>${pair('Value',money(v))}${pair('Shares',plain(h.shares))}${pair('Average cost',usd(h.cost/h.shares))}${pair('Open return',trend(net(v,h.cost)))}</section>`:''}
+ ${lastClose(i)}
+ <details class="details14"><summary>Valuation & projections ${icon('down',16)}</summary><div class="statgrid">${stat('Fair value',usd(fair(g,i)))}${stat('Model upside',trend(net(fair(g,i),mark)))}${stat('Next target',plain(target(g,i)))}${stat('Volatility',vol===null?'—':vol.toFixed(2)+'%')}</div>
+ ${insight(i)}
+ ${pair('Opening price',usd(s.prices[0]))}
+ <small>${p.year?`Estimated from the season starting in ${p.year} and a position baseline.${g.sport==='NHL'?' Hit and block inputs are estimates.':''}`:p.year===0?'Estimated from position. Individual season statistics were insufficient.':'Franchise preseason estimate.'} All prices are virtual.</small>
+ </details>
+ ${marketHistory(i)}</div>
+
+
+
+ <div class="dialogactions">${actions(i)}</div>`,'stockdetail')
+}
+function rangeChart(i,r){const a=g.stocks[i].prices,count=a.length-1,n=({'1D':1,'1W':7,'1M':30,'3M':90,'YTD':g.feedStart?Math.min(count,1+Math.floor((Date.parse(scores.add(g.feedStart,count-1))-Date.parse(scores.add(g.feedStart,count-1).slice(0,4)+'-01-01'))/86400000)):count,'ALL':count})[r],start=Math.max(0,count-n),v=a.slice(start);return segments(['1D','1W','1M','3M','YTD','ALL'],r,'athleteRange','scroll')+graph([{vals:piece(v,start),color:v.at(-1)>=v[0]?colors[0]:'#ff687e'}],v=>usd(v),['Start','Latest'],{day:x=>x?pretty(x-1):'Opening',label:'Price history'})+`<p class="muted">Period return ${pct(net(v.at(-1),v[0]))}${r==='YTD'&&!g.feedStart?' · simulated season to date':''}</p>`;}
+function athleteRange(r){$('#athlete-chart').innerHTML=rangeChart(selection,r);}
+function insight(i){const h=g.stocks[i].games.slice(-10),a=h.map(x=>x.ret),avg=a.length?mean(a):0,vol=a.length?Math.sqrt(mean(a.map(x=>(x-avg)**2))):0;return `<div class="statgrid">${stat('Franchise Intelligence',h.length<3?'Insufficient history':avg>1?'Breakout':avg< -1?'Declining':vol<2?'Consistent':'Volatile')}${stat('Model valuation',fair(g,i)>price(g,i)*1.1?'Potentially undervalued':'Near or above model estimate')}</div>`;}
+
+// Historical research is separate from league scores and market history.
+const research15=(()=>{
+ const sports={NBA:'basketball/nba',NFL:'football/nfl',MLB:'baseball/mlb',NHL:'hockey/nhl'}
+ const cached=new Map(),failures=new Map()
+ const statKey=(code,pid,kind)=>code+'/'+pid+'/'+kind
+ function lookup(code,pid,kind,force=false){
+  if(!/^\d{1,12}$/.test(pid))return Promise.reject(Error('Unknown athlete'))
+  const id=statKey(code,pid,kind),old=cached.get(id)
+  if(old&&(old.pending||!force&&Date.now()-old.at<(kind==='depthcharts'?1800000:600000)))return old.result
+  if(!force&&Date.now()-(failures.get(id)||0)<30000)return Promise.reject(Error('No data'))
+  const date=new Date(),month=date.getUTCMonth()+1
+  const season=date.getUTCFullYear()+(code==='NBA'||code==='NHL'?(month>=8?1:0):code==='NFL'&&month<3?-1:0)
+  const url=kind==='depthcharts'?'https://sports.core.api.espn.com/v2/sports/'+sports[code].replace('/','/leagues/')+'/seasons/'+season+'/teams/'+pid+'/depthcharts':
+             'https://site.web.api.espn.com/apis/common/v3/sports/'+sports[code]+'/athletes/'+pid+'/'+kind+(kind==='gamelog'?'?season='+season:'')
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000)
+  const item={at:Date.now(),pending:true}
+  item.result=fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal,cache:force?'reload':'default'}).then(async r=>{
+   if(!r.ok)throw Error('Report unavailable')
+   const doc=await r.json()
+   const parsed=kind==='depthcharts'?depth(doc,code,pid):kind==='stats'?seasonStats(doc,code):lastGames(doc,code)
+   failures.delete(id)
+   return parsed
+  }).catch(err=>{cached.delete(id);failures.set(id,Date.now());throw err}).finally(()=>{clearTimeout(timer);item.pending=false})
+  cached.set(id,item)
+  if(cached.size>60)cached.delete(cached.keys().next().value)
+  return item.result
+ }
+ const numeric=v=>{
+  if(typeof v==='number'&&Number.isFinite(v))return v
+  if(typeof v!=='string')return null
+  const s=v.trim().replaceAll(',','')
+  if(/^\d+:[0-5]\d$/.test(s)){const [m,sec]=s.split(':').map(Number);return m+sec/60}
+  if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s))return null
+  return Number.isFinite(+s)?+s:null
+ }
+ const toMap=(names,stats)=>Object.fromEntries(names.map((key,k)=>[key,numeric(stats[k])]))
+ const pick=(code,c)=>code==='NBA'?c.name==='averages':code==='NFL'?['passing','rushing','receiving'].includes(c.name):code==='MLB'?['career-batting','pitching','batting'].includes(c.name):!/(goalie|postseason|playoff)/i.test(c.name)
+ function seasonStats(doc,code){
+  if(!Array.isArray(doc?.categories))throw Error('No season data')
+  const byYear=new Map()
+  for(const c of doc.categories.filter(c=>pick(code,c))){
+   if(!Array.isArray(c.names))continue
+   for(const line of c.statistics||[]){
+    const yr=Number(line.season?.year)
+    if(!Number.isInteger(yr)||yr<1900||yr>2100||!Array.isArray(line.stats))continue
+    let season=byYear.get(yr)
+    if(!season){season={yr,label:String(line.season.displayName||yr).slice(0,12),cats:{}};byYear.set(yr,season)}
+    const name=c.name==='career-batting'?'batting':c.name,existing=season.cats[name]
+    const row=toMap(c.names,line.stats)
+    // For a traded player prefer the season total, otherwise retain the largest reported split.
+    if(!existing||(row.gamesPlayed??row.games??0)>=(existing.gamesPlayed??existing.games??0)){
+     if(existing)season.split=true
+     season.cats[name]=row
+    }else season.split=true
+   }
+  }
+  return [...byYear.values()].sort((a,b)=>b.yr-a.yr)
+ }
+ function lastGames(doc,code){
+  if(!Array.isArray(doc?.seasonTypes)||!Array.isArray(doc.names))throw Error('No game log')
+  const rows=new Map()
+  for(const type of doc.seasonTypes){
+   if(/preseason|spring training|exhibition|all.star/i.test(type.displayName))continue
+   for(const group of type.categories||[])for(const event of group.events||[]){
+    const key=String(event.eventId),info=doc.events?.[key],t=Date.parse(info?.gameDate)
+    if(!info||rows.has(key)||!Array.isArray(event.stats)||!Number.isFinite(t)||t>Date.now()||info.leagueAbbreviation&&info.leagueAbbreviation!==code)continue
+    if(!/^[WLT]$/i.test(info.gameResult||'')||/DNP|did not play|inactive/i.test(event.stats.join(' ')))continue
+    const line=toMap(doc.names,event.stats)
+    if(!Object.values(line).some(Number.isFinite))continue
+    if(code==='NBA'&&line.minutes===null)continue
+    if(code==='NHL'&&line.timeOnIcePerGame===null)continue
+    const opp=String(info.opponent?.abbreviation||info.opponent?.shortDisplayName||'').slice(0,12)
+    rows.set(key,{line,t,opp:(info.atVs==='@'?'at ':'vs ')+opp,post:/postseason|playoffs/i.test(type.displayName)})
+   }
+  }
+  return [...rows.values()].sort((a,b)=>b.t-a.t)
+ }
+
+ function depth(doc,code,tid){
+  if(!Array.isArray(doc?.items)||!doc.items.length)throw Error('No depth chart')
+  const list=[],team=teams14[code].find(t=>t[0]===tid)?.[1]
+  const fallback=new Map(defaultDepth(code,team).flatMap(r=>r[1]))
+  for(const group of doc.items){
+   if(code==='NHL'&&group.name!=='Default')continue
+   for(const [k,row] of Object.entries(group.positions||{})){
+    if(code==='NFL'&&!/^(qb|rb|hb|fb|te|wr)/i.test(k)||code==='NHL'&&k==='g')continue
+    const ids=[...(row.athletes||[])].sort((a,b)=>(a.rank??99)-(b.rank??99)).flatMap(a=>{
+     const id=String(a.athlete?.id||a.athlete?.$ref?.match(/\/athletes\/(\d+)/)?.[1]||'')
+     if(!/^\d{1,12}$/.test(id))return []
+     const player=rosters[code][playerIDs[code].get(id)]
+     return [[id,player?.name||fallback.get(id)||'Unlisted player']]
+    })
+    if(ids.length)list.push([k.toUpperCase().slice(0,8),ids])
+   }
+  }
+  if(!list.length)throw Error('Empty chart')
+  return list
+ }
+
+ const groupKey=(code,p)=>code==='MLB'?(positionType(p)==='BAT'?'BAT':'ARM'):code!=='NFL'?code:p.pos==='QB'?'PASS':['RB','FB'].includes(p.pos)?'RUN':'CATCH'
+ const sets={
+  NBA:[['MIN','minutes','avgMinutes'],['PTS','points','avgPoints'],['REB','totalRebounds','avgRebounds'],['AST','assists','avgAssists']],
+  RUN:[['CAR','rushingAttempts'],['TGT','receivingTargets'],['YDS','scrimmageYards'],['TD','allTd']],
+  CATCH:[['TGT','receivingTargets'],['REC','receptions'],['YDS','receivingYards'],['TD','receivingTouchdowns']],
+  PASS:[['ATT','passingAttempts'],['YDS','passingYards'],['TD','passingTouchdowns'],['INT','interceptions']],
+  BAT:[['AB','atBats'],['H','hits'],['HR','homeRuns'],['RBI','RBIs']],
+  ARM:[['IP','innings'],['K','strikeouts'],['BB','walks'],['ER','earnedRuns']],
+  NHL:[['TOI','timeOnIcePerGame','timeOnIcePerGame'],['G','goals'],['A','assists'],['PTS','points']]
+ }
+ const explanations={
+  NBA:'Minutes, points, rebounds and assists',RUN:'Carries, targets, scrimmage yards and touchdowns',CATCH:'Targets, catches, receiving yards and touchdowns',PASS:'Pass attempts, passing yards, touchdowns and interceptions',BAT:'At bats, hits, home runs and runs batted in',ARM:'Innings, strikeouts, walks and earned runs',NHL:'Ice time, goals, assists and points'
+ }
+ function fields(s,type){
+  const c=s.cats
+  const stats=type==='ARM'?c.pitching:type==='BAT'?c.batting:type==='NBA'?c.averages:type==='NHL'?Object.values(c).find(x=>x.games!=null):{...c.passing,...c.rushing,...c.receiving}
+  if(!stats)return null
+  const n=type==='NHL'?stats.games:['RUN','CATCH','PASS'].includes(type)?Math.max(...Object.values(c).map(v=>v.gamesPlayed||0)):stats.gamesPlayed
+  return n>0?{stats,n}:null
+ }
+ function values(type,row,n=0){
+  const stats={...row}
+  const combined=(a,b)=>row[a]==null&&row[b]==null?null:(row[a]||0)+(row[b]||0)
+  stats.scrimmageYards=combined('rushingYards','receivingYards')
+  stats.allTd=combined('rushingTouchdowns','receivingTouchdowns')
+  return sets[type].map(([label,key,avg])=>{
+   let v=stats[n&&avg?avg:key]
+   if(!Number.isFinite(v))return null
+   if(key==='innings')v=Math.trunc(v)+Math.round(v%1*10)/3
+   return n&&!avg?v/n:v
+  })
+ }
+ function val(type,n,k,avg=false){
+  if(!Number.isFinite(n))return '—'
+  if(type==='NHL'&&k===0){const sec=Math.round(n*60);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+  if(type==='ARM'&&k===0&&!avg)return Math.floor(n)+'.'+Math.round((n%1)*3)
+  if(type==='ARM'&&k===0)return n.toFixed(2)
+  return avg?n.toFixed(1):String(round(n))
+ }
+ function role(code,i,chart){
+  const [pid,tm]=feedRoster[code][i],p=rosters[code][i]
+  const choices=chart?.filter(([slot,rows])=>rows.some(([id])=>id===pid))||[]
+  const key=p.pos==='SP'?'P':p.pos
+  const score=([slot,rows])=>(slot===key||slot.replace(/\d+$/,'')===key?0:10)+rows.findIndex(([id])=>id===pid)
+  const selected=choices.sort((a,b)=>score(a)-score(b))[0]
+  if(!selected)return null
+  const [slot,rows]=selected
+  return {slot,rows,tm,index:rows.findIndex(([id])=>id===pid)}
+ }
+ function defaultDepth(code,team){return snapshot15[code]?.depth[team]||[]}
+ function digest(code,i,logs=[],seasons=[],chart=null){
+  const p=rosters[code][i],type=groupKey(code,p)
+  const yrs=seasons.flatMap(s=>{
+   const r=fields(s,type)
+   return r?[{name:s.label,n:r.n,split:s.split,values:values(type,r.stats,r.n)}]:[]
+  })
+  const games=logs.slice(0,5).map(x=>({...x,values:values(type,x.line)})).filter(x=>x.values.some(Number.isFinite))
+  const mean5=sets[type].map((m,k)=>{
+   const nums=games.map(x=>x.values[k]).filter(Number.isFinite)
+   return nums.length?mean(nums):null
+  })
+  return {type,games,mean5,yrs,depth:role(code,i,chart||defaultDepth(code,feedRoster[code][i][1]))}
+ }
+ async function load(code,i,force=false){
+  const [pid,team]=feedRoster[code][i],tid=teams14[code].find(t=>t[1]===team)?.[0]
+  const results=await Promise.allSettled(['gamelog','stats','depthcharts'].map(k=>lookup(code,k==='depthcharts'?tid:pid,k,force)))
+  const [logs,seasons,chart]=results.map(r=>r.value)
+  return {...digest(code,i,logs,seasons,chart),missing:results.map(r=>r.status==='rejected')}
+ }
+
+
+ function depthBlock(i,r,missing=false){
+  const p=athletes[i],src=missing?'Saved Dec 25, 2026':'ESPN'
+  if(!r)return `<small>${missing?'Depth chart unavailable.':'No depth position listed.'}</small>`
+  const row=(item,k)=>{
+   const [id,name]=item,j=playerIDs[g.sport].get(id)
+   const known=j!=null&&!!athletes[j]&&athletes[j].team===p.team
+   const inner=`<span>${k+1}</span><b>${E(name)}</b>${known?scores.marker14(j):''}${known&&j!==i?icon('chev',14):''}`
+   return known&&j!==i?`<button class="depthrow15" onclick="arena191.compareAthlete(${i},${j})" aria-label="Compare with ${E(name)}">${inner}</button>`:`<div class="depthrow15 ${j===i?'me15':''}">${inner}</div>`
+  }
+  return `<div class="caption15"><b>${E(r.tm)} · ${E(r.slot)} depth chart</b><small>${src}</small></div>
+   <div class="chart15">${r.rows.map(row).join('')}</div><small>Team order can change before the game.</small>`
+ }
+ function table(data){
+  const {type,games,yrs,mean5}=data
+  const row=(title,arr,avg=false,cls='')=>`<tr class="${cls}"><th scope="row">${title}</th>${arr.map((v,k)=>`<td>${val(type,v,k,avg)}</td>`).join('')}</tr>`
+  const cols=sets[type].map(c=>`<th scope="col">${c[0]}</th>`).join('')
+  const header=title=>`<thead><tr><th scope="col">${title}</th>${cols}</tr></thead>`
+  let html=''
+  if(games.length){
+   const result=games.map(x=>{
+    const date=new Date(x.t).toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric'})
+    return row(`${date} <span>${E(x.opp)}${x.post?' *':''}</span>`,x.values)
+   }).join('')
+   html+=`<table class="lines15">${header('Last '+games.length)}<tbody>${result}${row('Average',mean5,true,'avg15')}</tbody></table>`
+   if(games.some(x=>x.post))html+='<small>* Postseason</small>'
+  }else html+=`<small>${data.missing[0]?'Game log unavailable.':'No completed games reported.'}</small>`
+  if(yrs.length){
+   html+=`<table class="lines15">${header('Per game')}<tbody>${yrs.slice(0,3).map(y=>row(`${E(y.name)} <span>${y.n} GP${y.split?' †':''}</span>`,y.values,true)).join('')}</tbody></table>`
+   if(yrs.slice(0,3).some(y=>y.split))html+='<small>† Largest reported team split</small>'
+  }else html+=`<small>${data.missing[1]?'Season history unavailable.':'No regular season totals listed.'}</small>`
+  return html
+ }
+ async function showForm(i,force=false){
+  const el=modal.querySelector('[data-form15="'+i+'"]')
+  if(!el||!el.parentElement.open||!force&&el.dataset.started)return
+  const code=g.sport,team=athletes[i].team
+  el.dataset.started='1'
+  const d=role(code,i,defaultDepth(code,team))
+  el.innerHTML=`<small aria-live="polite">Loading game logs…</small>${d?depthBlock(i,d,true):''}`
+  const data=await load(code,i,force)
+  if(!el.isConnected||!modal.open||code!==g.sport||athletes[i]?.team!==team)return
+  el.innerHTML=`<small>${explanations[data.type]}</small>${table(data)}${depthBlock(i,data.depth,data.missing[2])}
+  <div class="caption15"><small>ESPN · Actual games</small><button class="link" onclick="arena191.research15.show(${i},true)">${icon('sync',14)} Refresh</button></div>`
+ }
+ function compareBlock(i,j){
+  const cell=(a,b,c)=>`<div class="duo15"><b>${a}</b><small>${b}</small><b>${c}</b></div>`
+  const metric=(label,format)=>cell(format(i),label,format(j))
+  const player=k=>`<button onclick="arena191.detail(${k})">${jersey(athletes[k],g.sport)}<b>${E(athletes[k].name)}</b><small>${E(athletes[k].team)} · ${E(athletes[k].pos)}</small></button>`
+  const status=k=>{const m=scores.availability14(k);return m.status==='Not listed'?'No listing':E(m.status)}
+  const area=$('#compare-rows')
+  area.dataset.a=i;area.dataset.b=j
+  area.innerHTML=`<div class="duonames15">${player(i)}${player(j)}</div>
+   ${metric('Status',status)}${metric('Price',k=>usd(price(g,k)))}${metric('Daily',k=>trend(lastReturn(g,k)))}
+   ${metric('All time',k=>trend(quotePeriod(k)))}${metric('Next target',k=>plain(target(g,k)))}${metric('Fair value',k=>usd(fair(g,k)))}
+   <div id="pair-log15"><small>Checking player histories…</small></div>`
+  const zone=$('#pair-log15'),code=g.sport
+  Promise.all([load(code,i),load(code,j)]).then(([a,b])=>{
+   if(!zone.isConnected||!modal.open||code!==g.sport)return
+   const group=(label,keys,fmt)=>`<h3>${label}</h3>${keys.map((key,n)=>cell(fmt(a,n),key,fmt(b,n))).join('')}`
+   const pos=r=>r.depth?E(r.depth.slot)+' #'+(r.depth.index+1):'—'
+   const avg=(r,n)=>r.games.length?val(r.type,r.mean5[n],n,true):'—'
+   const result=(r,n)=>r.yrs[0]?val(r.type,r.yrs[0].values[n],n,true):'—'
+   const summary=r=>sets[r.type].map(([name],n)=>name+' '+avg(r,n)).join(' · ')
+   zone.innerHTML=cell(pos(a),'Depth',pos(b))+(a.missing[2]||b.missing[2]?'<small>Saved depth data used where available.</small>':'')+
+    cell(a.games.length,'Games in log',b.games.length)+
+    (a.type===b.type?group('Last five · per game',sets[a.type].map(r=>r[0]),avg)+
+     group('Regular season · per game',['Season',...sets[a.type].map(r=>r[0])],(r,k)=>k?result(r,k-1):E(r.yrs[0]?.name||'—')):
+     `<h3>Last five · per game</h3>${cell(summary(a),'By role',summary(b))}`)+
+    ((a.missing[0]||b.missing[0]||a.missing[1]||b.missing[1])?'<small>Some stats are unavailable.</small>':'')
+  })
+ }
+ function compare(i,j){
+  const p=athletes[i],type=groupKey(g.sport,p)
+  const rank=k=>(groupKey(g.sport,k)===type?20:0)+(p.pos===k.pos?5:0)+(k.team===p.team?10:0)+(owner(g,k.id)===self?1:0)
+  const all=athletes.filter(k=>k.id!==i).map(k=>({k,v:rank(k)})).sort((a,b)=>b.v-a.v||price(g,b.k.id)-price(g,a.k.id))
+  j??=all[0]?.k.id
+  show('Compare players',`<div class="pane cmp15">
+   <label class="search">${icon('search',18)}<input id="find15" aria-label="Search for another player" type="search" placeholder="Find another player"></label>
+   <select id="compare-choice" aria-label="Compare with"></select>
+   <div id="compare-rows"></div><button class="soft" onclick="arena191.detail(${i})">Back to ${E(p.name)}</button></div>`)
+  const input=$('#find15'),select=$('#compare-choice')
+  function choices(){
+   const query=normalize(input.value.trim()).replace(/[^a-z0-9]/g,'')
+   const found=all.filter(({k})=>normalize(k.name+k.team+k.pos).replace(/[^a-z0-9]/g,'').includes(query))
+   select.innerHTML=found.length?found.map(({k})=>`<option value="${k.id}">${E(k.name)} · ${E(k.team)} ${E(k.pos)}</option>`).join(''):'<option value="">No players found</option>'
+   const match=found.some(x=>x.k.id===j)
+   if(match)select.value=String(j)
+   else if(found.length)select.insertAdjacentHTML('afterbegin','<option value="" selected>Choose a player</option>')
+   if(found.length===1&&!match){select.value=String(found[0].k.id);select.onchange()}
+  }
+  select.onchange=()=>{if(select.value!==''){j=+select.value;compareBlock(i,j)}}
+  input.oninput=choices
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!select.value&&select.options.length>1)select.selectedIndex=1;select.onchange();input.blur()}}
+  choices();compareBlock(i,j)
+ }
+
+
+ function redraw(){
+  const area=modal.querySelector('#compare-rows')
+  if(!area||!modal.open)return
+  const y=modal.scrollTop
+  compareBlock(+area.dataset.a,+area.dataset.b)
+  modal.scrollTop=y
+ }
+ return {history:(code,i)=>lookup(code,feedRoster[code][i][0],"gamelog"),show:showForm,compare,redraw}
+})()
+function compareAthlete(i,j){research15.compare(i,j)}
+function ticket(i,side){
+ if(side==="buy")scores.injuries14(g.sport)
+ const lock=scores.tradeLock(g,i)
+ if(lock){show('Trading paused',`<div class="pane">${person(i)}<p>${E(lock)}. Trading opens at the verified price after the final.</p><button class="primary" onclick="arena191.scores.gameDesk()">Game updates</button></div>`);return}
+ const buy=side==='buy',max=buy?maxBuy(g,self,i):holding(g,me,i),q=price(g,i)
+ let defaultAmt=buy?Math.min(Math.floor(max/1e4)/100,5):round(max/1e6)
+ order={i,side,max,q,amt:0,full:!buy}
+ show(g.auction?'Sealed bid':buy?'Buy shares':'Sell shares',`<form class="pane" onsubmit="arena191.submitTrade(event)"><div class="row">${person(i)}<b>${usd(q)}</b></div>
+ ${buy?'<div id="order-risk"></div>':''}
+ ${pair(buy?'Buying power':'Position value',money(buy?me.cash:max))}
+ <label>${g.auction?'Opening investment':'Trade amount'} in millions<div class="amount"><b>$</b><input type="number" id="amt" aria-label="Amount in millions" inputmode="decimal" min="0" step="any" value="${defaultAmt||''}" placeholder="0" oninput="arena191.editOrder()"><b>M</b></div></label>
+ <div class="presets">${[1,5,10].map(n=>`<button type="button" ${max<n*1e6?'disabled':''} onclick="arena191.setAmt(${n})">$${n}M</button>`).join('')}<button type="button" id="maxOrder" onclick="arena191.setAmt(${round(max/1e6)},true)">${buy?'Max':'Sell all'}</button></div>
+ <div id="estimate"></div>
+ <p class="muted">${g.auction?'Your bid becomes your investment at the IPO price. A higher computer bid wins the athlete. Losing costs nothing.':buy?'Exclusive ownership starts at $1M. New purchases can bring a position up to 30% of portfolio value. We reserve $1M for each unfilled starting slot.':'Selling all your shares releases this athlete to the league. Partial sales keep at least $1M in the position.'}</p>
+ <div class="actions"><button class="soft" type="button" onclick="arena191.detail(${i})">Cancel</button><button id="confirmOrder" class="${buy?'primary':'danger'} wide">${g.auction?'Submit bid':buy?'Confirm buy':'Confirm sale'}</button></div></form>`)
+ updateOrder()
+}
+function setAmt(n,full=false){order.full=full;$('#amt').value=n;updateOrder()}
+function updateOrder(){
+ const {i,side,max,q}=order,buy=side==='buy',raw=+$('#amt').value,amt=order.full?max:Math.round(raw*1e6)
+ $('#maxOrder').setAttribute('aria-pressed',order.full)
+ let error=''
+ const ack=scores.ticketReport14(i)
+ if(!buy&&!me.hold[i])error='Position already sold.';else if(scores.tradeLock(g,i))error='Trading paused · '+scores.tradeLock(g,i)
+ else if(q!==price(g,i)||Math.abs((buy?maxBuy(g,self,i):holding(g,me,i))-max)>.01)error='Your quote or buying power changed. Reopen the order to review it.'
+ else if(max<.01||buy&&!me.hold[i]&&max<1e6)error='No room for this trade. Sell shares or close a position first.'
+ else if(!Number.isFinite(amt)||amt<.01)error='Enter a positive amount.'
+ else if(amt>max+(buy?.001:.01))error='Maximum for this trade is '+usd(max)+'.'
+ else if(buy&&!me.hold[i]&&amt<1e6)error='Start with at least $1M.'
+ else if(!buy&&max-amt>.01&&max-amt<1e6)error='Keep $1M or use Sell all.'
+ if(!error&&!ack)error="Review availability before buying."
+ order.amt=amt
+ $('#confirmOrder').disabled=!!error
+ $('#estimate').innerHTML=error?`<p class="neg" role="alert">${error}</p>`:pair('Fractional shares',plain(amt/q))+pair(order.full&&!buy?'Full position':'Trade value',money(amt))+pair('Cash after trade',money(me.cash+amt*(buy?-1:1)))
+}
+function teamInfo(n){
+ const t=g.teams[n]
+ show('Franchise profile',`<div id="public-team" data-index="${n}" class="pane"><div class="identity">${emblem(t.logo,64)}<div><h3>${E(t.name)}</h3><small>${role(g,n)} · ${record(t)}</small></div></div>
+ ${pair('Portfolio',compact(value(g,t)))}${pair('This week',trend(weekly(g,t)))}${pair('Buying power',compact(t.cash))}<h3>Positions</h3>${owned(t).map(i=>`<button class="row activity" onclick="arena191.detail(${i})">${person(i,'',true)}<b>${compact(holding(g,t,i))}</b></button>`).join('')||'<p>No positions yet.</p>'}<details><summary>Trade history</summary>${ledger(n)}</details></div>`)
+}
+function matchup(){
+ const a=weekStart(g),b=g.day+Number(partial(g))
+ const toLine=(t,c)=>({color:c,vals:piece(t.history.slice(a,b+1).concat(partial(g)?[value(g,t)]:[]).map(v=>net(v,t.open)),a)})
+ const need=round(weekly(g,them))-round(weekly(g,me)),gap=me.open*(1+weekly(g,them)/100)-value(g,me)
+ show('Week '+weekNumber(week())+' matchup',`<div id="match-trace" class="pane">${[me,them].map((t,i)=>`<button class="row activity" onclick="arena191.teamInfo(${i?opp:self})"><span class="identity">${emblem(t.logo,46)}<span><b>${E(t.name)}</b><small>${record(t)} · ${compact(value(g,t))}</small></span></span><strong class="${i?'purple':'lime'}">${pct(weekly(g,t))}</strong></button>`).join('')}
+ ${b>a?graph([toLine(me,colors[0]),toLine(them,colors[1])],(v,axis)=>axis?v.toFixed(1)+'%':pct(v),['Open',...Array.from({length:b-a},(_,i)=>scores.weekday(i).slice(0,2))],{day:x=>x===a?'Opening':scores.weekday(x-1)}):'<p>The comparison chart begins after the first close.</p>'}
+ <h3>${finished(g)?'Final spread':need>0?'Comeback calculator':need===0?'All square':'Your lead'}</h3>
+ <p>${need===0?'Both franchises have the same weekly return.':`${Math.abs(need).toFixed(2)} percentage points ${need>0?'behind':'ahead'}. ${need>0&&!finished(g)&&me.cash>0?`If other positions stay flat, you need ${money(gap)} more to draw level, about ${pct(gap/me.cash*100)} on your remaining cash.`:'The winner is determined by percentage growth from the week’s opening value.'}`}</p>
+ ${pair('Your opening value',money(me.open))}${pair('Their opening value',money(them.open))}${pair('Days left',finished(g)?0:Math.max(0,start(week()+1)-g.day))}
+ <button class="soft wide" onclick="arena191.teamInfo(${opp})">Opponent portfolio</button></div>`)
+}
+function diversification(){
+ const total=value(g,me),ids=owned(me)
+ if(!ids.length)return '<p>Buy an athlete to see your exposure by team and position.</p>'
+ const bars=key=>{
+  const by=new Map()
+  for(const i of ids){const group=athletes[i][key];by.set(group,(by.get(group)||0)+holding(g,me,i)/total*100)}
+  return [...by].sort((a,b)=>b[1]-a[1]).map(([name,weight])=>`<div class="exp13"><b>${E(name)}</b><div class="track13"><i style="width:${weight}%"></i></div><span>${weight.toFixed(1)}%</span></div>`).join('')
+ }
+ const largest=ids.sort((a,b)=>holding(g,me,b)-holding(g,me,a))[0],w=holding(g,me,largest)/total
+ return `<div class="risk13"><h3>Portfolio exposure</h3>
+ <p>${E(athletes[largest].name)} is your largest position at ${(w*100).toFixed(1)}%. A 10% drop would lower your portfolio by ${money(.1*holding(g,me,largest))} if other prices stayed flat.</p>
+ <small>Share of portfolio including cash</small>
+ <div class="riskcols"><section><h3>By team</h3>${bars('team')}</section><section><h3>By position</h3>${bars('pos')}</section></div></div>`
+}
+function weeklyPositions(n,w){
+ const a=start(w),b=start(w+1),qty={},delta={},events=g.events.filter(e=>e.n===n)
+ for(const e of events)if(e.day<a)qty[e.i]=(qty[e.i]||0)+(e.side==='buy'?1:-1)*e.shares
+ for(let d=a;d<Math.min(b,g.day+1);d++){
+  for(const e of events)if(e.day===d)qty[e.i]=(qty[e.i]||0)+(e.side==='buy'?1:-1)*e.shares
+  for(const [i,s] of g.stocks.entries()){
+   const r=s.games.find(v=>v.day===d)
+   if(!r)continue
+   const units=r.owner===undefined?qty[i]||0:r.owner===n?r.units:0
+   if(units>1e-6)delta[i]=(delta[i]||0)+units*(s.prices[d+1]-s.prices[d])
+  }
+ }
+ return Object.entries(delta).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).map(([i,v])=>pair(E(athletes[i].name),`<span class="${tone(v)}">${signedCash(v)}</span>`)).join('')||'<p>No priced holdings this week.</p>'
+}
+function weekDetail(w,a,b){
+ const report=g.report[w-1]?.find(r=>r.a===a&&r.b===b)
+ show('Week '+weekNumber(w)+' · '+(report?'Final':w===week(g)?'In play':'Upcoming'),`<div class="pane" id="week-result" data-week="${w}" data-a="${a}" data-b="${b}">${[a,b].map((n,j)=>`<section class="board13"><button class="row wide" onclick="arena191.teamInfo(${n})"><b>${E(g.teams[n].name)}</b>${report?trend(j?report.y:report.x):w===week(g)?trend(weekly(g,g.teams[n])):'—'}${icon('chev',14)}</button>
+ ${w<=week(g)?weeklyPositions(n,w):'<small>Waiting for the opening value</small>'}</section>`).join('')}<small>Each contribution uses shares held when the price changed. Select a franchise to see its current portfolio.</small></div>`)
+}
+
+ function content(index,focus=null){
+  const k=names[index]
+  if(view!==k||focus!==null){
+   scores.leave()
+   if(view!==k)resetFields()
+   view=k
+   if(k==='Live')scores.enter(focus)
+  }
+  const title=index>0&&index<4?`<div class="row title14"><h1>${view}</h1>${index===1?`<button onclick="arena191.breakdown()"><small class="${g.feed?'live14':''}">${!room.joined?'Preview':g.auction?'Draft':g.feed?'Live':'Sim'}</small> · ${compact(me.cash)} cash</button>`:`<small>${E(g.title)}</small>`}</div>`:''
+  const need=Math.max(0,5-owned(me).length)
+  const setup=index===1&&room.joined&&!g.auction&&!room.ended&&need?`<div class="starter14"><small>${need} more for a full lineup</small>${!g.feed?'<button type="button" class="link" data-go="quick">Quick picks</button>':''}</div>`:''
+  const activity=index===3&&sub==='Standings'&&room.trades?.length?`<details class="details14 leagueActivity191"><summary>Recent league activity ${icon('down',16)}</summary>
+   ${room.trades.map(t=>`<button class="row activity trade13" onclick="arena191.detail(${t.i})">${person(t.i,E(g.teams[t.n].name)+' · '+pretty(t.day),true)}<b class="${t.side==='buy'?'lime':'purple'}">${t.side==='buy'?'Bought':'Sold'} ${compact(t.amount)}</b></button>`).join('')}</details>`:''
+  return title+setup+[dashboard,market,portfolio,standings,scores.page][index]()+activity
+ }
+ function mount(){
+  if(view==='Market')marketList()
+  if(view==='Live')scores.run()
+  if(['Overview','Market','Portfolio'].includes(view))shared.calendar15.refreshRows()
+  if(modal.open){
+   if($('#amt')&&order)updateOrder()
+   else if($('#live-athlete'))renewDetail15()
+   else if($('#compare-choice'))research15.redraw()
+  }
+ }
+ function updateLive(){scores.render();if(modal.open&&$('#amt')&&order)updateOrder();else if(modal.open&&$('#live-athlete'))renewDetail15()}
+ return {bind,suspend,stop,dismiss,content,mount,updateLive,reports,nav,detail,breakdown,watch,more,searchMarket,filterMarket,filters14,clearFilters,
+  setWeek,matchup,teamInfo,weekDetail,leagueTab,portfolioTab,changePeriod,compareAthlete,research15,athleteRange,ticket,submitTrade,setAmt,editOrder,
+  updateOrder,nominate,keepPlaying,gameDesk,retry,scores}
+}
+const arena191=makeArena191(scores)
+
+
+
 const online17=(()=>{
+
+ // Configuration and clocks for the two-manager online draft.
+ let feature19=false,syncAt19=0,serverAt19=0,pulse19=null
+ let find19='',pos19='',shown19=20,selected19=null,board19='players',refresh19=0
+ const drafting19=r=>!!(r?.draft19&&r.draft19.state!=='complete')
+ const now19=()=>serverAt19?serverAt19+performance.now()-syncAt19:Date.now()
+ const fmt19=n=>'$'+(n/1000000)+'M'
+ const time19=t=>new Date(t).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})
+ const digits19=n=>String(n).padStart(2,'0')
+ const picker19=t=>{
+  const d=new Date(t)
+  return new Date(t-d.getTimezoneOffset()*60000).toISOString().slice(0,16)
+ }
+ function recordTime19(data,start){
+  if(Number.isFinite(data.serverNow19)){
+   const at=performance.now()
+   // Estimate transit time on the way back. The server always decides the winner.
+   syncAt19=at;serverAt19=data.serverNow19+Math.min(350,(at-start)/2)
+  }
+  feature19=data.bidDrafts19===true
+ }
+ function setupFields19(d=null){
+  const instant=d?.startsAt===0
+  const date=d?.startsAt>now19()?d.startsAt:Math.ceil((now19()+600000)/300000)*300000
+  return `<section class="setup19" id="setup19" ${d?'':'hidden'}>
+   <div class="intro19">${icon('clock',16)} <b>10 seconds per bid</b><span>$30M cap</span></div>
+   <label>Bidding starts<select name="start19"><option value="date">At a scheduled time</option><option value="join" ${instant?'selected':''}>When both managers join</option></select></label>
+   <label id="dateLabel19">Draft date and time<input name="when19" type="datetime-local" value="${picker19(date)}"></label>
+   <small id="local19"></small>
+   <label class="slot19">Players per manager<select name="target19">${Array.from({length:11},(_,k)=>`<option value="${k+5}" ${k+5===(d?.target||5)?'selected':''}>${k+5}</option>`).join('')}</select></label>
+   <small>Either manager can open bidding. A raise of $1M or more resets the clock. The winning bid buys shares.</small>
+  </section>`
+ }
+ function setupState19(){
+  const form=root.querySelector('form')
+  if(!form||!form.elements.start19)return
+  const f=form.elements,enabled=!f.format19||f.format19.value==='auction'
+  const date=enabled&&f.start19.value==='date'
+  root.querySelector('#setup19').hidden=!enabled
+  root.querySelector('#dateLabel19').hidden=!date
+  f.when19.disabled=!date;f.when19.required=date
+  const t=new Date(f.when19.value).getTime()
+  root.querySelector('#local19').textContent=date?(Number.isFinite(t)?time19(t)+' · your time':'Choose your local start time.'):
+   room?.joined?'Bidding opens as soon as you save.':'Bidding opens on the second manager’s arrival.'
+  if(f.format19)describe()
+ }
+ function draftConfig19(form){
+  const scheduled=form.start19==='date',t=scheduled?new Date(form.when19).getTime():0
+  if(scheduled&&(!Number.isFinite(t)||t<=now19()||picker19(t)!==form.when19)){
+   msg('Pick a future date and time in your time zone.',true)
+   return null
+  }
+  return {startsAt:t,target:Number(form.target19)}
+ }
+ function editDraft19(){
+  if(!room?.canDraft19)return
+  const old=room.draft19
+  paint('setup19',`<form class="c16form setupForm19">
+   <span class="o17tag">${E(room.title)} · ${room.sport}</span><h3>${old?'Change draft time':'Schedule a bid draft'}</h3>
+   ${setupFields19(old||{startsAt:-1})}
+   <small>Trading opens after both managers finish drafting. ${room.mode==='live'?'Only games starting after the draft count.':''}</small>
+   <button class="primary wide">${old?'Save changes':'Schedule draft'}</button>${btn('return','Cancel','c16sub')}</form>`)
+  setupState19()
+ }
+ function scheduleNotice19(r){
+  if(!r.draft19)return r.canDraft19?btn('setup19',icon('date',17)+' Schedule a bid draft','soft wide'):''
+  const d=r.draft19
+  return `<section class="o17hero date19">
+   <span class="o17tag">Bid draft · ${d.target} picks each</span>
+   <b>${d.startsAt?E(time19(d.startsAt)):'Starts when your friend joins'}</b>
+   <small>${d.startsAt?'Both managers must join. A late arrival opens bidding immediately.':'You both start with $100M.'}</small>
+   ${r.canDraft19?btn('setup19','Edit draft settings','link'):''}</section>`
+ }
+ function reset19(){
+  selected19=null;board19='players';find19='';pos19='';shown19=20
+ }
+ function tick19(){
+  if(!here()||!drafting19(room)||document.hidden)return
+  const d=room.draft19,lot=d.current
+  const target=lot?.until||d.startsAt,ms=Math.max(0,target-now19())
+  const mini=root.querySelector('#clock191')
+  if(mini)mini.textContent=Math.ceil(ms/1000)+'s'
+  const t=root.querySelector('#seconds19')
+  if(t&&lot){
+   t.textContent=Math.ceil(ms/1000)
+   const arc=root.querySelector('#arc19')
+   arc.style.strokeDashoffset=100-Math.min(100,ms/100)
+   arc.closest('.clock19').classList.toggle('urgent19',ms<=3000)
+   const b=root.querySelector('#bid19')
+   if(ms<=0&&b){b.disabled=true;b.textContent='Confirming winner…'}
+  }
+  const until=root.querySelector('#until19')
+  if(until){
+   const s=Math.ceil(ms/1000),days=Math.floor(s/86400)
+   until.textContent=s?(days?days+'d ':'')+[Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(digits19).join(':'):'Opening draft…'
+  }
+ }
+ function watch19(){
+  clearInterval(pulse19);pulse19=null
+  if(!here()||document.hidden||!drafting19(room)||page!=='game')return
+  const d=room.draft19
+  if(d.current||d.state==='scheduled'){
+   tick19()
+   pulse19=setInterval(tick19,d.current?90:450)
+  }
+ }
+ function nextPoll19(){
+  const d=room.draft19
+  const until=d.current?.until||(d.state==='scheduled'?d.startsAt:0)
+  const gap=until?until-now19():Infinity
+  const rate=d.state==='scheduled'&&gap>15000?7500:d.current?700:950
+  const retry=refresh19?Math.min(6000,800*refresh19):0
+  return Math.max(retry,Math.max(90,Math.min(rate,gap+100)))
+ }
+ // Polls never disable the bid button. An outstanding read cannot replace a
+ // newer bid, a different page, or another account's room.
+ async function poll19(){
+  if(!here()||pending||!room||page!=='game'||document.hidden)return
+  const before=room,k=runId
+  const current=()=>active(k)&&!pending&&room===before&&page==='game'
+  try{
+   const data=await send(k,'view',{id:before.id,rev:before.rev})
+   if(!current())return
+   refresh19=0
+   if(data.room&&data.room.rev>=before.rev)useRoom(data.room,before)
+   status('Synced')
+  }catch(e){
+   if(!current())return
+   if([401,403].includes(e.status)){promptAccount(e.message);return}
+   if(e.status===404){remember(null);room=null;paint('error',`<p>${E(e.message)}</p>${btn('list','Online leagues','primary')}`);return}
+   if(e.status!==409){refresh19++;status('Retrying…',true)}
+  }finally{
+   if(current())plan()
+  }
+ }
+
+
+
+ function team19(n){return n===room.pos?'You':E(room.teams[n].name)}
+ function max19(){
+  const left=room.draft19.target-count(my())
+  return left>0?Math.min(30,Math.floor(my().cash/1e6)-(left-1)):0
+ }
+ function teams19(){
+  const r=room,d=r.draft19
+  return `<div class="seats19">${[r.pos,1-r.pos].map(n=>{
+   const t=r.teams[n],p=count(t)
+   return `<div class="seat19 ${d.current?.n===n?'ahead19':''}">
+    <div>${emblem(t.logo,26)}<b>${team19(n)}</b></div>
+    <div><strong>${fmt19(t.cash)}</strong><small>${p}/${d.target} picks</small></div>
+    <div class="dots19" aria-hidden="true">${Array.from({length:d.target},(_,i)=>`<i class="${i<p?'got19':''}"></i>`).join('')}</div>
+   </div>`
+  }).join('')}</div>`
+ }
+ function won19(w){
+  const p=player(w.i)
+  return `<div class="win19">${jersey(p,room.sport)}<span class="c16label"><b>${E(p.name)}</b><small>${team19(w.n)} · ${E(p.team)} ${E(p.pos)} · ${w.count} bid${w.count===1?'':'s'}</small></span><b>${fmt19(w.amount)}</b></div>`
+ }
+ function wins19(){
+  const d=room.draft19
+  return d.wins.length?d.wins.slice().reverse().map(won19).join(''):'<p class="o17empty">Winning bids will appear here.</p>'
+ }
+ function summary19(){
+  const r=room,d=r.draft19
+  if(!d)return r.canDraft19&&tab===0?btn('setup19',icon('date',17)+' Schedule a bid draft','soft wide'):''
+  if(d.state!=='complete'||![0,3].includes(tab))return ''
+  const last=d.wins.at(-1)
+  return `<details class="recap19 details14"><summary>${icon('check',17)} Draft results · ${d.wins.length} picks ${icon('down',16)}</summary>
+   <small>${E(time19(d.closedAt))} · Final pick by ${E(r.teams[last.n].name)}</small>${wins19()}</details>`
+ }
+ function choices19(){
+  const r=room,q=normalize(find19).trim().replace(/[^a-z0-9]/g,'')
+  const keys=r.prices.map((_,i)=>i).filter(i=>{
+   const p=player(i)
+   return p&&held(i)===-1&&(!pos19||pos19===p.pos)&&(!q||normalize(p.name+p.team+p.pos).replace(/[^a-z0-9]/g,'').includes(q))
+  }).sort((a,b)=>r.prices[b]-r.prices[a])
+  if(!keys.length)return '<p class="o17empty">No available players match your search.</p>'+btn('reset19','Clear filters','link')
+  return keys.slice(0,shown19).map(i=>{
+   const p=player(i),flag=health(i)
+   const risk=flag&&['amber','red'].includes(flag.tone)?` · <span class="o17warn">${E(flag.status)}</span>`:''
+   return btn('player19_'+i,`${jersey(p,r.sport)}<span class="c16label"><b>${E(p.name)}</b><small>${E(p.team)} · ${E(p.pos)}${risk}</small></span><span class="bidPrice19">${usd(r.prices[i])}</span>${icon('chev',15)}`,'o17item')
+  }).join('')+(keys.length>shown19?btn('more19','More players','soft wide more19'):'')
+ }
+ function list19(){
+  const r=room
+  const positions=[...new Set(rosters[r.sport].slice(0,r.prices.length).map(p=>p.pos))].sort()
+  return `<section class="pool19">
+    <div class="filter19"><label>${icon('search',17)}<input type="search" id="search19" placeholder="Player or team" autocomplete="off" aria-label="Search available players" value="${E(find19)}"></label>
+    <select name="pos19" aria-label="Position"><option value="">All positions</option>${positions.map(p=>`<option ${pos19===p?'selected':''}>${E(p)}</option>`).join('')}</select></div>
+    <div class="o17row legend19"><small>Available players</small><small>Price per share</small></div>
+    <div id="list19">${choices19()}</div></section>`
+ }
+ function rerender19(){
+  const el=root.querySelector('#list19')
+  if(el)el.innerHTML=choices19()
+ }
+ function clockFace19(){
+  return `<div class="clock19" role="timer" aria-label="Seconds left to bid">
+   <svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><circle id="arc19" cx="40" cy="40" r="36" pathLength="100" stroke-dasharray="100" stroke-linecap="round"/></svg>
+   <span><strong id="seconds19">10</strong><small>SEC</small></span></div>`
+ }
+ function bidForm19(i){
+  const d=room.draft19,l=d.current,min=(l?.amount||0)/1e6+1,max=max19()
+  if(l?.n===room.pos)return `<div class="leading19">${icon('check',18)} You’re leading at ${fmt19(l.amount)}</div>`
+  if(!max)return '<p>Your lineup is full. Watch the remaining picks here.</p>'
+  if(min>max)return `<p>Your remaining bid limit is $${max}M. The next bid is $${min}M.</p>`
+  return `<form id="bidForm19" data-i="${i}" data-rev="${room.rev}">
+    <div class="o17row"><label for="bidAmount19">Your ${l?'next':'opening'} bid</label>
+    <small>$${min}M min · $${max}M max</small></div>
+    <div class="amount19">
+     ${btn('minus19','−','step19','aria-label="Subtract one million" disabled')}
+     <div class="entry19"><span>$</span><input id="bidAmount19" name="bidAmount19" value="${min}" aria-label="Your bid in millions" required min="${min}" max="${max}" step="1" type="number" inputmode="numeric"><span>M</span></div>
+     ${btn('plus19','+','step19',`aria-label="Add one million" ${max===min?'disabled':''}`)}
+     ${btn('max19','Max','step19 limit19',max===min?'disabled':'')}
+    </div>
+    <button class="primary wide" id="bid19" type="submit">${l?'Raise to':'Bid'} $${min}M${min===30?' · Win now':''}</button>
+    <small id="after19">${fmt19(my().cash-min*1e6)} left if you win</small>
+   </form>`
+ }
+ function adjust19(op){
+  const el=root.querySelector('#bidAmount19')
+  if(!el)return
+  const min=+el.min,max=+el.max
+  let m=Number(el.value)
+  if(op){m=op==='max19'?max:Math.max(min,Math.min(max,Math.round(m)+(op==='plus19'?1:-1)));el.value=m}
+  const ok=Number.isInteger(m)&&m>=min&&m<=max,l=room.draft19.current
+  const bid=root.querySelector('#bid19')
+  bid.disabled=!ok
+  bid.textContent=ok?(l?'Raise to':'Bid')+' $'+m+'M'+(m===30?' · Win now':''):'Enter a valid bid'
+  root.querySelector('[data-go="minus19"]').disabled=m<=min
+  root.querySelector('[data-go="plus19"]').disabled=m>=max
+  root.querySelector('[data-go="max19"]').disabled=m===max
+  root.querySelector('#after19').textContent=ok?fmt19(my().cash-m*1e6)+' left if you win':'Use whole millions from $'+min+'M to $'+max+'M.'
+  tick19()
+ }
+ function place19(form){
+  const el=root.querySelector('#bidForm19')
+  if(!el||!drafting19(room)||+el.dataset.rev!==room.rev)return
+  const i=+el.dataset.i,amount=Number(form.bidAmount19)*1000000,d=room.draft19
+  if(d.current?.until<=now19()){tick19();return}
+  if(!Number.isInteger(amount)||amount%1e6||amount<(d.current?.amount||0)+1e6||amount>max19()*1e6)return adjust19()
+  const before=room
+  work(async k=>{
+   const data=await send(k,'bid19',{id:before.id,rev:before.rev,i,amount})
+   if(active(k))useRoom(data.room,before)
+  })
+ }
+ function spotlight19(i){
+  const r=room,d=r.draft19,l=d.current,p=player(i),flag=health(i)
+  const risk=flag&&['amber','red'].includes(flag.tone)?`<small class="o17warn">${E(flag.status)} · Check availability before bidding.</small>`:''
+  return `<section class="spot19">
+   <div class="o17row"><span class="o17tag">${l?'Live bidding':'Open bidding'} · Pick ${d.wins.length+1}</span>${!l?btn('clear19','Change player','link'):''}</div>
+   <div class="athlete19">${jersey(p,r.sport)}<div><h3>${E(p.name)}</h3>
+    <small>${E(p.team)} · ${E(p.pos)} · ${usd(r.prices[i])} per share</small></div></div>${risk}
+   ${l?`<div class="live19"><div aria-live="polite"><small>Highest bid</small><strong>${fmt19(l.amount)}</strong>
+    <span>${E(r.teams[l.n].name)}${r.pos===l.n?' · You':''}</span></div>${clockFace19()}</div>`:''}
+   ${d.state==='scheduled'?'<small>You can bid on this player once the draft opens.</small>':bidForm19(i)}
+   ${l?`<div class="bids19"><small>Bid history</small><div>${l.bids.slice().reverse().map(b=>`<span>${team19(b.n)} <b>${fmt19(b.amount)}</b></span>`).join('')}</div></div>`:
+   '<small>Each raise resets the 10-second timer. $30M wins immediately.</small>'}
+   </section>`
+ }
+ function draftRoom19(){
+  const d=room.draft19,l=d.current,upcoming=d.state==='scheduled',picked=d.wins.length,last=d.wins.at(-1)
+  const i=l?.i??selected19
+  const time=upcoming?`<div class="start19"><div class="o17row"><span class="o17tag">Bidding opens in</span>${room.canDraft19?btn('setup19',icon('edit',15)+' Edit','link'):''}</div>
+   <strong id="until19" role="timer">—</strong><small>${E(time19(d.startsAt))}</small></div>`:''
+  const info=last?`<div class="sold19" role="status">${icon('check',16)}<span>${team19(last.n)} won <b>${E(player(last.i).name)}</b> for <b>${fmt19(last.amount)}</b></span></div>`:''
+  const helper=upcoming?'Browse players while you wait.':max19()?'Pick a player to start bidding.':'Your lineup is full. Waiting on your opponent.'
+  const pool=i!==null?spotlight19(i):`${info}<div class="o17nav nav19">
+    ${btn('players19','Players','',`aria-pressed="${board19==='players'}"`)}
+    ${btn('wins19','Draft picks · '+picked,'',`aria-pressed="${board19==='picks'}"`)}</div>
+    ${board19==='players'?`<small class="hint19">${helper}</small>${list19()}`:`<div>${wins19()}</div>`}`
+  return `<div class="draft19"><div class="o17row title19"><div><span class="o17tag">${E(room.title)} · ${room.sport}</span>
+   <h3>Bid draft</h3></div><span class="o17badge ${upcoming?'':'yes'}">${upcoming?'Scheduled':('Pick '+(picked+1)+' of '+d.target*2)}</span></div>
+   ${time}${i!==null?pool+teams19():teams19()+pool}
+   <small class="foot19">${room.mode==='live'?'Only games starting after the draft count. ':''}Bids use virtual cash. Reserve $1M per open pick.</small></div>`
+ }
+ function action19(key){
+  if(key==='setup19'){editDraft19();return true}
+  if(!drafting19(room)||page!=='game')return false
+  if(['plus19','minus19','max19'].includes(key)){adjust19(key);return true}
+  if(key==='more19'){shown19+=25;rerender19();return true}
+  if(key==='reset19'){reset19();display();return true}
+  if(['players19','wins19'].includes(key)){board19=key==='players19'?'players':'picks';display();return true}
+  if(key==='clear19'){selected19=null;display();return true}
+  if(key.startsWith('player19_')&&!room.draft19.current){
+   const i=+key.split('_')[1]
+   if(player(i)&&held(i)===-1){selected19=i;display()}
+   return true
+  }
+  return false
+ }
+
+
  const savedKey='franchise.activeOnline183'
  function remember(id){
   try{if(id)localStorage.setItem(savedKey,id);else localStorage.removeItem(savedKey)}catch{}
@@ -5692,18 +7391,16 @@ const online17=(()=>{
  function leave(){
   remember(null);stop();modal.close();refresh();window.scrollTo(0,0)
  }
+
  function chrome183(){
   const header=document.getElementById('home183')
   if(!header)return
-  const nav=header.querySelector('nav')
-  nav.innerHTML=room?.joined?['Home','Market','Portfolio','League'].map((name,k)=>'<button type="button" data-index="'+k+'" '+(k===tab?'class="here" aria-current="page"':'')+'>'+icon(['Overview','Market','Portfolio','League'][k])+name+'</button>').join(''):''
-  nav.hidden=!room?.joined
-  nav.style.display=room?.joined?'':'none'
-  for(const button of nav.querySelectorAll('button'))button.onclick=()=>{
-   if(pending||!room)return
-   tab=+button.dataset.index;display()
-   if(tab===1&&room.mode==='live'&&!room.ended)refreshRoom(true)
-  }
+  const navigation=header.querySelector('nav')
+  const show=!!room&&['game','wait','test184'].includes(page)
+  navigation.hidden=!show;navigation.style.display=show?'':'none'
+  navigation.innerHTML=show?['Home','Market','Portfolio','League','Live'].map((name,k)=>
+   '<button type="button" data-index="'+k+'" '+(k===tab?'class="here" aria-current="page"':'')+'>'+icon(k?name:'Overview')+name+'</button>').join(''):''
+  for(const button of navigation.querySelectorAll('button'))button.onclick=()=>{if(room)go191(+button.dataset.index)}
  }
  function planFor(r){
   if(r.mode!=='live')return null
@@ -5717,6 +7414,9 @@ const online17=(()=>{
   return {size:p?p.ends[idx]-start:7,day:r.day-start}
  }
  function weekLabel183(r){
+  if(r.drafting)return 'Bid draft'
+  if(r.testDetails)return 'Week '+r.testDetails.current
+  if(r.test)return 'Test league'
   if(r.ended)return 'Final'
   if(r.mode!=='live')return 'Week '+weekOf(r)
   const p=planFor(r)
@@ -5754,7 +7454,7 @@ const online17=(()=>{
   }
  }).observe(document.body,{childList:true,subtree:true})
 
- const entry=()=>`<button type="button" class="c16entry o17entry" onclick="online17.open()"><span class="c16mark">${icon('swords',22)}</span><span class="c16label"><b>Play online</b><small>Create or join a two-player league</small></span>${icon('chev',18)}</button>`
+ const entry=()=>`<button type="button" class="c16entry o17entry" onclick="online17.open()"><span class="c16mark">${icon('swords',22)}</span><span class="c16label"><b>Play online</b><small>Play head-to-head or start a bid draft</small></span>${icon('chev',18)}</button>`
  const btn=(key,text,cls='soft',props='')=>`<button type="button" data-go="${key}" class="${cls}" ${props}>${text}</button>`
  const mode=r=>r.mode==='live'?'Live':'Simulation'
  const weekOf=r=>Math.min(14,1+Math.floor(r.day/7))
@@ -5765,10 +7465,11 @@ const online17=(()=>{
  const tidy=code=>code.toUpperCase().replace(/[\s-]/g,'')
  const short=name=>name.length>15?name.slice(0,14)+'…':name
  const sleepError=(msg,status=0)=>Object.assign(new Error(msg),{showUser:true,status})
- const views=['Home','Market','Portfolio','League']
- let root,uid='',timer,runId=0,pending=false,room=null,rooms=[],page='',tab=0,filter='',scope='All players',sort='Price',limit=35,choice=0,side='buy',lastSuccess=0
+ let root,uid='',timer,runId=0,pending=false,room=null,rooms=[],page='',tab=0,lastSuccess=0
  function here(){return root&&root.isConnected&&root===$('#o17')}
  function stop(){
+  arena191.stop()
+  clearInterval(pulse19);reset19();refresh19=0
   document.getElementById('main183')?.remove()
   document.body.classList.remove('online183')
   clearTimeout(timer);runId++;uid='';room=null;rooms=[];pending=false;root=null
@@ -5797,18 +7498,21 @@ const online17=(()=>{
  }
  async function request18(auth,action,fields){
   const cfg=cloud16.config
+  const bidRequest=action==='bid19'||action==='schedule19'||!!fields.draft19
+  const start=performance.now()
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),42000)
   try{
    const res=await fetch(cfg.url+'/functions/v1/franchise-league',{
     method:'POST',headers:{apikey:cfg.key,Authorization:'Bearer '+auth.access_token,'Content-Type':'application/json'},
-    body:JSON.stringify({protocol:17,action,...fields}),signal:controller.signal,cache:'no-store',referrerPolicy:'no-referrer'
+    body:JSON.stringify({protocol:bidRequest?19:17,client:19,action,...fields}),signal:controller.signal,cache:'no-store',referrerPolicy:'no-referrer'
    })
    const data=await res.json().catch(()=>({}))
    if(!res.ok||data.issue){
     const msg=data.issue||(res.status===401?'Sign in to your Franchise account again.':res.status===404?'The league server has not been installed yet.':'The league server could not respond. Try again.')
     throw sleepError(msg,res.status)
    }
-   if(!data.room&&!Array.isArray(data.rooms)&&!data.unchanged&&!data.removed)throw sleepError('Check the 1.7 server setup.')
+   recordTime19(data,start)
+   if(!data.room&&!Array.isArray(data.rooms)&&!data.unchanged&&!data.removed)throw sleepError('Check the league server setup.')
    return data
   }finally{clearTimeout(timeout)}
  }
@@ -5824,23 +7528,44 @@ const online17=(()=>{
  }
  function plan(){
   clearTimeout(timer)
+  watch19()
   if(!here()||!room||room.ended||document.hidden||!['wait','game'].includes(page))return
+  if(page==='game'&&drafting19(room)){
+   timer=setTimeout(poll19,nextPoll19())
+   return
+  }
+  if(page==='wait'&&drafting19(room)&&room.draft19.startsAt-now19()<15000){
+   timer=setTimeout(()=>refreshRoom(true),1000)
+   return
+  }
   timer=setTimeout(()=>refreshRoom(true),room.joined?(room.feed==='Catching up on finals'?2200:12000):6500)
  }
- function resume(){if(here()&&!pending&&room&&['game','wait'].includes(page)&&!document.hidden)refreshRoom(true)}
+ function resume(){
+  if(!here())return
+  if(document.hidden){clearTimeout(timer);clearInterval(pulse19);return}
+  if(pending||!room||!['game','wait'].includes(page))return
+  if(page==='game'&&drafting19(room)){clearTimeout(timer);watch19();poll19();return}
+  refreshRoom(true)
+ }
+ window.addEventListener('pageshow',resume)
  document.addEventListener('visibilitychange',resume)
  window.addEventListener('online',resume)
- function paint(name,body,keep=false){
+ function paint(name,body,keep=false,shared=false){
   if(!here())return
+  if(!shared)arena191.suspend()
+  root.className=shared?'shared191':'pane o17'
   for(const chart of root.querySelectorAll('[data-chart]'))charts.delete(+chart.dataset.chart)
   const y=keep?window.scrollY:0
   page=name
-  if(name==='game')body+='<small style="text-align:center">Franchise 1.8.3 Beta</small>'
+  if(name==='game')body+='<small style="text-align:center">Franchise 1.9.1 Beta</small>'
   if(name==='lobby'||name==='error'||name==='account')body+='<button class="soft wide" onclick="online17.leave()">Back to local leagues</button>'
-  const field=keep&&document.activeElement?.id==='o17search'?document.activeElement:null
+  const field=keep&&root.contains(document.activeElement)&&document.activeElement.type==='search'?document.activeElement:null
   const caret=field&&[field.selectionStart,field.selectionEnd]
   root.innerHTML=`<div role="status" aria-live="polite" class="o17msg"></div>${body}`
-  if(caret&&$('#o17search')){$('#o17search').focus({preventScroll:true});$('#o17search').setSelectionRange(...caret)}
+  if(caret&&!document.querySelector('dialog[open]')){
+   const input=root.querySelector('input[type=search]')
+   if(input){input.focus({preventScroll:true});input.setSelectionRange(...caret)}
+  }
   chrome183();window.scrollTo(0,y)
   plan()
  }
@@ -5863,9 +7588,9 @@ const online17=(()=>{
     try{
      const fresh=await send(k,'view',{id:room.id})
      if(!active(k))return
-     room=fresh.room;display()
+     useRoom(fresh.room,room)
      status('Synced')
-     if(!silent)msg('League updated. Check your positions and prices before trying again.',true)
+     if(!silent)msg(drafting19(room)?'The auction changed. Check the new bid before bidding again.':'League updated. Check your positions and prices before trying again.',true)
      return
     }catch{}
    }
@@ -5886,6 +7611,7 @@ const online17=(()=>{
   stop()
   modal.close()
   scores.leave()
+  if(view==='Live')nav('Overview')
   document.body.classList.add('online183')
   const host=document.createElement('div')
   host.id='main183'
@@ -5911,7 +7637,7 @@ const online17=(()=>{
  function lobby(){
   paint('lobby',`<div class="o17hero">
    <span class="o17tag">Two managers · Weekly matchups</span>
-   <h3>Head-to-head</h3><p>Start with $100M each. Trade on one market and compete for the best weekly return.</p>
+   <h3>Head-to-head</h3><p>Start with $100M each. Draft together or go straight to the market.</p>
    <div class="o17pair">${btn('new',icon('plus',16)+' Create','primary')}${btn('code','Join by code')}</div></div>
    <div><div class="o17row"><h3>Your leagues</h3>${btn('list',icon('sync',15)+' Refresh','link')}</div>
    ${rooms.map((r,i)=>btn('open'+i,`${ball(r.sport)}<span class="c16label"><b>${E(r.title)}</b><small>${r.sport} · ${mode(r)} · ${!r.joined?'Waiting for friend':weekLabel183(r)}</small></span>${icon('chev',17)}`,'o17item')).join('')||'<p class="o17empty">Create a league or enter a friend’s invite code.</p>'}</div>
@@ -5923,9 +7649,11 @@ const online17=(()=>{
    <label>Sport<select name="sport">${['NBA','NFL','MLB','NHL'].map(s=>`<option ${s===g.sport?'selected':''}>${s}</option>`).join('')}</select></label>
    <label>Game results<select name="mode"></select></label>
    <p id="o17desc"></p>
-   <small>One manager per account. The season starts when your friend joins.</small>
+   <label>League start<select name="format19"><option value="market">Open market</option><option value="auction" ${feature19?'':'disabled'}>Bid draft</option></select></label>
+   ${setupFields19()}
+   ${feature19?'':'<small>Update the Franchise server to 1.9 to enable bid drafts.</small>'}
    <button class="primary wide">Create invite</button>${btn('back','Back','c16sub')}</form>`)
-  setModes()
+  setModes();setupState19()
  }
  function setModes(){
   const canLive=['NBA','NFL'].includes(root.querySelector('[name=sport]').value)
@@ -5933,42 +7661,125 @@ const online17=(()=>{
   describe()
  }
  function describe(){
+  if(root.querySelector('[name=format19]')?.value==='auction'){
+   $('#o17desc').textContent=root.querySelector('[name=mode]').value==='live'?'Only games starting after the last pick count.':'After the last pick, both managers tap Ready to advance each day.'
+   return
+  }
   $('#o17desc').textContent=root.querySelector('[name=mode]').value==='live'?'Real finals update the market while the league is open. Trade before tipoff or kickoff. Missed results catch up when either manager returns.':'Each simulated day runs when both managers tap Ready. Play seven days to decide a weekly winner.'
  }
  function join(){
   paint('join',`<form class="c16form"><h3>Join a friend</h3>
    <label>Invite code<input name="invite" maxlength="18" required placeholder="ABCD 1234 EFGH" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-   <p>Each code works once. Joining fills the second spot and starts the season.</p>
+   <p>Joining fills the second spot. The host chooses an open market or a bid draft.</p>
    <button class="primary wide">Join league</button>${btn('back','Back','c16sub')}</form>`)
  }
  function bar(){
   return `<div class="o17row o17bar">${btn('list','Online leagues','link')}<button data-go="refresh" type="button" class="o17sync"><span id="o17sync">Synced</span>${icon('sync',14)}</button></div>`
  }
- function display(keep=false){
+
+ function go191(k,i=null){
+  if(!room||k<0||k>4)return
+  arena191.dismiss()
+  tab=k
+  display(false,i)
+  if(tab===1&&room.joined&&room.mode==='live'&&!room.ended&&!drafting19(room))refreshRoom(true)
+ }
+ function status191(){
   const r=room
-  if(!r.joined){
+  if(!r.joined)return 'Opening prices only. A second manager must join before play begins.'
+  if(drafting19(r))return 'Bid draft in progress. Trading opens after the final pick.'
+  if(r.ended)return 'Season complete. Choose Keep playing on Home to start a test copy.'
+  if(r.mode==='sim')return 'Both managers mark ready on Home to advance a day.'
+  return [weekLabel183(r),r.feed,r.test?'Test league. Trades can use last known prices.':'Each verified final updates its players.'].filter(Boolean).join(' · ')
+ }
+ function bind191(r){
+  arena191.bind(r,{
+   root,move,message:msg,retry:refreshRoom,status:status191,busy:()=>pending,go:go191,redraw:display,
+   weekNumber:i=>weekNum184(r,i),draft:drafting19(r),buyingPower,
+   nominate:i=>{
+    if(!drafting19(room)||!room.joined)return
+    if(!room.draft19.current&&held(i)===-1){selected19=i;board19='players'}
+    go191(0)
+   },
+   test:i=>{arena191.dismiss();choose184(i)}
+  })
+ }
+ function ribbon191(r){
+  let extra=''
+  if(!r.joined)extra=btn('tab0','View invite','link')
+  else if(drafting19(r)){
+   const lot=r.draft19.current
+   extra=btn('tab0',lot?'Bid · '+fmt19(lot.amount)+' · <span id="clock191"></span>':'View draft','link')
+  }else if(tab===0&&!r.ended&&r.mode==='sim'){
+   const size=count(my())
+   extra=size<5?btn('tab1','Pick players','link'):btn('ready',r.ready[r.pos]?'Undo ready':r.ready[1-r.pos]?'Ready · advance day':'Mark ready','primary')
+  }else if(tab===0&&!r.ended&&r.mode==='live')extra=btn('tab1','Open market '+icon('chev',15),'link')
+  const label=!r.joined?'Preview':drafting19(r)?'Bid draft':weekLabel183(r)
+  return `<div class="context14 header191"><button class="mode14" data-go="list"><i class="dot14 ${r.mode==='live'?'on':''}"></i>${r.sport} · 1v1 · ${label} ${icon('down',13)}</button>
+   <div class="buttons191">${extra}<button class="link" data-go="refresh" aria-label="Refresh league">${icon('sync',16)}<span id="o17sync">Synced</span></button></div></div>`
+ }
+ function shared191(r,keep,focus){
+  bind191(r)
+  if(keep&&tab===4&&root.querySelector('#score-main')){
+   arena191.updateLive();plan();return
+  }
+  const playing=r.joined&&!drafting19(r)
+  const status=playing?access184(r):''
+  const paused=playing&&tab===1&&!r.test&&stalled184(r)
+  const notice=paused?`<div class="paused191"><div><b>${r.feed?.includes('unavailable')?'Scores unavailable':'Checking games'}</b><small>Browse prices while trades are paused.</small></div>${btn('refresh','Retry','link')}${btn('test184','Keep playing','link')}</div>`:''
+  let message=''
+  if(!playing&&tab===1)message=r.joined?'Browse opening prices. Choose a player to view the draft.':'Opening prices · Trading starts when your friend joins.'
+  if(playing&&tab===0){
+   if(r.ended)message=r.champion===r.pos?'You won the season':E(r.teams[r.champion]?.name||'Your opponent')+' won the season'
+   else if(r.mode==='sim')message=count(my())<5?'Choose at least five players. Both managers mark ready to advance.':r.ready[r.pos]?'Waiting for your opponent. Undo ready to trade.':r.ready[1-r.pos]?'Your opponent is ready.':'Both managers mark ready to advance the day.'
+   else message=E(r.feed||'')
+  }
+  if(playing&&tab===1&&r.ready?.[r.pos])message='Undo ready on Home to trade.'
+  const extra=playing&&tab===0&&r.mode==='sim'&&count(my())<5&&!r.ended?btn('quick','Quick picks','link'):''
+  const recap=playing?summary19():''
+  const cards=arena191.content(tab,focus)
+  const footer=(recap||tab===0)?`<div class="o17 info191">${recap}${btn('list','Online leagues','link')}${tab===0&&status.includes('Test options')?status:''}</div>`:''
+  const top=status&&!status.includes('Test options')?'<div class="o17">'+status+'</div>':''
+  const pre=message?`<div class="hint191"><small>${message}</small>${extra}</div>`:''
+  paint(r.joined?'game':'wait',ribbon191(r)+pre+top+notice+cards+footer,keep,true)
+  arena191.mount()
+ }
+
+
+ function display(keep=false,focus=null){
+  const r=room
+  if(!r.joined&&tab===0){
    const code=r.invite.match(/.{4}/g).join(' ')
    paint('wait',bar()+`<div class="o17hero"><span class="o17tag">${r.sport} · ${mode(r)} · 1 of 2</span><h3>${E(r.title)}</h3>
     <p>Send this private code to your friend.</p><div class="o17code">${E(code)}</div>${btn('copy','Copy invite code','primary wide')}
-    </div><div class="o17waiting"><i></i> Waiting for your friend</div>
+    </div><div class="o17waiting"><i></i> Waiting for your friend</div>${scheduleNotice19(r)}
     <small>On a second account, open League → Play online → Join by code. This screen updates automatically.</small>
     ${btn('cancel','Cancel invitation','c16sub')}`,keep)
    return
   }
-  const head=`<div class="o17room"><div class="o17row"><h3>${E(r.title)}</h3><span class="o17badge">${r.sport} · ${mode(r)}</span></div>
-   <small>${seasonDay(r)}${r.mode==='live'&&!r.ended?' · '+E(r.feed):''}</small></div>
-`
-  paint('game',bar()+head+[duelView,marketView,portfolioView,standingsView][tab](),keep)
+  if(r.joined&&drafting19(r)&&tab===0){paint('game',bar()+draftRoom19(),keep);return}
+  shared191(r,keep,focus)
  }
  function useRoom(data,old=null){
-  const entering=!old||old.id!==data.id||!old.joined
+  const entering=!old||old.id!==data.id||!old.joined&&data.joined
+  const wasDraft=drafting19(old),draft=drafting19(data)
+  const changedLot=wasDraft&&draft&&(old.draft19.current?.i!==data.draft19.current?.i||old.draft19.wins.length!==data.draft19.wins.length)
+  const complete=wasDraft&&!draft&&old.id===data.id
+  if(entering||changedLot||complete||draft&&!wasDraft)reset19()
+  if(complete||draft&&(!wasDraft||changedLot&&data.draft19.current))tab=0
+  refresh19=0
   room=data
   remember(data.id)
   if(entering){
-   tab=0;filter='';scope='All players';sort='Price';limit=35
+   tab=0
    if(room.mode==='live')scores.injuries14(room.sport).catch(()=>{})
   }
-  display(!entering&&page==='game'&&old?.day===room.day)
+  display(!entering&&!complete&&['game','wait'].includes(page)&&(tab!==0||!draft&&!changedLot&&old?.day===room.day))
+  if(complete){
+   const w=room.draft19.wins.at(-1)
+   msg('Draft complete. '+(w.n===room.pos?'You':room.teams[w.n].name)+' won '+player(w.i).name+' for '+fmt19(w.amount)+'.')
+   if(room.mode==='live')setTimeout(resume,100)
+  }
  }
  function refreshRoom(silent=false){
   if(!room)return
@@ -5984,7 +7795,7 @@ const online17=(()=>{
    const data=await send(k,action,fields)
    if(!active(k))return
    useRoom(data.room)
-   if(room.mode==='live'&&room.joined&&!room.checked&&!room.ended)setTimeout(resume,80)
+   if(!drafting19(room)&&room.mode==='live'&&room.joined&&!room.checked&&!room.ended)setTimeout(resume,80)
   })
  }
  function move(action,fields={},success=''){
@@ -6008,83 +7819,49 @@ const online17=(()=>{
  const player=i=>rosters[room.sport][i]
  const valuation=(t,i)=>(t.hold[i]?.shares||0)*room.prices[i]
  const health=i=>room.mode==='live'?scores.availability14(i,room.sport):null
- function label(i){
-  const p=player(i),flag=health(i),lock=room.locks[i]
-  const owner=held(i)
-  const tags=[E(p.team)+' · '+E(p.pos)]
-  if(owner!==-1)tags.push(owner===room.pos?'Yours':'Taken')
-  if(lock)tags.push(E(lock))
-  if(flag&&['amber','red'].includes(flag.tone))tags.push(`<span class="o17warn">${E(flag.status)}</span>`)
-  return `<span class="c16label"><b>${E(p.name)}</b><small>${tags.join(' · ')}</small><small class="tip15" data-code="${room.sport}" data-tip15="${i}">Checking schedule…</small></span>`
+
+ let testPick184=null
+ const stalled184=r=>!r.ended&&r.mode==='live'&&r.prices.length>0&&r.prices.every((_,i)=>!!r.locks[i])
+ function access184(r){
+  if(r.test){
+   return `<div class="test184panel"><div><b>Test market</b><small>${r.mode==='live'?'Last known prices. Live results sync when available.':'Both managers can play past the final week.'}</small></div>${btn('source184','Original','link')}</div>`
+  }
+  if(tab!==0&&tab!==1)return ''
+  if(r.ended)return `<div class="test184panel"><div><b>Season complete</b><small>Your results are saved.</small></div>${btn('test184','Keep playing','primary')}</div>`
+  if(stalled184(r))return tab===0?btn('test184','Keep playing','primary wide'):''
+  return tab===0?btn('test184','Test options','link o184link'):''
  }
- function duelView(){
-  const r=room,a=r.pos,b=1-a,t=my(),sim=r.mode==='sim',size=count(t)
-  const sides=[a,b].map((n,j)=>{
-   const club=r.teams[n]
-   return `<div class="o17side">${emblem(club.logo,48)}<b>${E(club.name)}</b><small>${j?'Opponent':'You'} · ${record(club)}</small>${trend(club.change)}<small>${compact(club.total)}</small>
-    ${!r.ended&&sim?`<span class="o17badge ${r.ready[n]?'yes':''}">${r.ready[n]?'Ready':count(club)+' players'}</span>`:''}</div>`
-  })
-  const controls=r.ended?`<h3>${r.champion===a?'You won the season':E(r.teams[r.champion].name)+' won the season'}</h3>${btn('tab3','View final standings','primary wide')}`:
-   sim?`<div class="o17group">${size<5?`<div class="o17pair">${btn('tab1','Pick players','primary')}${btn('quick','Quick picks')}</div><small>Hold five players to mark yourself ready. You need ${5-size} more.</small>`:
-   `${btn('ready',r.ready[a]?'Undo ready':r.ready[b]?'Ready · advance day':'Mark ready',r.ready[a]?'soft wide':'primary wide')}<small>${r.ready[a]?'Waiting for your opponent. Undo ready to trade again.':'Both managers must be ready to simulate the day.'}</small>`}</div>`:
-   `${btn('tab1','Open market','primary wide')}<small>Players lock at game time. Confirmed finals update here while either manager has the league open. Missed games catch up on return.</small>`
-  const finals=r.games.slice(0,3).map(m=>`<div class="o17row o17log"><span>${E(m.clubs[0])} ${m.final[0]} · ${E(m.clubs[1])} ${m.final[1]}</span><small>Final · priced</small></div>`).join('')
-  const period=period183(r),progress=r.ended?period.size:period.day
-  return `<div class="o17hero o17duel"><span class="o17tag">${r.ended?'Final week':'Weekly return'}</span>
-   <div class="o17versus">${sides[0]}<span>vs</span>${sides[1]}</div>
-   <div class="o17line" aria-label="${progress} days complete">${Array.from({length:period.size},(_,i)=>`<i class="${i<progress?'done':i===progress?'now':''}"></i>`).join('')}</div>
-   ${controls}</div>
-   <div class="o17stats">${stat('Your cash',compact(t.cash))}${stat('Invested',compact(t.total-t.cash))}${stat('Players',size+'/15')}</div>
-   ${finals?`<div><h3>Recent finals</h3>${finals}</div>`:''}
-   <div><h3>Latest trades</h3>${r.trades.slice(0,4).map(e=>`<div class="o17row o17log"><span><b>${E(player(e.i).name)}</b><small>${E(r.teams[e.n].name)} · Day ${e.day+1}</small></span><span class="${e.side==='buy'?'pos':'neg'}">${e.side==='buy'?'Buy':'Sell'} ${compact(e.amount)}</span></div>`).join('')||'<p class="o17empty">Both managers start with $100M. The first trade will appear here.</p>'}</div>`
+ function weekNum184(r,i){
+  const t=r.testDetails
+  if(!t)return i+(r.plan183?.first||1)
+  return i<t.previous.length?t.previous[i]:t.next+i-t.previous.length
  }
- function stockRow(i,t){
-  const price=room.prices[i],h=t?.hold[i]
-  return btn('pick'+i,`${label(i)}${t?"":season18(room.sport,i,true)}<span class="o17quote"><b>${h?compact(valuation(t,i)):usd(price)}</b>${trend(h?net(valuation(t,i),h.cost):room.change[i])}</span>${icon('chev',14)}`,'o17item')
- }
- function marketRows(){
-  const q=normalize(filter.trim()),r=room
-  const free=r.prices.reduce((n,_,i)=>n+Number(!!player(i)&&held(i)===-1&&!r.locks[i]),0)
-  const paused=!free&&r.prices.length>0&&r.prices.every((_,i)=>!!r.locks[i])
-  const reason=r.feed?.includes('unavailable')?'Scores unavailable':r.feed?.includes('Catching')?'Catching up on finals':Array.from(new Set(Object.values(r.locks))).join(' · ')
-  const notice=paused?'<div class="o17hero"><b>'+E(reason)+'</b><p>Trading is paused. The market refreshes automatically.</p>'+btn('refresh','Refresh now','soft')+'</div>':''
-  const list=r.prices.map((_,i)=>i).filter(i=>{
-   const p=player(i),who=held(i)
-   if(!p||scope==='Available'&&(who!==-1||r.locks[i])||scope==='Mine'&&who!==r.pos)return false
-   return !q||normalize(p.name+' '+p.team+' '+p.pos).includes(q)
-  })
-  list.sort((a,b)=>sort==='Price'?r.prices[b]-r.prices[a]:sort==='Gainers'?r.change[b]-r.change[a]:r.change[a]-r.change[b])
-  return notice+`<div class="o17row o17legend"><small>${list.length.toLocaleString()} shown · ${free} unlocked &amp; unowned</small><small>Price · day change</small></div>${list.slice(0,limit).map(i=>stockRow(i)).join('')||('<p class="o17empty">'+(scope==='Available'&&!free?'No unlocked players are available.':'No matches.')+'</p>'+btn('resetMarket','Show all players','soft wide'))}${limit<list.length?btn('more','Show more','soft wide'):''}`
- }
- const options=(list,current)=>list.map(v=>`<option ${current===v?'selected':''}>${v}</option>`).join('')
- function marketView(){
-  return `<div class="o17row"><h3>Shared market</h3><small>${compact(my().cash)} cash</small></div>
-   <div class="o17filters"><input type="search" id="o17search" value="${E(filter)}" placeholder="Search player, team or position" aria-label="Search online players">
-   <div class="o17pair"><select name="scope" aria-label="Filter players">${options(['All players','Available','Mine'],scope)}</select><select name="sort" aria-label="Sort by">${options(['Price','Gainers','Losers'],sort)}</select></div></div>
-   <small>Season replay · Team times local</small><div id="o17rows">${marketRows()}</div>`
- }
- function portfolioView(){
-  const r=room,t=my(),rival=r.teams[1-r.pos]
-  const list=owned(t).sort((a,b)=>valuation(t,b)-valuation(t,a))
-  return `<div class="o17hero"><span class="o17tag">${E(t.name)} · Portfolio</span><h3>${money(t.total)}</h3>
-  <div class="o17row"><small>${money(t.cash)} cash</small>${trend(t.change)}</div></div>
-  <div><div class="o17row"><h3>Holdings · ${list.length}/15</h3><small>Value · total return</small></div>
-  ${list.map(i=>stockRow(i,t)).join('')||'<p class="o17empty">Your portfolio is all cash.</p>'}</div>
-  ${r.ended?'':btn('tab1','Browse market','soft wide')}
-  <details class="details14"><summary>Opponent · ${count(rival)} players ${icon('down',14)}</summary>${owned(rival).map(i=>stockRow(i,rival)).join('')||'<small>No positions yet.</small>'}</details>`
- }
- function standingsView(){
+ function choose184(i=null){
   const r=room
-  return `<div><div class="o17row"><h3>Standings</h3><small>Wins · Losses · Ties</small></div>
-  ${r.rank.map((n,k)=>`<div class="o17item"><small>${k+1}</small>${emblem(r.teams[n].logo,36)}<span class="c16label"><b>${E(r.teams[n].name)}</b><small>${money(r.teams[n].total)}${n===r.pos?' · You':''}</small></span><b>${r.teams[n].w}–${r.teams[n].l}–${r.teams[n].d}</b></div>`).join('')}</div>
-   <div><h3>Weekly matchups</h3>
-    <div class="o17result o17legend"><small>Week</small><small>You</small><small>Rival</small><small>Result</small></div>
-    ${Array.from({length:r.plan183?.ends.length||14},(_,k)=>{
-     const m=r.report[k],now=!m&&k===r.week-1
-     const a=m?[m.x,m.y]:now?r.teams.map(t=>t.change):[]
-     return `<div class="o17result ${now?'current':''}"><b>${k+(r.plan183?.first||1)}</b>${a.length?trend(a[r.pos])+trend(a[1-r.pos]):'<span>—</span><span>—</span>'}<small>${m?(m.win<0?'Tie':m.win===r.pos?'Win':'Loss'):now?'Now':'—'}</small></div>`
-    }).join('')}</div>
-   <small>The higher weekly return wins. Returns tied to two decimals count as a draw. Season ties are broken by portfolio value, then team order.</small>`
+  if(!r?.joined||r.test)return
+  testPick184=i
+  const live=r.mode==='live'
+  paint('test184',`<div class="o17room"><span class="o17tag">${E(r.sport)} · ${E(r.title)}</span><h3>Keep playing</h3>
+   <p>Your original league stays saved. Test trades stay in the copy.</p></div>
+   <div class="o17hero"><span class="o17tag">Both managers</span><h3>Shared test league</h3>
+    <p>Keep both portfolios and the matchup record. ${live?'Play through the last week and beyond. If scores go offline, trades use the last price. Known games still lock.':'Advance days together with Ready. Play continues past Week 14.'}</p>
+    ${r.canTest184?btn('shared184',r.pos===0?'Test together':'Open shared test','primary wide'):'<small>Update the league server to 1.9 to enable shared tests.</small>'}
+    ${r.canTest184?'<small>The host starts one copy. Both managers can reopen it from Online leagues.</small>':''}
+   </div>
+   <div class="o17hero"><span class="o17tag">On this device</span><h3>Solo practice</h3>
+    <p>Keep your players, cash and prices. Start a fresh simulation against the computer.</p>
+    ${btn('solo184','Test on this device','soft wide')}</div>
+    ${btn('return','Back to league','c16sub')}`)
+ }
+ async function testTogether184(k){
+  const original=room
+  const data=await send(k,'test',{id:original.id,rev:original.rev})
+  if(!active(k))return
+  useRoom(data.room)
+  tab=1
+  display()
+  if(testPick184!==null)arena191.detail(testPick184)
+  if(room.mode==='live')setTimeout(resume,100)
  }
  function buyingPower(i){
   const t=my()
@@ -6092,62 +7869,44 @@ const online17=(()=>{
   if(!t.hold[i]&&count(t)>=15)return 0
   return Math.max(0,Math.floor(Math.min(t.total*.3-valuation(t,i),t.cash-reserve)))
  }
- function orderView(){
-  const r=room,i=choice,p=player(i),t=my(),h=t.hold[i],owner=held(i),mine=owner===r.pos
-  const lock=r.ended?'Season complete':r.ready[r.pos]?'Undo Ready in Home before trading.':owner!==-1&&!mine?'The other manager owns this player.':r.locks[i]
-  if(!mine)side='buy'
-  const sale=side==='sell',max=sale?Math.floor(valuation(t,i)):buyingPower(i)
-  const flag=health(i)
-  paint('order',`${btn('return','‹ Back to '+views[tab],'link o17back')}
-   <div class="o17hero"><span class="o17tag">${E(p.team)} · ${E(p.pos)}</span><h3>${E(p.name)}</h3>
-   <div class="o17row"><b>${usd(r.prices[i])} / share</b>${trend(r.change[i])}</div>
-   ${season18(r.sport,i)}
-   ${mine?`<small>${plain(h.shares)} shares · ${money(valuation(t,i))} invested</small>`:''}
-   ${flag?`<small class="${flag.risk?'o17warn':''}">Availability · ${E(flag.status)}. Playing time is unconfirmed.</small>`:''}</div>
-   ${lock?`<p>${E(lock)}</p>`:`<form class="c16form">${mine?`<div class="o17nav">${btn('buy','Buy','',`aria-pressed="${!sale}"`)}${btn('sell','Sell','',`aria-pressed="${sale}"`)}</div>`:''}
-   <label>Amount in millions of dollars<input type="number" name="millions" inputmode="decimal" min="0.000001" step="0.000001" placeholder="5" required></label>
-   <div class="o17row">${btn('max',sale?'Use full value':'Use max','link')}<small>Up to ${money(max)}</small></div>
-   <small>${sale?'Keep $1M invested or sell your full position.':'New positions start at $1M. A player can take up to 30% of your portfolio.'}</small>
-   <button class="primary wide" ${max<1?'disabled':''}>Confirm ${sale?'sale':'purchase'}</button>
-   ${sale?btn('liquidate','Sell all shares','soft wide'):''}</form>`}`)
- }
-
-
- function redrawRows(){const rows=$('#o17rows');if(rows)rows.innerHTML=marketRows()}
  function input(e){
-  if(e.target.id==='o17search'){filter=e.target.value;limit=35;redrawRows()}
+  if(e.target.id==='search19'){find19=e.target.value;shown19=20;rerender19();return}
+  if(e.target.id==='bidAmount19'){adjust19();return}
+  if(e.target.name==='when19'){setupState19();return}
  }
  function change(e){
+  if(e.target.name==='pos19'){pos19=e.target.value;shown19=20;rerender19();return}
+  if(['start19','when19','format19'].includes(e.target.name)){setupState19();return}
   if(page==='create'){
    if(e.target.name==='sport')setModes()
    if(e.target.name==='mode')describe()
-  }
-  if(page==='game'&&tab===1){
-   if(e.target.name==='scope')scope=e.target.value
-   else if(e.target.name==='sort')sort=e.target.value
-   else return
-   limit=35;redrawRows()
   }
  }
  function submit(e){
   e.preventDefault()
   if(pending)return
   const form=Object.fromEntries(new FormData(e.target))
-  if(page==='create')enter('create',{title:form.title.trim(),sport:form.sport,mode:form.mode})
+  if(e.target.id==='bidForm19')return place19(form)
+  if(page==='create'||page==='setup19'){
+   const wants=page==='setup19'||form.format19==='auction'
+   if(wants&&!feature19)return msg('Please install the 1.9 league server first.',true)
+   const config=wants?draftConfig19(form):null
+   if(wants&&!config)return
+   if(page==='setup19')return enter('schedule19',{id:room.id,rev:room.rev,draft19:config})
+   return enter('create',{title:form.title.trim(),sport:form.sport,mode:form.mode,...(config?{draft19:config}:{})})
+  }
   if(page==='join'){
    const invite=tidy(form.invite)
    if(!/^[A-F0-9]{12}$/.test(invite))return msg('Check your 12-character invite code.',true)
    enter('join',{invite})
   }
-  if(page==='order'){
-   const amount=Math.round(Number(form.millions)*1000000)
-   if(!Number.isSafeInteger(amount)||amount<=0)return msg('Enter a positive amount.',true)
-   const max=side==='buy'?buyingPower(choice):Math.floor(valuation(my(),choice))
-   if(amount>max)return msg('Your limit is '+money(max)+'.',true)
-   move('trade',{i:choice,side,amount,all:side==='sell'&&amount===max},side==='buy'?'Purchase confirmed.':'Sale confirmed.')
-  }
  }
  function click(e){
+  if(e.target.closest('.entry19')&&e.target.id!=='bidAmount19'){
+   const amount=root.querySelector('#bidAmount19')
+   if(amount){amount.focus();amount.select()}
+   return
+  }
   const key=e.target.closest('button[data-go]')?.dataset.go
   if(!key||!here()||pending)return
   if(key==='account'){leave();cloud16.open();return}
@@ -6157,6 +7916,14 @@ const online17=(()=>{
   if(key==='back')return lobby()
   if(/^open\d+$/.test(key))return enter('view',{id:rooms[+key.slice(4)].id})
   if(!room)return
+  if(action19(key))return
+  if(key==='test184')return choose184()
+  if(key==='shared184')return work(testTogether184)
+  if(key==='solo184'){
+   try{startSolo184(room,testPick184)}catch(e){msg(e.message,true)}
+   return
+  }
+  if(key==='source184'&&room.testDetails)return enter('view',{id:room.testDetails.source})
   if(key==='refresh')return refreshRoom()
   if(key==='copy'){
    const code=room.invite
@@ -6168,19 +7935,13 @@ const online17=(()=>{
    if(confirm('Cancel this invite and remove the empty league?'))move('cancel')
    return
   }
-  if(/^tab[0-3]$/.test(key)){tab=+key.slice(3);display();if(tab===1&&room.mode==='live'&&!room.ended)refreshRoom(true);return}
+  if(/^tab[0-4]$/.test(key))return go191(+key.slice(3))
   if(key==='ready')return move('ready',{ready:!room.ready[room.pos]})
   if(key==='quick'){
    if(confirm('Let Franchise buy enough players to reach five positions? It will keep at least $10M in cash when available.'))move('fill',{},'Quick picks added to your portfolio.')
    return
   }
-  if(key==='resetMarket'){filter='';scope='All players';limit=35;display();return}
-  if(key==='more'){limit+=40;redrawRows();return}
-  if(/^pick\d+$/.test(key)){choice=+key.slice(4);side='buy';orderView();return}
   if(key==='return'){display();return}
-  if(key==='buy'||key==='sell'){side=key;orderView();return}
-  if(key==='max'){root.querySelector('[name=millions]').value=(side==='buy'?buyingPower(choice):Math.floor(valuation(my(),choice)))/1e6;return}
-  if(key==='liquidate'&&confirm('Sell all shares of '+player(choice).name+'?'))move('trade',{i:choice,side:'sell',all:true},'Position sold.')
  }
  return {entry,open,signChange,directList,leave,restore,here}
 })()
