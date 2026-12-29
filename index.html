@@ -1858,13 +1858,46 @@ body.online183 #top,body.online183 #app{display:none!important}
 #o17 .listing14 .pending192{font-size:.74rem;color:#f4c885;font-weight:550}
 
 
+
+/* Franchise 1.9.4 notification sheet */
+.n194entry{margin:0}
+#modal.noticeSheet194{--accent:#47ed94;background:#0e1713;max-height:94dvh}
+.noticeSheet194 .dialogbar{background:#0e1713}
+#modal .n194{gap:15px;padding-bottom:calc(21px + env(safe-area-inset-bottom))}
+.n194 .n194device{display:grid;gap:7px;padding:15px 16px;color:#eefbf1;background:#162a20;border-radius:17px}
+.n194device>div{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.n194 small{display:block;line-height:1.4;color:#aebdb4;font-size:13px}
+.n194 .n194pill{color:#cad5ce;background:#ffffff0d;border:1px solid #ffffff12;border-radius:30px;padding:4px 10px;font-size:12px;font-weight:650}
+.n194 .n194pill.on{background:#39ee8a17;color:var(--accent);border-color:#39ee8a25}
+.n194 .n194list{display:grid;padding:0 3px}
+.n194 .n194item{display:flex;align-items:center;min-height:70px;margin:0;cursor:pointer;gap:13px;padding:12px 1px;color:#f1faf4;letter-spacing:0;text-transform:none}
+.n194 .n194item+.n194item{border-top:1px solid #27342d}
+.n194 .n194icon{display:flex;color:#92bcaa;flex-shrink:0}
+.n194 .n194item:has(:checked) .n194icon{color:var(--accent)}
+.n194 .n194copy{flex:1;display:grid;gap:3px;font-size:16px;line-height:1.28}
+.n194 .n194copy small{font-weight:400}
+#modal .n194item input{appearance:none;-webkit-appearance:none;position:relative;flex:0 0 45px;margin:0;width:45px;min-width:45px;max-width:45px;height:27px;min-height:27px;padding:0;border:none;border-radius:30px;background:#435249;cursor:pointer;transition:background .14s}
+.n194item input:after{content:"";display:block;width:21px;height:21px;background:white;position:absolute;left:3px;top:3px;border-radius:50%;box-shadow:0 1px 4px #0005;transition:transform .14s}
+#modal .n194item input:checked{background:var(--accent)}
+.n194item input:checked:after{transform:translateX(18px);background:#0c2114}
+#modal .n194item input:focus-visible{outline:2px solid white;outline-offset:3px}
+.n194 .n194actions{display:grid;gap:8px}
+.n194 .n194foot{text-align:center;font-size:12px}
+#n194status{text-align:center;line-height:1.4;font-size:13px;color:var(--accent)}
+#n194status:empty{display:none}
+#n194status.error{color:#ffc38b}
+.n194 .off194{color:#f3b5ae;min-height:38px}
+#o17 .bell194{padding:0;display:inline-flex;align-items:center;justify-content:center;width:36px;height:41px;color:#c7dbcf}
+@media(max-width:370px){.n194 .n194item{gap:9px;min-height:63px}.n194 .n194copy{font-size:15px}.n194 small{font-size:12px}#o17 .bell194{display:none}}
+
+
 </style></head>
 <body>
 <div id="launch" aria-hidden="true">
  <div class="launch-lockup">
   <div class="launch-art"></div>
   <div class="loading"><i></i></div>
-  <div class="release">VERSION <span id="app-version">1.9.3 Beta</span></div>
+  <div class="release">VERSION <span id="app-version">1.9.4 Beta</span></div>
  </div>
 </div>
 <script>
@@ -3930,7 +3963,7 @@ window.addEventListener('storage',e=>{
 
 function leagueMenu(){
  const items=saved()
- show('Your leagues',`<div class="pane">${online17.directList()}${online17.entry()}<p>Saved on this device</p>
+ show('Your leagues',`<div class="pane">${alerts194.entry()}${online17.directList()}${online17.entry()}<p>Saved on this device</p>
  ${items.map((x,j)=>`<div class="row savedline"><button class="identity openleague" data-n="${j}">${ball(x.sport)}<span><b>${E(x.title)}</b><small>${liveLeague(x)?'Live ':x.feed?'Imported ':'Sim '}${x.sport} · Week ${week(x)} · ${E(x.teams[x.current].name)}</small></span>${x.id===g.id?icon('check'):''}</button>${trash192(x,'data-n="'+j+'"')}
 </div>`).join('')}
  <button class="primary wide" onclick="createForm()">${icon('plus')}New league</button>
@@ -3988,7 +4021,7 @@ function createForm(){
 function profile(){
  draftLogo=me.logo
  const logos=teamNames.map((_,i)=>`<button aria-label="Team emblem ${i+1}" type="button" class="logopick" aria-pressed="${i===me.logo}" onclick="setLogo(${i},this)">${emblem(i,50)}</button>`).join('')
- show('Profile & settings',`<div class="pane">${shortcuts14()}${online17.entry()}${cloud16.entry()}<details class="details14"><summary>Edit franchise ${icon('down',15)}</summary><form id="teamSettings" class="stack"><label>Franchise name<input name="manager" required maxlength="24" value="${E(me.name)}"></label><legend>Team emblem</legend>
+ show('Profile & settings',`<div class="pane">${alerts194.entry()}${shortcuts14()}${online17.entry()}${cloud16.entry()}<details class="details14"><summary>Edit franchise ${icon('down',15)}</summary><form id="teamSettings" class="stack"><label>Franchise name<input name="manager" required maxlength="24" value="${E(me.name)}"></label><legend>Team emblem</legend>
  <div class="logoChoices">${logos}</div><button class="primary">Save profile</button></form></details>
  <details class="details14"><summary>Rosters & data ${icon('down',15)}</summary>
  <p id="roster-status">${E(scores.rosterText14(g.sport))}</p>
@@ -5593,7 +5626,7 @@ const calendar15=(()=>{
   pool(clubs,signal,team=>loadClub(code,team,signal))
   draw()
  }
- return {refreshRows,note,next}
+ return {refreshRows,note,next,forClub}
 })()
 
 
@@ -5829,7 +5862,7 @@ const cloud16=(()=>{
   if(!client){
    client=globalThis.franchiseClient16(config.url,config.key,{auth:{storageKey:authKey,flowType:'pkce',persistSession:true,detectSessionInUrl:false,autoRefreshToken:true}})
    client.auth.onAuthStateChange((event,session)=>{
-    if(event==='SIGNED_OUT'||session?.user?.id)online17.signChange(session?.user?.id)
+    if(event==='SIGNED_OUT'||session?.user?.id){online17.signChange(session?.user?.id);alerts194.account(session?.user?.id)}
     if(owner&&((event==='SIGNED_OUT')||(session?.user?.id&&session.user.id!==owner))){
      clear()
      const root=$('#cloud16')
@@ -5904,6 +5937,7 @@ const cloud16=(()=>{
   return id
  }
  async function logout(ok){
+  await alerts194.drop((await api().auth.getSession()).data?.session?.user?.id||'').catch(()=>{})
   const {error}=await api().auth.signOut({scope:'local'})
   if(error)throw error
   if(ok())login('in','Signed out on this device.')
@@ -7818,7 +7852,7 @@ function relayText193(r){
 }
 function relayHome193(r){
  const s=r.relay193
- if(!s&&r.mode==='live'&&r.joined&&!r.ended&&!drafting19(r)&&r.market192)return '<div class="hint191"><small>Update the league server to 1.9.3 to enable phone sync.</small></div>'
+ if(!s&&r.mode==='live'&&r.joined&&!r.ended&&!drafting19(r)&&r.market192)return '<div class="hint191"><small>Update the league server to 1.9.4 to enable phone sync.</small></div>'
  if(!s)return ''
  const conflict=s.log.find(v=>v.state==='conflict')
  if(conflict)return '<div class="hint191"><small>Stats differ for '+E(conflict.clubs.join(' at '))+'. The league kept the original price. Review the game with your opponent.</small></div>'
@@ -7923,7 +7957,7 @@ function relayHome193(r){
   for(const chart of root.querySelectorAll('[data-chart]'))charts.delete(+chart.dataset.chart)
   const y=keep?window.scrollY:0
   page=name
-  if(name==='game')body+='<small style="text-align:center">Franchise 1.9.3 Beta</small>'
+  if(name==='game')body+='<small style="text-align:center">Franchise 1.9.4 Beta</small>'
   if(name==='lobby'||name==='error'||name==='account')body+='<button class="soft wide" onclick="online17.leave()">Back to local leagues</button>'
   const field=keep&&root.contains(document.activeElement)&&document.activeElement.type==='search'?document.activeElement:null
   const caret=field&&[field.selectionStart,field.selectionEnd]
@@ -7973,8 +8007,10 @@ function relayHome193(r){
    if(active(k)){pending=false;root.removeAttribute('aria-busy');plan()}
   }
  }
- function open(id){
+ let landing194=0
+ function open(id,initialTab=0){
   stop()
+  landing194=initialTab
   modal.close()
   scores.leave()
   if(view==='Live')nav('Overview')
@@ -8111,7 +8147,7 @@ function relayHome193(r){
   }else if(tab===0&&!r.ended&&r.mode==='live')extra=btn('tab1','Open market '+icon('chev',15),'link')
   const label=!r.joined?'Preview':drafting19(r)?'Bid draft':weekLabel183(r)
   return `<div class="context14 header191"><button class="mode14" data-go="list"><i class="dot14 ${r.mode==='live'?'on':''}"></i>${r.sport} · 1v1 · ${label} ${icon('down',13)}</button>
-   <div class="buttons191">${extra}<button class="link" data-go="refresh" aria-label="Refresh league">${icon('sync',16)}<span id="o17sync">Synced</span></button></div></div>`
+   <div class="buttons191">${extra}${tab===0?`<button type="button" class="link bell194" aria-label="Notifications" onclick="alerts194.open()">${icon("bell",19)}</button>`:""}<button class="link" data-go="refresh" aria-label="Refresh league">${icon('sync',16)}<span id="o17sync">Synced</span></button></div></div>`
  }
  function shared191(r,keep,focus){
   bind191(r)
@@ -8170,7 +8206,7 @@ function relayHome193(r){
   room=data
   remember(data.id)
   if(entering){
-   tab=0
+   tab=room.joined&&!draft?landing194:0;landing194=0
    if(room.mode==='live')scores.injuries14(room.sport).catch(()=>{})
   }
   display(!entering&&!complete&&['game','wait'].includes(page)&&(tab!==0||!draft&&!changedLot&&old?.day===room.day))
@@ -8357,6 +8393,290 @@ function relayHome193(r){
 
 
 ;
+
+// Notification choices live on the current device. A different signed-in
+// manager gets a fresh opt-in. No endpoint or account secret in local settings.
+const alerts194=(()=>{
+ const list=[
+  ['stock','Stock changes','Your players’ price moves after each game','M3 17l6-6 4 4 8-9m-6 0h6v6'],
+  ['game','Game reminders','About 30 minutes before your players start','M12 7v5l3.5 2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0'],
+  ['injury','Injury updates','Changes to your players’ reported status','M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'],
+  ['bid','Outbid alerts','When someone tops your draft bid','M3 21h12M5 16h8M9 5l7 7M6 8l7 7M4.5 9.5l6-6m1 13 6-6M13 9l8 8'],
+  ['matchup','Matchup results','Your weekly result and both returns','M7 3h10v6a5 5 0 0 1-10 0zM7 5H3c0 5 1 7 5 7m9-7h4q0 7-5 7m-4 2v6M7 21h10']
+ ]
+ const defaults=()=>Object.fromEntries(list.map(([key])=>[key,true]))
+ const name=id=>'franchise.alerts.194.'+(id||'solo')
+ const supported=()=>isSecureContext&&'serviceWorker'in navigator&&'Notification'in window&&'PushManager'in window
+ const ios=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+ const home=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches
+ const read=id=>{
+  let value
+  try{value=JSON.parse(localStorage.getItem(name(id)))}catch{}
+  return {prefs:{...defaults(),...value?.prefs},device:value?.device||null,solo:value?.solo===true}
+ }
+ let registration,personal='',epoch=0,writing=false
+ const remember=(id,s)=>{try{localStorage.setItem(name(id),JSON.stringify({device:s.device,prefs:s.prefs,solo:s.solo}))}catch{}}
+ const current=async()=>{const a=await cloud16.api().auth.getSession();return a?.data?.session}
+ async function request(op,fields,user){
+  const session=await current()
+  if(!session||session.user.id!==user)throw Error('Sign in again to change notifications.')
+  const c=cloud16.config,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),17000)
+  try{
+   const res=await fetch(c.url+'/functions/v1/franchise-league',{method:'POST',cache:'no-store',referrerPolicy:'no-referrer',
+    headers:{apikey:c.key,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
+    body:JSON.stringify({protocol:17,action:'alerts194',op,...fields}),signal:controller.signal})
+   const d=await res.json().catch(()=>({}))
+   if(!res.ok||!d.notifications)throw Error(d.issue==='Unknown league action.'||!d.issue||res.status===503&&op==='settings'?
+    'Check the 1.9.4 SQL setup and league function, then try again.':d.issue)
+   return d.notifications
+  }finally{clearTimeout(timer)}
+ }
+ async function register(){
+  if(!supported())throw Error('Notifications aren’t supported here.')
+  if(!registration)registration=navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(async r=>{
+   if(r.active)return r
+   return await new Promise((ok,no)=>{
+    const timer=setTimeout(()=>no(Error('The notification service is still starting. Reopen Franchise.')),9500)
+    navigator.serviceWorker.ready.then(active=>{clearTimeout(timer);ok(active)})
+   })
+  }).catch(e=>{registration=null;throw e})
+  return registration
+ }
+ const unbase=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+ const hint=e=>e.name==='NotAllowedError'||globalThis.Notification?.permission==='denied'?'Allow notifications for Franchise in device settings, then reopen the app.':
+  /fetch|network|offline|abort/i.test(e.message)?'Connection interrupted. Check your internet and try again.':e.message||'Reopen Franchise to retry.'
+ async function drop(id){
+  const local=read(id)
+  if(local.device){
+   const removed=request('remove',{device:local.device},id).then(d=>d.removed===true,()=>false)
+   let off=false
+   if(supported())try{
+    const reg=await register(),sub=await reg.pushManager.getSubscription()
+    const owner=localStorage.getItem('franchise.pushOwner194')
+    if(!sub)off=true
+    else if(!owner||owner===id)off=await sub.unsubscribe()
+   }catch{}
+   if(!await removed&&!off)throw Error('Couldn’t turn off alerts. Reconnect and try again, or disable Franchise in device settings.')
+  }
+  local.device=null;local.solo=false;remember(id,local)
+  try{if(localStorage.getItem('franchise.pushOwner194')===id)localStorage.removeItem('franchise.pushOwner194')}catch{}
+ }
+ function account(id){
+  id=id||''
+  if(id!==personal){epoch++;personal=id;resetLocal()}
+  try{
+   const previous=localStorage.getItem('franchise.pushOwner194')
+   if(previous&&previous!==id)setTimeout(()=>{if(previous!==personal)drop(previous).catch(()=>{})},0)
+  }catch{}
+ }
+ const entry=()=>`<button class="c16entry n194entry" type="button" onclick="alerts194.open()"><span class="c16mark">${icon('bell',21)}</span><span class="c16label"><b>Notifications</b><small>Choose alerts for this device</small></span>${icon('chev',18)}</button>`
+ const graphic=d=>`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`
+ async function open(){
+  if(writing)return
+  show('Notifications','<div class="pane n194"><p role="status">Checking this device…</p></div>','noticeSheet194')
+  const el=modal.querySelector('.n194')
+  let user=''
+  try{user=(await current())?.user.id||''}catch{}
+  if(!el.isConnected||!modal.open)return
+  account(user)
+  const k=++epoch,alive=()=>k===epoch&&el.isConnected&&modal.open
+  let local=read(user),reg=null,key='',active=false,message='',bad=false,waiting=true,server=false
+  const install=ios()&&!home()
+  function draw(){
+   if(!alive())return
+   const count=list.filter(([key])=>local.prefs[key]).length
+   const label=waiting?'Checking…':active?count?count+' of 5 on':'Paused':bad?'Check setup':'Off'
+   const denied=globalThis.Notification?.permission==='denied'
+   const explain=install?'In Safari, tap Share → Add to Home Screen. Open Franchise from that icon to enable alerts.':
+    !supported()?'Use a browser that supports Web Push and open Franchise over HTTPS.':
+    denied?'Allow notifications for Franchise in device settings. Reopen the app afterward.':
+    user?'Online leagues can send alerts when the app is closed.':'Sign in for online alerts. Solo alerts work while you have the game open.'
+   el.innerHTML=`<div class="n194device"><div><b>This device</b><span class="n194pill ${active&&count?'on':''}">${label}</span></div><small>${E(explain)}</small></div>
+   <div class="n194list">${list.map(([id,title,desc,d])=>`<label class="n194item"><span class="n194icon">${graphic(d)}</span><span class="n194copy"><b>${title}</b><small>${desc}</small></span><input role="switch" aria-label="${title}" type="checkbox" data-pref194="${id}" ${local.prefs[id]?'checked':''} ${waiting?'disabled':''}></label>`).join('')}</div>
+   <div class="n194actions">
+   <div role="status" aria-live="polite" id="n194status" class="${bad?'error':''}">${E(message)}</div>
+   ${active?`<button type="button" data-n194="test" class="soft wide">Send test notification</button><button type="button" data-n194="off" class="link off194">Turn off on this device</button>`:
+     `${!install&&supported()&&!denied?`<button type="button" class="primary wide" data-n194="${reg&&(!user||server)?'enable':'retry'}" ${waiting||!count?'disabled':''}>${waiting?'Checking…':!reg||user&&!server?'Retry connection':user?'Enable notifications':'Enable solo alerts'}</button>`:''}
+     ${local.device?'<button class="link off194" type="button" data-n194="off">Disconnect this device</button>':''}`}
+   ${!user?'<button type="button" data-n194="signin" class="link">Sign in for online alerts</button>':''}
+   </div>
+   <small class="n194foot">${user?'Solo alerts require an open game. ':''}Live alerts depend on available reports. Draft bids can close before an alert arrives.</small>`
+  }
+  draw()
+  const status=(text,problem=false)=>{
+   message=text;bad=problem
+   if(!alive())return
+   const msg=el.querySelector('#n194status')
+   msg.textContent=text;msg.classList.toggle('error',problem)
+  }
+  const lock=v=>{writing=v;for(const c of el.querySelectorAll('button,input'))c.disabled=v}
+  try{
+   if(!install&&supported()){
+    reg=await register()
+    if(user){
+     const d=await request('settings',{device:local.device},user)
+     if(!alive())return
+     key=d.publicKey;server=!!key
+     if(d.prefs)local.prefs=d.prefs
+     local.device=d.id||null
+     const sub=await reg.pushManager.getSubscription()
+     active=!!(local.device&&sub&&Notification.permission==='granted')
+     if(local.device&&!active)message='Reconnect this device to resume alerts.'
+     if(active&&d.late){message='Background checks are overdue. Check the franchise-alerts function and its schedule.';bad=true}
+    }else active=local.solo&&Notification.permission==='granted'
+   }
+   if(alive())remember(user,local)
+  }catch(e){message=hint(e);bad=true}
+  waiting=false;draw()
+  el.onchange=async e=>{
+   const field=e.target.dataset.pref194
+   if(!field||writing||!alive())return
+   const old=local.prefs
+   local.prefs={...old,[field]:e.target.checked}
+   if(active&&user){
+    lock(true);status('Saving…')
+    try{
+     await request('preferences',{device:local.device,prefs:local.prefs},user)
+     status('Saved on this device.')
+    }catch(e){local.prefs=old;status(hint(e),true)}
+    finally{lock(false)}
+   }else status('')
+   if(k===epoch)remember(user,local)
+   draw()
+   el.querySelector('[data-pref194="'+field+'"]')?.focus({preventScroll:true})
+  }
+  el.onclick=async e=>{
+   const action=e.target.closest('[data-n194]')?.dataset.n194
+   if(!action||writing||!alive())return
+   if(action==='signin')return cloud16.open()
+   if(action==='retry')return open()
+   lock(true)
+   try{
+    if(action==='enable'){
+     // Permission must be requested in the original button gesture on iOS.
+     const granted=Notification.permission==='granted'||await Notification.requestPermission()==='granted'
+     if(!granted)throw Error('You can turn on alerts whenever you’re ready.')
+     if(k!==epoch)return
+     status('Connecting this device…')
+     if(user){
+      let sub=await reg.pushManager.getSubscription()
+      if(sub&&(!local.device||sub.options?.applicationServerKey&&encodeKey(sub.options.applicationServerKey)!==key)){
+       await sub.unsubscribe();sub=null
+      }
+      const fresh=!sub
+      if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unbase(key)})
+      let d
+      try{d=await request('subscribe',{device:local.device,prefs:local.prefs,subscription:sub.toJSON()},user)}
+      catch(err){if(fresh)await sub.unsubscribe().catch(()=>{});throw err}
+      if(k!==epoch){await sub.unsubscribe().catch(()=>{});return}
+      local.device=d.id
+      try{localStorage.setItem('franchise.pushOwner194',user)}catch{}
+     }
+     active=true;local.solo=true;remember(user,local);resetLocal()
+     status('Notifications enabled.')
+    }else if(action==='off'){
+     await drop(user)
+     active=false;local.device=null;local.solo=false;resetLocal()
+     status('Notifications are off on this device.')
+    }else if(action==='test'){
+     status('Sending a test…')
+     if(user)await request('test',{device:local.device},user)
+     else await reg.showNotification('Franchise alerts are on',{body:'Solo alerts work while the game is open.',icon:'./icon.png',data:{kind:'test'}})
+     status('Test sent. Check your notifications.')
+    }
+   }catch(e){status(hint(e),true)}
+   finally{lock(false);draw()}
+  }
+ }
+ const encodeKey=key=>btoa(String.fromCharCode(...new Uint8Array(key))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+
+
+ // Solo play stays private to this browser. Watch only the active solo game.
+ let localState=null
+ function resetLocal(){localState=null}
+ function observe(){
+  if(document.hidden||online17.here()||!supported()||Notification.permission!=='granted'||!g||g.humans!==1||g.demo)return
+  const {prefs,device,solo}=read(personal)
+  if(!(personal?device:solo))return
+  const now=Date.now(),team=g.teams[0],code=g.sport,live=liveLeague(g)
+  const enabled=(kind,title,body,key)=>{
+   if(!prefs[kind])return
+   register().then(r=>r.showNotification(title,{body,tag:'solo-'+g.id+'-'+key,icon:'./icon.png',data:{kind:'local'}})).catch(()=>{})
+  }
+  const items=ledgerGames(g)
+  if(!localState||localState.id!==g.id||items.length<localState.count||localState.weeks>g.report.length)
+   localState={id:g.id,count:items.length,weeks:g.report.length,medical:new Map()}
+  const prev=localState
+  for(const game of items.slice(prev.count)){
+   if(!live)continue
+   for(const i of game.ids){
+    const s=g.stocks[i],line=s.games.find(z=>z.day===game.day)
+    if(line?.owner!==0||!line.units)continue
+    const a=s.prices[game.day],b=s.prices[game.day+1]
+    if(a===b)continue
+    const change=(b-a)/a*100
+    enabled('stock',rosters[code][i].name+' '+(change>0?'+':'')+change.toFixed(2)+'%',usd(a)+' → '+usd(b)+' per share',game.id+'-'+i)
+   }
+  }
+  for(let j=prev.weeks;j<g.report.length;j++){
+   const m=g.report[j]?.find(v=>v.a===0||v.b===0)
+   if(m)enabled('matchup','You '+(m.win===0?'won':m.win<0?'tied':'lost')+' Week '+(j+1),'Your return '+(m.a===0?m.x:m.y).toFixed(2)+'% · '+g.title,'week'+j)
+  }
+  prev.count=items.length;prev.weeks=g.report.length
+  if(!live||finished(g)||g.auction)return
+  const pending=new Map()
+  for(const i of owned(team)){
+   const player=livePlayer(code,i),info=scores.availability14(i,code)
+   if(info.fresh&&info.status!=='Unknown'){
+    const old=prev.medical.get(i)
+    prev.medical.set(i,info.status)
+    if(old&&old!==info.status&&info.r)enabled('injury',player.name+' · '+info.status,'Check player availability.','inj-'+i)
+   }
+   for(const [minutes,,,flags] of scores.calendar15.forClub(code,player.team).list){
+    const start=minutes*60000
+    if(flags&1||start<=now||start-now>1800000)continue
+    if(!pending.has(start))pending.set(start,[])
+    pending.get(start).push(player.name)
+   }
+  }
+  if(prefs.game)for(const [start,names] of pending){
+   const k='franchise.194.remind.'+g.id
+   try{
+    const recent=JSON.parse(localStorage.getItem(k)||'[]')
+    if(recent.includes(start))continue
+    localStorage.setItem(k,JSON.stringify([...recent.filter(at=>at>now),start]))
+   }catch{}
+   enabled('game',(names.length===1?names[0]+' plays':names.length+' players start')+' in '+Math.ceil((start-now)/60000)+' min','Check your portfolio before the game locks.','game-'+start)
+  }
+ }
+ function route(d){
+  if(d?.kind!=='open194')return false
+  if(d.test){open();return true}
+  if(!/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(d.room||''))return false
+  online17.open(d.room,[0,1,2,3,4].includes(d.tab)?d.tab:0)
+  return true
+ }
+ function start(){
+  const url=new URL(location.href)
+  if(supported()){
+   navigator.serviceWorker.addEventListener('message',e=>route(e.data))
+   register().catch(()=>{})
+  }
+  current().then(s=>{account(s?.user?.id);observe()}).catch(()=>{})
+  setInterval(()=>{try{observe()}catch{}},15000)
+  const d={kind:'open194',room:url.searchParams.get('room194'),tab:Number(url.searchParams.get('tab194')),test:url.searchParams.has('alerts194')}
+  if(!url.searchParams.has('code')&&(d.room||d.test)){
+   for(const k of ['room194','tab194','alerts194'])url.searchParams.delete(k)
+   history.replaceState(history.state,'',url)
+   if(route(d))return
+  }
+  online17.restore()
+ }
+ return {open,account,entry,start,drop}
+})()
+
+
+;
 try{g=getGame(leagueStore15.active()||'practice')}catch{}
 if(!g){g=practice();save()}else{try{raw14=leagueStore15.read(g.id)}catch{storageOK=false}}
 if(g.day>0)readDay=-1
@@ -8373,7 +8693,7 @@ document.addEventListener('visibilitychange',scores.onReturn)
 window.addEventListener('online',scores.startPolling)
 window.addEventListener('pageshow',event=>{if(event.persisted)scores.startPolling()})
 void cloud16.start()
-online17.restore()
+alerts194.start()
 
 </script>
 </body>
