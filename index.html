@@ -1891,13 +1891,58 @@ body.online183 #top,body.online183 #app{display:none!important}
 @media(max-width:370px){.n194 .n194item{gap:9px;min-height:63px}.n194 .n194copy{font-size:15px}.n194 small{font-size:12px}#o17 .bell194{display:none}}
 
 
+
+/* 1.9.5 • A temporary estimate lives only in the player dialog. */
+.profile14 .slot195[hidden]{display:none!important}
+.profile14 .slot195{min-width:0}
+.profile14 .projection195{
+ --move195:#53eb9c;--tone195:76,222,144;
+ display:grid;gap:0;min-width:0;position:relative;
+ background:linear-gradient(110deg,rgba(var(--tone195),.06),transparent 72%),#121e19;
+ border:1px solid rgba(var(--tone195),.24);border-radius:17px;
+ padding:15px 16px 0;font-variant-numeric:tabular-nums;line-height:1.28
+}
+.profile14 .projection195.down{--move195:#ff7b89;--tone195:240,111,128;background:linear-gradient(115deg,#ff74800b,transparent 70%),#191b1b}
+.profile14 .projection195.flat{--move195:#d2dfd9;--tone195:172,191,183}
+.projection195 .head195,.projection195 .quote195{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.projection195 .head195{justify-content:space-between;font-size:15px;color:#f5faf7}
+.projection195 .head195 b{font-weight:650}
+.projection195 .head195 span{display:flex;align-items:center;gap:6px;font-size:12px;color:#69efa6;font-weight:600;text-align:right}
+.projection195 .head195 i{width:6px;height:6px;border-radius:100%;background:#47ed94;box-shadow:0 0 0 4px #47ed9412}
+.projection195 .quote195{margin:8px 0 5px}
+.projection195 .quote195 strong{font-size:29px;font-weight:720;letter-spacing:-1px;color:#f6fbf8;line-height:1.14}
+.projection195 .quote195 span{font-weight:660;letter-spacing:-.2px;font-size:14px;color:var(--move195);background:rgba(var(--tone195),.10);border-radius:8px;padding:4px 8px}
+.projection195 .facts195{color:#b8c7c0;font-size:13px;line-height:1.4}
+.projection195 .points195{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid #ffffff16;padding-top:12px;margin-top:12px}
+.projection195 .points195 div{min-width:0;font-size:12px;color:#b1c1b9;display:flex;flex-direction:column;gap:3px;align-items:center;overflow-wrap:anywhere}
+.projection195 .points195 div:first-child{align-items:flex-start}
+.projection195 .points195 div:last-child{align-items:flex-end}
+.projection195 .points195 div+div{border-left:1px solid #ffffff16}
+.projection195 .points195 b{font-size:17px;letter-spacing:-.3px;color:#f5faf7;font-weight:660}
+.projection195 .points195 div:nth-child(2) b{color:var(--move195)}
+.profile14 .projection195 details{padding:0;margin:0;border:none;background:none}
+.profile14 .projection195 summary{min-height:39px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0;font-weight:550;list-style:none;font-size:12px;cursor:pointer;color:#adbeb6}
+.projection195 summary::-webkit-details-marker{display:none}
+.projection195 details[open] summary svg{transform:rotate(180deg)}
+.profile14 .projection195 details p{color:#c6d4cc;font-size:13px;margin:0 0 12px;line-height:1.45}
+@media(max-width:360px){
+ .profile14 .projection195{padding:13px 12px 0}
+ .projection195 .points195 div{font-size:11px}
+ .projection195 .head195{font-size:14px}
+}
+
+
+/* Live player stats already establish participation. Keep injury reports. */
+.profile14 .slot195:has(.projection195) ~ #health14 .unconfirmed195{display:none}
+
+
 </style></head>
 <body>
 <div id="launch" aria-hidden="true">
  <div class="launch-lockup">
   <div class="launch-art"></div>
   <div class="loading"><i></i></div>
-  <div class="release">VERSION <span id="app-version">1.9.4 Beta</span></div>
+  <div class="release">VERSION <span id="app-version">1.9.5 Beta</span></div>
  </div>
 </div>
 <script>
@@ -3438,13 +3483,17 @@ function marketHistory(i){
 
 let fromResults=false
 function renewDetail15(){
- const opened=[...modal.querySelectorAll('details[open]')].map(el=>[...modal.querySelectorAll('details')].indexOf(el))
+ const sections195=()=>[...modal.querySelectorAll('details')].filter(el=>!el.closest('.slot195'))
+ const explaining195=!!modal.querySelector('.slot195 details[open]')
+ const opened=sections195().map((el,n)=>el.open?n:-1).filter(n=>n!==-1)
  const previous=modal.querySelector('[data-form15]')
  const top=modal.scrollTop,team=previous?.dataset.team,range=$('#athlete-chart [aria-pressed="true"]')?.textContent
  detail(selection,fromResults)
  const current=modal.querySelector('[data-form15]')
  if(current&&previous&&team===athletes[selection].team&&previous.querySelector('.caption15')&&previous.querySelector('.link'))current.replaceWith(previous)
- const all=modal.querySelectorAll('details')
+ const all=sections195()
+ const help195=modal.querySelector('.slot195 details')
+ if(explaining195&&help195)help195.open=true
  for(const i of opened)if(all[i])all[i].open=true
  if(range&&$('#athlete-chart'))athleteRange(range)
  modal.scrollTop=top
@@ -3459,6 +3508,7 @@ function detail(i,results=false){
  <div class="row bigidentity">${person(i,p.team+' · '+p.pos+' · <span id="next-status">'+(!g.feed?'Sim · ':'')+nextPlay(g,i)+'</span>')}<button class="circle ${w?'lime':''}" aria-label="Toggle watchlist" aria-pressed="${w}" onclick="watch(${i},true)">${icon('star',20,w)}</button></div>
  <div class="inlineprice"><strong>${usd(mark)}</strong>${trend(lastReturn(g,i))}<small>${g.day||partial(g)?'Daily change':'Opening price'}</small></div>
 
+ <div class="slot195" hidden></div>
  <div id="health14">${scores.info14(i)}</div>
  <div class="when14"><p id="next-opponent" class="muted">Checking upcoming opponent…</p><div id="live-lock" data-quotes="${s.prices.length}" data-day="${g.day}">${scores.lockText(i)}</div></div>
  <div id="live-athlete">${scores.athleteCard(i)}</div>
@@ -3481,6 +3531,7 @@ function detail(i,results=false){
  ${g.auction&&h?'<span>Won in the draft</span>':`<button class="primary" onclick="ticket(${i},'buy')">${g.auction?'Place bid':h?'Buy more':'Buy shares'}</button>`}`}</div>`,'stockdialog')
  scores.updateTradeButtons(i)
  scores.upcoming(i,$('#next-opponent'),g)
+ scores.engine191.forecast195.attach(modal,g,i,p)
  if(results){
   const title=$('#dialog-title')
   title.innerHTML='<button class="backclose" onclick="inbox()">Back to results</button>'
@@ -4542,7 +4593,8 @@ const scores=(()=>{
    const phase=canceled?'out':delay?'delay':s.state==='post'&&s.completed===true?'final':s.state==='in'?'live':s.state==='pre'?'pre':'wait'
    const scheduled=c.timeValid!==false&&!/tbd/i.test(message)?localTime.format(start):'TBD'
    const status=phase==='pre'?scheduled:phase==='out'||phase==='delay'?str(s.description)||str(s.shortDetail)||'On hold':str(s.shortDetail)||str(s.description)||(phase==='final'?'Final':'Pending')
-   list.push({id,team,start,phase,status,noTime:scheduled==='TBD',neutral:!!c.neutralSite,spring:sport==='MLB'&&event.season?.type===1,venue:str(c.venue?.fullName),showScore:phase==='final'||phase==='live'||(phase==='delay'&&c.status?.period>0)})
+   const clock=c.status||event.status
+   list.push({id,team,start,phase,status,period195:clock?.period,clock195:clock?.clock,textClock195:str(clock?.displayClock,10),half195:s.name==='STATUS_HALFTIME',noTime:scheduled==='TBD',neutral:!!c.neutralSite,spring:sport==='MLB'&&event.season?.type===1,venue:str(c.venue?.fullName),showScore:phase==='final'||phase==='live'||(phase==='delay'&&c.status?.period>0)})
   }
   const order={live:0,delay:1,pre:2,wait:3,final:4,out:5}
   return list.sort((a,b)=>order[a.phase]-order[b.phase]||a.start-b.start)
@@ -5144,7 +5196,7 @@ const scores=(()=>{
   const issued=r?.date?'Reported '+when(r.date):'',checkedAt=checked?'Checked '+when(checked):''
   const date=r?.back&&r.back>=today()?'Estimated return '+dateText(r.back,true):''
   return `<div class="availability14 ${tone}"><div class="row"><b>${E(label)}</b>${short?'':`<button type="button" class="link" onclick="scores.injuries14(g.sport,true)" aria-label="Refresh availability">${icon('sync',16)}</button>`}</div>
-   ${text?`<span>${E(text)}</span>`:''}${date?`<small>${E(date)}</small>`:''}
+   ${text?`<span${status==='Not listed'||status==='Active'?' class="unconfirmed195"':''}>${E(text)}</span>`:''}${date?`<small>${E(date)}</small>`:''}
    ${!short?`<small>${E([issued,checkedAt].filter(Boolean).join(' · ')||'Source · ESPN') }${!fresh&&checked?' · Last check expired':''}</small>`:''}</div>`
  }
  function ticketReport14(i){
@@ -5555,7 +5607,7 @@ const calendar15=(()=>{
  function draw(){
   const now=Date.now()
   for(const tag of document.querySelectorAll('[data-tip15]')){
-   const code=tag.dataset.code||g.sport,i=+tag.dataset.tip15,p=rosters[code][i]
+   const code=tag.dataset.code||g.sport,i=+tag.dataset.tip15,p=tag.closest('.profile14')&&rosters[code][i]?livePlayer(code,i):rosters[code][i]
    if(!p)continue
    const [label,kind]=next(code,p.team,now,tag.dataset.posted192)
    tag.className='tip15 '+kind
@@ -5570,6 +5622,7 @@ const calendar15=(()=>{
   boards.set(code+d,{games:list,at:ts})
   if(boards.size>16)boards.delete(boards.keys().next().value)
   retry.delete(code+d)
+  forecast195.changed(code,d)
   if(g?.sport===code){
    draw()
    if(modal.open&&$('#next-opponent')&&athletes[selection])$('#next-opponent').textContent=next(code,athletes[selection].team,Date.now())[0]
@@ -5626,7 +5679,255 @@ const calendar15=(()=>{
   pool(clubs,signal,team=>loadClub(code,team,signal))
   draw()
  }
- return {refreshRows,note,next,forClub}
+ const peek195=(code,d)=>boards.get(code+d)
+ function read195(code,d,force=false){
+  const age=Date.now()-(peek195(code,d)?.at||0)
+  if(!force&&age>=0&&age<23000)return
+  const key=code+d
+  return unique(key,async()=>{
+   const at=Date.now()
+   const list=await scheduleFor(code,d,new AbortController().signal,true)
+   note(code,d,list,at)
+  })
+ }
+ return {refreshRows,note,next,forClub,peek195,read195}
+})()
+
+
+
+// 1.9.5 • Read-only player projection. Works with either the solo or online
+// league snapshot. No trade, settlement, saved state or notification writes.
+const forecast195=(()=>{
+ const fresh=(entry,age)=>entry&&Date.now()>=entry.at&&Date.now()-entry.at<age
+ const isLive=x=>x.phase==='live'
+ const liveSports=['NBA','NFL']
+ function progress(code,game){
+  if(!liveSports.includes(code)||!isLive(game))return null
+  const s=game.status||''
+  if(/half[ -]?time/i.test(s)||game.half195)return {played:.5,remaining:.5}
+  const period=+game.period195||+(s.match(/(?:^|\s)([1-4])(?:st|nd|rd|th)\b/i)?.[1]||s.match(/\bQ([1-4])\b/i)?.[1]||0)
+  const ot=period>4||/\b(?:\d+)?OT\b|overtime/i.test(s)
+  if(!Number.isInteger(period)||(!ot&&period<1))return null
+  const length=code==='NFL'?900:720
+  let left=game.clock195
+  if(!Number.isFinite(left)){
+   const parts=(game.textClock195||s).match(/(\d{1,2}):([0-5]\d(?:\.\d+)?)/)
+   if(parts)left=+parts[1]*60+Number(parts[2])
+   else if(/end (?:of )?/i.test(s))left=0
+   else if(/^\d+(\.\d+)?$/.test(game.textClock195||''))left=Number(game.textClock195)
+   else return null
+  }
+  if(left<0||left>length)return null
+  // Only use the remaining clock in the current overtime. Never add an
+  // unannounced extra period to the estimate.
+  if(ot)return {played:1,remaining:left/(4*length)}
+  const played=(period*length-left)/(4*length)
+  return played>0?{played,remaining:1-played}:null
+ }
+ function statLine(code,i,player,m,box){
+  if(!isLive(m)||box?.phase!=='live'||box.eventId!==m.id||box.status?.state!=='in'||
+   box.status.completed===true||/postpon|delay|suspend|cancel|interrupt|final/i.test(box.status.name||''))return null
+  const side=m.team.findIndex(t=>isTeam(player,t)),club=m.team[side]
+  if(side<0||!club||!box.sides[side]||box.sides.length!==2)return null
+  if(box.headerTeams?.length&&!m.team.every(t=>box.headerTeams.some(b=>String(b.team?.id??b.id)===t.id||b.team?.abbreviation===t.code)))return null
+  const matches=r=>r.id===i
+  if(box.sides[1-side].some(b=>b.rows.some(matches)))return null
+  const blocks=box.sides[side]
+  if(blocks.some(b=>b.absent.includes(i)))return null
+  if(code==='NBA'){
+   const rows=blocks.flatMap(b=>b.rows.filter(matches))
+   if(rows.length!==1)return null
+   const row=rows[0],stats=nbaLine(row)
+   if(!validLine(stats)||!stats.some(Boolean)&&!/[1-9]/.test(row.by.MIN||''))return null
+   return {stats,line:stats[0]+' PTS · '+stats[1]+' REB · '+stats[2]+' AST'}
+  }
+  if(code!=='NFL')return null
+  // A player may throw, rush and receive. Missing categories on a live
+  // box are normal. An incomplete line for this athlete is not a zero.
+  const stats=[0,0,0,0,0,0],seen=new Set(),line=[]
+  let played=false
+  for(const group of blocks){
+   const cat=group.category
+   if(!['passing','rushing','receiving'].includes(cat))continue
+   for(const row of group.rows.filter(matches)){
+    if(seen.has(cat))return null
+    seen.add(cat)
+    const b=row.by,yd=integer(b.YDS),td=integer(b.TD)
+    if(yd===null||yd< -200||yd>1500||td===null||td<0||td>25)return null
+    if(cat==='passing'){
+     const ints=integer(b.INT)
+     if(ints===null||ints<0||ints>25)return null
+     stats[0]=yd;stats[1]=td;stats[5]=ints
+     if(ints||/[1-9]/.test(b['C/ATT']||b['C/AT']||''))played=true
+     line.push(yd+' pass yd')
+    }else if(cat==='rushing'){
+     stats[2]=yd;stats[4]+=td
+     if(integer(b.CAR)>0)played=true
+     line.push(yd+' rush yd')
+    }else{
+     stats[3]=yd;stats[4]+=td
+     if(integer(b.REC)>0||integer(b.TGTS)>0)played=true
+     if(integer(b.REC)>0&&!seen.has('passing')&&!seen.has('rushing'))line.push(b.REC+' REC')
+     line.push(yd+' rec yd')
+    }
+    if(yd||td)played=true
+   }
+  }
+  if(!played)return null
+  line.push((stats[1]+stats[4])+' TD')
+  if(stats[5])line.push(stats[5]+' INT')
+  return {stats,line:line.join(' · ')}
+ }
+ function estimate(code,stats,{played,remaining},expected,opening){
+  if(!liveSports.includes(code)||!(played>0&&played<=1)||!(expected>0&&opening>0)||
+    !Array.isArray(stats)||stats.length!==6||!stats.every(Number.isFinite))return null
+  const cfg=leagues[code]
+  const points=round(sum(cfg.weights.map((weight,j)=>weight*stats[j])))
+  // Estimate only the remaining time. A half-game of expected performance
+  // tempers early swings. At halftime this is 50% pace and 50% expectation.
+  const rate=(points+.5*expected)/(played+.5)
+  const projected=round(points+rate*remaining)
+  // Use the same cap, denominator and cent boundaries as settleStock.
+  const move=limit(.25*(projected-expected)/Math.max(expected,cfg.floor),-.1,.1)
+  const cents=Math.max(Math.ceil(opening*90-1e-6),Math.min(Math.floor(opening*110+1e-6),Math.round(opening*(1+move)*100)))
+  const close=Math.max(.01,cents/100)
+  return {points,projected,expected,close,change:net(close,opening)}
+ }
+ function card(game,score,record){
+  const {points,projected,expected,close,change}=score
+  const dir=change>0?'up':change<0?'down':'flat'
+  const label=dir==='flat'?'Flat':dir==='up'?'Up':'Down'
+  const club=game.team.map(t=>t.code).join(' at ')
+  const clock=game.half195||/half[ -]?time/i.test(game.status)?'Halftime':game.status
+  return `<section class="projection195 ${dir}" aria-label="Live projection">
+    <div class="head195"><b>Projected price</b><span><i></i>${E(clock)}</span></div>
+    <div class="quote195"><strong>${usd(close)}</strong><span aria-label="${label} ${pct(change)}">${dir==='up'?'↑':dir==='down'?'↓':'→'} ${pct(change)}</span></div>
+    <div class="facts195">${E(record.line)}</div>
+    <div class="points195" aria-label="Franchise points">
+      <div>Franchise pts<b>${plain(points)}</b></div><div>Projected<b>${plain(projected)}</b></div><div>Expected<b>${plain(expected)}</b></div>
+    </div>
+    <details><summary>How this works ${icon('down',14)}</summary>
+    <p>${E(club)} · These are Franchise points. We use game time left, live stats and the player’s usual score to estimate the finish. Pace gets more weight as the game goes on. Overtime uses the time left in the current period.</p>
+    <p>Projected points above the expected score mean a higher estimated price per share. Your holdings change only after the result posts.</p></details>
+   </section>`
+ }
+
+
+ // The same modal can be rebuilt many times by the league poller. Reuse
+ // a recent game box and keep exactly one timer for the visible player.
+ let current=null
+ const recent=new Map()
+ function attach(dialog,x,i,p,online=null){
+  current?.stop()
+  const slot=dialog.querySelector('.slot195')
+  if(!slot||!liveLeague(x)||x.auction||x.demo||!p?.team||p.team==='FA'||
+   (online?!online.joined||online.ended:finished(x)))return
+  const code=x.sport,life=new AbortController(),signal=life.signal
+  const owns=c=>c.some(t=>teamKey(t)===teamKey(p.team))
+  const held=online?.pending?.filter(([,clubs])=>owns(clubs))||[]
+  let timer=0,task=null,turn=0,dates=[],was='',paused=false
+  const alive=()=>current===run&&!signal.aborted&&dialog.open&&slot.isConnected
+  const active=()=>alive()&&!paused&&!document.hidden&&navigator.onLine!==false
+  const observer=new MutationObserver(()=>{if(!alive())stop()})
+  function stop(){
+   clearTimeout(timer);turn++;task?.abort();observer.disconnect();life.abort()
+   if(current===run)current=null
+  }
+  function paint(html){
+   if(!alive()||html===was)return
+   const expanded=slot.querySelector('details')?.open
+   const focused=slot.querySelector('summary')===document.activeElement
+   was=html
+   slot.innerHTML=html;slot.hidden=!html
+   const info=slot.querySelector('details')
+   if(info&&expanded)info.open=true
+   if(info&&focused)info.querySelector('summary').focus({preventScroll:true})
+  }
+  function pick(){
+   const list=[]
+   for(const d of dates){
+    const data=calendar15.peek195(code,d)
+    if(!fresh(data,39000))continue
+    for(const game of data.games){
+     if(!game.team.some(t=>isTeam(p,t))||knownGame(x,game.id))continue
+     list.push(game)
+    }
+   }
+   return list.find(isLive)||list.find(m=>m.phase==='delay')||list.find(m=>m.phase==='final'&&held.some(e=>same(m,e)))||list[0]
+  }
+  const same=(m,[date,clubs])=>date===asDay(m.start)&&m.team.every(t=>clubs.some(c=>teamKey(c)===teamKey(t.code)))
+  function finalMessage(m){
+   if(!online?.locked||m&&m.phase!=='final')return ''
+   const final=held.find(e=>m?same(m,e):e[2]==='final')
+   return final?online.final(final):''
+  }
+  function display(m,box){
+   const completion=progress(code,m)
+   if(completion===null)return paint('')
+   const line=statLine(code,i,p,m,box)
+   if(!line)return paint('')
+   const score=estimate(code,line.stats,completion,target(x,i),price(x,i))
+   paint(score?card(m,score,line):'')
+  }
+  function draw(){
+   if(!active())return
+   const m=pick()
+   if(!m||!isLive(m)){
+    if(task){task.abort();task=null}
+    paint(finalMessage(m));return
+   }
+   if(progress(code,m)===null){paint('');return}
+   const key=code+m.id
+   const saved=[cache.get(key),recent.get(key)].filter(b=>b?.phase==='live'&&fresh(b,23000)).sort((a,b)=>b.at-a.at)[0]
+   if(saved){display(m,saved);return}
+   if(task?.eventId===m.id)return
+   task?.abort()
+   const job=task=new AbortController()
+   job.eventId=m.id
+   // This read never enters the final-game path or sends a report.
+   get(code,'summary?event='+m.id,job.signal).then(data=>{
+    if(!active()||task!==job||job.signal.aborted)return
+    const latest=pick()
+    if(!latest||!isLive(latest)||latest.id!==m.id)return paint('')
+    const box=parseBox(code,latest,data)
+    recent.set(key,box)
+    if(recent.size>4)recent.delete(recent.keys().next().value)
+    display(latest,box)
+   }).catch(()=>{if(active()&&task===job)paint('')}).finally(()=>{if(task===job)task=null})
+  }
+  function poll(force=false){
+   clearTimeout(timer)
+   if(!alive())return stop()
+   if(!active())return
+   const now=Date.now(),day=today(),seq=++turn
+   dates=[day]
+   // An evening fixture may still be live after the Eastern date changes.
+   if(now-Date.parse(day+'T00:00:00Z')<11*3600000)dates.push(add(day,-1))
+   for(const [d] of held)if(d===add(day,-1)&&!dates.includes(d))dates.push(d)
+   draw()
+   const queries=dates.map(d=>calendar15.read195(code,d,force))
+   Promise.allSettled(queries).then(()=>{
+    if(!active()||seq!==turn)return
+    draw()
+    const m=pick()
+    const next=m?.phase==='live'||m?.phase==='delay'||held.length||m?.phase==='pre'&&m.start-Date.now()<60000?25000:55000
+    timer=setTimeout(poll,next)
+   })
+  }
+  function visibility(e){
+   paused=e.type==='pagehide'||document.hidden||navigator.onLine===false
+   if(paused){
+    clearTimeout(timer);turn++;task?.abort();task=null;paint('')
+   }else poll(true)
+  }
+  const run=current={stop,changed:(sport,d)=>{if(code===sport&&dates.includes(d))draw()}}
+  observer.observe(dialog,{childList:true})
+  dialog.addEventListener('close',()=>{if(!dialog.open)stop()},{signal})
+  document.addEventListener('visibilitychange',visibility,{signal})
+  for(const n of ['pagehide','pageshow','online','offline'])window.addEventListener(n,visibility,{signal})
+  poll()
+ }
+ return {attach,changed:(code,d)=>current?.changed(code,d)}
 })()
 
 
@@ -5634,6 +5935,7 @@ const calendar15=(()=>{
   const p=livePlayer(league.sport,i)
   const [text]=calendar15.next(league.sport,p.team,Date.now())
   el.textContent=text
+  if(liveLeague(league)&&!league.auction&&!finished(league))return
   const req=new AbortController()
   scheduleFor(league.sport,today(),req.signal,true).then(list=>{
    if(!modal.open||!el.isConnected||g.id!==league.id)return
@@ -5685,7 +5987,7 @@ async function phoneBoard193(code,date,signal){
  return new Map(parseSchedule(data,date,code).map(m=>[m.id,m]))
 }
 
- return {engine191:{phoneBoard193,phoneFinal193,paths,localMidnight,localBoard,dateText,asDay,isTeam,cache,getBox,pool,validLine,nbaScore,nbaLine,when,today},localToday,calendar15,autoMarket,updateTradeButtons,marketBar,report14,injuries14,availability14,marker14,info14,ticketReport14,background14,rosterText14,refreshClubs14,tradeLock,lockText,gameDesk,startPolling,onReturn,skipBlockedDay,updateLockLabels,marketStatus,upcoming,page,enter,leave,run,openSport,pick,toggleMine,changeDate,today,weekday,valid,add,activeDate,
+ return {engine191:{forecast195,phoneBoard193,phoneFinal193,paths,localMidnight,localBoard,dateText,asDay,isTeam,cache,getBox,pool,validLine,nbaScore,nbaLine,when,today},localToday,calendar15,autoMarket,updateTradeButtons,marketBar,report14,injuries14,availability14,marker14,info14,ticketReport14,background14,rosterText14,refreshClubs14,tradeLock,lockText,gameDesk,startPolling,onReturn,skipBlockedDay,updateLockLabels,marketStatus,upcoming,page,enter,leave,run,openSport,pick,toggleMine,changeDate,today,weekday,valid,add,activeDate,
   side:n=>{mode=['all',0,1][n]??'all';render()},shift:n=>changeDate(add(day,n)),closeMenu,athleteCard}
 })()
 
@@ -6262,29 +6564,17 @@ function makeArena191(shared){
   limit14=40;refresh()
  }
 
+ function finalNotice195(i,[date,clubs]){
+  const phone=room.relay193?.pending.some(c=>c.includes(athletes[i].team))
+  const message=phone?host.relayText193(room):'Game over. The league is checking the final stats.'
+  return `<section class="price192 waiting"><div class="row"><b>Price pending</b><button type="button" class="link" onclick="arena191.check192(this)">Refresh</button></div>
+   <small>${E(clubs.join(' at '))} · ${dateText(date)} · Final</small>
+   <p${phone?' data-relay193':''}>${E(message)}</p></section>`
+ }
  function liveQuote192(i){
   if(!g.feed||!room.joined||g.auction)return ''
-  const s=g.stocks[i],row=s.games.at(-1),sync=room.sync192,team=athletes[i].team
-  const evidence=sync?.pending.find(([,clubs])=>clubs.includes(team))
-  const waiting=!!room.locks?.[i]
-  const time=sync?.at?new Date(sync.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):''
+  const s=g.stocks[i],row=s.games.at(-1),sync=room.sync192,waiting=!!room.locks?.[i]
   let html=''
-  if(waiting){
-   const [d,clubs,phase,issue]=evidence||[]
-   const date=d?new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}):''
-   const phone=room.relay193?.pending.some(c=>c.includes(team))
-   const message=phone?host.relayText193(room):issue==='blocked'?'The stats provider denied the server request (403).':
-    issue==='limited'?'The stats provider is limiting requests.':
-    issue==='incomplete'?'The final box score is incomplete.':
-    issue==='delayed'?'The league hasn’t received the final box score.':
-    phase==='live'?'The league’s latest report still shows this game in progress.':
-    phase==='final'?'The server is checking the final box score.':
-    room.market192?.behind?'An earlier result is still pending.':
-    room.market192?.missing?'The league couldn’t verify the game schedule.':'Waiting for a verified final box score.'
-   html=`<section class="price192 waiting"><div class="row"><b>Price pending</b><button type="button" class="link" onclick="arena191.check192(this)">Refresh</button></div>
-    ${clubs?'<small>'+E(clubs.join(' at '))+' · '+date+'</small>':''}
-    <p${phone?' data-relay193':''}>${E(message)}</p><small>${time?'League checked '+time:'No new league price yet'}</small></section>`
-  }
   if(row&&Number.isFinite(s.prices[row.day+1])){
    const event=g.marketBook.find(m=>m.day===row.day&&m.ids.includes(i))
    const archive=sync?.recovered?.includes(event?.id)
@@ -6347,7 +6637,7 @@ function makeArena191(shared){
   const issued=r?.date?'Reported '+when(r.date):'',checkedAt=checked?'Checked '+when(checked):''
   const date=r?.back&&r.back>=today()?'Estimated return '+dateText(r.back,true):''
   return `<div class="availability14 ${tone}"><div class="row"><b>${E(label)}</b>${short?'':`<button type="button" class="link" onclick="arena191.scores.refreshHealth()" aria-label="Refresh availability">${icon('sync',16)}</button>`}</div>
-   ${text?`<span>${E(text)}</span>`:''}${date?`<small>${E(date)}</small>`:''}
+   ${text?`<span${status==='Not listed'||status==='Active'?' class="unconfirmed195"':''}>${E(text)}</span>`:''}${date?`<small>${E(date)}</small>`:''}
    ${!short?`<small>${E([issued,checkedAt].filter(Boolean).join(' · ')||'Source · ESPN') }${!fresh&&checked?' · Last check expired':''}</small>`:''}</div>`
  }
  function ticketReport14(i){
@@ -6910,13 +7200,17 @@ function marketHistory(i){
 
 let fromResults=false
 function renewDetail15(){
- const opened=[...modal.querySelectorAll('details[open]')].map(el=>[...modal.querySelectorAll('details')].indexOf(el))
+ const sections195=()=>[...modal.querySelectorAll('details')].filter(el=>!el.closest('.slot195'))
+ const explaining195=!!modal.querySelector('.slot195 details[open]')
+ const opened=sections195().map((el,n)=>el.open?n:-1).filter(n=>n!==-1)
  const previous=modal.querySelector('[data-form15]')
  const top=modal.scrollTop,team=previous?.dataset.team,range=$('#athlete-chart [aria-pressed="true"]')?.textContent
  detail(selection,fromResults)
  const current=modal.querySelector('[data-form15]')
  if(current&&previous&&team===athletes[selection].team&&previous.querySelector('.caption15')&&previous.querySelector('.link'))current.replaceWith(previous)
- const all=modal.querySelectorAll('details')
+ const all=sections195()
+ const help195=modal.querySelector('.slot195 details')
+ if(explaining195&&help195)help195.open=true
  for(const i of opened)if(all[i])all[i].open=true
  if(range&&$('#athlete-chart'))athleteRange(range)
  modal.scrollTop=top
@@ -6930,8 +7224,9 @@ function detail(i,results=false){
  show('Player profile',`<div class="pane profile14">
  <div class="row bigidentity">${person(i,p.team+' · '+p.pos+' · <span id="next-status">'+(!g.feed?'Sim · ':'')+nextPlay(g,i)+'</span>')}<button class="circle ${w?'lime':''}" aria-label="Toggle watchlist" aria-pressed="${w}" onclick="arena191.watch(${i},true)">${icon('star',20,w)}</button></div>
  <div class="inlineprice">${quoteLabel192(i)}</div>
- ${liveQuote192(i)}
+ ${!room.locks?.[i]?liveQuote192(i):''}
 
+ <div class="slot195" hidden></div>
  <div id="health14">${scores.info14(i)}</div>
  <div class="when14"><p class="tip15" data-code="${g.sport}" data-tip15="${i}" data-posted192="${E(room.sync192?.finals?.[athletes[i].team]||'')}">Checking upcoming opponent…</p><div id="live-lock" data-quotes="${s.prices.length}" data-day="${g.day}">${E(tradeLock(g,i)||'Trading open')}</div></div>
  <div id="live-athlete">${scores.athleteCard(i)}</div>
@@ -6940,7 +7235,7 @@ function detail(i,results=false){
  ${!g.feed?season18(g.sport,i):''}
  ${s.games.length?`<h3>League history</h3><div id="athlete-chart">${rangeChart(i,'1M')}</div>`:'<p class="muted">League history starts with the first game.</p>'}
  ${h?`<section class="owned14"><h3>Your investment</h3>${pair('Value',money(v))}${pair('Shares',plain(h.shares))}${pair('Average cost',usd(h.cost/h.shares))}${pair('Open return',trend(net(v,h.cost)))}</section>`:''}
- ${g.feed&&room.locks?.[i]?'':lastClose(i)}
+ ${g.feed&&room.locks?.[i]?liveQuote192(i):lastClose(i)}
  ${g.feed?`<details class="details14 replay192"><summary>Season replay · estimate ${icon('down',16)}</summary><small>This model starts at the season opener. Your league uses its own start date and prices.</small>${season18(g.sport,i)}</details>`:''}
  <details class="details14"><summary>Valuation & projections ${icon('down',16)}</summary><div class="statgrid">${stat('Fair value',usd(fair(g,i)))}${stat('Model upside',trend(net(fair(g,i),mark)))}${stat('Next target',plain(target(g,i)))}${stat('Volatility',vol===null?'—':vol.toFixed(2)+'%')}</div>
  ${insight(i)}
@@ -6952,6 +7247,10 @@ function detail(i,results=false){
 
 
  <div class="dialogactions">${actions(i)}</div>`,'stockdetail')
+ shared.engine191.forecast195.attach(modal,g,i,p,{
+  joined:room.joined,ended:room.ended,locked:!!room.locks?.[i],pending:room.sync192?.pending,
+  final:e=>finalNotice195(i,e)
+ })
 }
 function rangeChart(i,r){const a=g.stocks[i].prices,count=a.length-1,n=({'1D':1,'1W':7,'1M':30,'3M':90,'YTD':g.feedStart?Math.min(count,1+Math.floor((Date.parse(scores.add(g.feedStart,count-1))-Date.parse(scores.add(g.feedStart,count-1).slice(0,4)+'-01-01'))/86400000)):count,'ALL':count})[r],start=Math.max(0,count-n),v=a.slice(start);return segments(['1D','1W','1M','3M','YTD','ALL'],r,'athleteRange','scroll')+graph([{vals:piece(v,start),color:v.at(-1)>=v[0]?colors[0]:'#ff687e'}],v=>usd(v),['Start','Latest'],{day:x=>x?pretty(x-1):'Opening',label:'Price history'})+`<p class="muted">Period return ${pct(net(v.at(-1),v[0]))}${r==='YTD'&&!g.feedStart?' · simulated season to date':''}</p>`;}
 function athleteRange(r){$('#athlete-chart').innerHTML=rangeChart(selection,r);}
@@ -7957,7 +8256,7 @@ function relayHome193(r){
   for(const chart of root.querySelectorAll('[data-chart]'))charts.delete(+chart.dataset.chart)
   const y=keep?window.scrollY:0
   page=name
-  if(name==='game')body+='<small style="text-align:center">Franchise 1.9.4 Beta</small>'
+  if(name==='game')body+='<small style="text-align:center">Franchise 1.9.5 Beta</small>'
   if(name==='lobby'||name==='error'||name==='account')body+='<button class="soft wide" onclick="online17.leave()">Back to local leagues</button>'
   const field=keep&&root.contains(document.activeElement)&&document.activeElement.type==='search'?document.activeElement:null
   const caret=field&&[field.selectionStart,field.selectionEnd]
