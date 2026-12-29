@@ -1936,13 +1936,45 @@ body.online183 #top,body.online183 #app{display:none!important}
 .profile14 .slot195:has(.projection195) ~ #health14 .unconfirmed195{display:none}
 
 
+
+/* Team profile schedules share the portfolio's team-live and today indicators. */
+#public-team .positions196{min-width:0}
+#public-team .heading196{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin:5px 0 2px}
+#public-team .heading196 h3{margin:0}
+#public-team .heading196 small{color:#9bada3;font-size:12px;line-height:1.4}
+#public-team .member196{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:5px 12px;align-items:center;text-align:left;padding:14px 0;min-width:0}
+#public-team .member196 .jersey{grid-area:1 / 1;width:38px;height:40px}
+#public-team .player196{display:grid;gap:3px;min-width:0}
+#public-team .player196 b,#public-team .amount196{font-size:16px;line-height:1.23;letter-spacing:-.35px;color:#eff9f3;overflow-wrap:anywhere}
+#public-team .player196 small{font-size:13px;line-height:1.26;color:#a7b6ad}
+#public-team .amount196{font-variant-numeric:tabular-nums;white-space:nowrap;align-self:start;padding-top:1px}
+#public-team .member196 .tip15{grid-column:2/-1;display:flex;align-items:center;gap:7px;white-space:normal;overflow-wrap:anywhere;line-height:1.38;min-width:0;font-size:13px;letter-spacing:-.1px;font-weight:450;color:#aec4b7}
+#public-team .member196 .tip15.live{font-weight:600}
+#public-team .member196 .tip15.quiet{color:#99a79f}
+@media(max-width:370px){
+ #public-team .member196{grid-template-columns:31px minmax(0,1fr) auto;gap:5px 8px;padding-block:12px}
+ #public-team .member196 .jersey{width:31px;height:34px}
+ #public-team .player196 b,#public-team .amount196{font-size:14px}
+ #public-team .member196 .tip15,#public-team .player196 small{font-size:12px}
+ #public-team .heading196 small{font-size:11px}
+}
+
+
+
+.dialogbar .rosterTitle197{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.dialogbar .rosterBack197{display:inline-flex;align-items:center;gap:3px;min-height:44px;margin:-4px auto -4px -6px;padding:0 8px 0 0;color:var(--lime);font-size:1rem;font-weight:650;line-height:1.25;letter-spacing:-.25px;border:0;border-radius:10px;background:transparent}
+.dialogbar .rosterBack197 .ico{transform:rotate(180deg);flex:none;stroke-width:2.5}
+.dialogbar .rosterBack197:active{opacity:.68}
+.dialogbar .rosterBack197:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+
 </style></head>
 <body>
 <div id="launch" aria-hidden="true">
  <div class="launch-lockup">
   <div class="launch-art"></div>
   <div class="loading"><i></i></div>
-  <div class="release">VERSION <span id="app-version">1.9.5 Beta</span></div>
+  <div class="release">VERSION <span id="app-version">1.9.7 Beta</span></div>
  </div>
 </div>
 <script>
@@ -3176,7 +3208,7 @@ function ledger(n){
  return g.events.filter(x=>x.n===n).reverse().map(x=>{
   const title=x.reason==='Carryover'?'Opening holding':x.side==='buy'?'Bought':'Sold'
   const stamp=x.at?' · '+new Date(x.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''
-  return `<button class="row activity trade13" onclick="detail(${x.i})">${person(x.i,pretty(x.day)+stamp+'<br>'+plain(x.shares)+' shares at '+usd(x.price),true)}
+  return `<button class="row activity trade13" data-trade197="${E([x.i,x.day,x.side,x.at,x.amount].join('-'))}" onclick="detail(${x.i},false,this)">${person(x.i,pretty(x.day)+stamp+'<br>'+plain(x.shares)+' shares at '+usd(x.price),true)}
   <span><b class="${x.side==='buy'?'lime':'purple'}">${title} ${compact(x.amount)}</b>
   ${x.side==='sell'?`<small class="${tone(x.amount-x.basis)}">${signedCash(x.amount-x.basis)} realized</small>`:x.reason?`<small>${E(x.reason)}</small>`:''}</span></button>`
  }).join('')||empty('No trades yet')
@@ -3357,6 +3389,67 @@ function announce(s){
  let el=$('#toast');el.textContent=s;el.classList.add('show')
  clearTimeout(toastId);toastId=setTimeout(()=>el.classList.remove('show'),3000)
 }
+// Keep the route on the current sheet only. Closing or replacing that sheet
+// cannot pass a roster to a later Market, Live or Portfolio profile.
+const rosterBack197=(()=>{
+ const paths=new WeakMap()
+ // Use layout coordinates. Touching a button briefly scales its visual bounds.
+ function rowTop(dialog,row){
+  let top=0
+  for(let node=row;node&&node!==dialog;node=node.offsetParent)top+=node.offsetTop
+  return top
+ }
+ function get(dialog,game){
+  if(!dialog.open)return
+  const saved=paths.get(dialog.firstElementChild)
+  if(saved&&saved.league===game.id&&saved.viewer===game.current&&game.teams[saved.index])return saved
+ }
+ function take(dialog,game,player,row){
+  if(!dialog.open)return
+  const root=row?.closest('#public-team')
+  if(root&&dialog.contains(root)){
+   return {league:game.id,viewer:game.current,index:Number(root.dataset.index),player,
+    history:root.querySelector('details')?.open,scroll:dialog.scrollTop,top:rowTop(dialog,row),
+    trade:row.dataset.trade197}
+  }
+  const saved=get(dialog,game)
+  if(saved?.player===player)return saved
+ }
+ function put(dialog,saved,openTeam,focus=false){
+  if(!saved)return
+  const header=dialog.firstElementChild
+  paths.set(header,saved)
+  // A comparison or order can return to the same player.
+  if(!openTeam)return
+  const button=document.createElement('button')
+  button.type='button'
+  button.className='rosterBack197'
+  button.innerHTML=icon('chev',20)+'Back to roster'
+  button.onclick=()=>openTeam(saved.index)
+  header.querySelector('h2').classList.add('rosterTitle197')
+  header.prepend(button)
+  if(focus)button.focus({preventScroll:true})
+ }
+ function restore(dialog,saved,index){
+  if(!saved||saved.index!==index)return
+  const roster=dialog.querySelector('#public-team')
+  if(saved.history)roster.querySelector('details').open=true
+  const row=saved.trade
+   ?[...roster.querySelectorAll('[data-trade197]')].find(r=>r.dataset.trade197===saved.trade)
+   :roster.querySelector('[data-member196="'+saved.player+'"]')
+  if(row){
+   row.focus({preventScroll:true})
+   // Keep the player in the same place even if other holdings changed.
+   dialog.scrollTop=saved.scroll+rowTop(dialog,row)-saved.top
+  }else{
+   dialog.scrollTop=saved.scroll
+   dialog.querySelector('[aria-label="Close"]')?.focus({preventScroll:true})
+  }
+ }
+ return {get,take,put,restore}
+})()
+
+
 function show(title,body,cls=''){
  modal.className=cls
  modal.innerHTML=`<div class="dialogbar row"><h2 id="dialog-title">${title}</h2>${cls==='onlineSheet17'?'<button type="button" class="link" aria-haspopup="dialog" onclick="guide()">How it works</button>':''}<button class="circle" aria-label="Close" onclick="modal.close()">${icon('close',19)}</button></div>${body}`
@@ -3498,7 +3591,9 @@ function renewDetail15(){
  if(range&&$('#athlete-chart'))athleteRange(range)
  modal.scrollTop=top
 }
-function detail(i,results=false){
+function detail(i,results=false,row197){
+ const via197=results?null:rosterBack197.take(modal,g,i,row197)
+ const focus197=!!row197||!!modal.querySelector('.rosterBack197:focus')
  fromResults=results
  selection=i
  const p=athletes[i],s=g.stocks[i],h=me.hold[i],who=owner(g,i),v=holding(g,me,i),w=me.watch.includes(i),mark=price(g,i)
@@ -3529,6 +3624,7 @@ function detail(i,results=false){
  <div class="dialogactions">${finished(g)?'<strong>Season finished</strong>':who>=0&&who!==self?`<button class="soft wide" onclick="teamInfo(${who})">${emblem(g.teams[who].logo,29)}Owned by ${E(g.teams[who].name)}</button>`:
  `${h&&!g.auction?`<button class="danger" onclick="ticket(${i},'sell')">Sell shares</button>`:''}
  ${g.auction&&h?'<span>Won in the draft</span>':`<button class="primary" onclick="ticket(${i},'buy')">${g.auction?'Place bid':h?'Buy more':'Buy shares'}</button>`}`}</div>`,'stockdialog')
+ rosterBack197.put(modal,via197,teamInfo,focus197)
  scores.updateTradeButtons(i)
  scores.upcoming(i,$('#next-opponent'),g)
  scores.engine191.forecast195.attach(modal,g,i,p)
@@ -3783,6 +3879,7 @@ const research15=(()=>{
   })
  }
  function compare(i,j){
+  const via197=rosterBack197.take(modal,g,i)
   const p=athletes[i],type=groupKey(g.sport,p)
   const rank=k=>(groupKey(g.sport,k)===type?20:0)+(p.pos===k.pos?5:0)+(k.team===p.team?10:0)+(owner(g,k.id)===self?1:0)
   const all=athletes.filter(k=>k.id!==i).map(k=>({k,v:rank(k)})).sort((a,b)=>b.v-a.v||price(g,b.k.id)-price(g,a.k.id))
@@ -3791,6 +3888,7 @@ const research15=(()=>{
    <label class="search">${icon('search',18)}<input id="find15" aria-label="Search for another player" type="search" placeholder="Find another player"></label>
    <select id="compare-choice" aria-label="Compare with"></select>
    <div id="compare-rows"></div><button class="soft" onclick="detail(${i})">Back to ${E(p.name)}</button></div>`)
+  rosterBack197.put(modal,via197)
   const input=$('#find15'),select=$('#compare-choice')
   function choices(){
    const query=normalize(input.value.trim()).replace(/[^a-z0-9]/g,'')
@@ -3869,6 +3967,7 @@ function compareAthlete(i,j){research15.compare(i,j)}
 
 
 function ticket(i,side){
+ const via197=rosterBack197.take(modal,g,i)
  if(side==="buy")scores.injuries14(g.sport)
  const lock=scores.tradeLock(g,i)
  if(lock){show('Trading paused',`<div class="pane">${person(i)}<p>${E(lock)}. Trading opens at the verified price after the final.</p><button class="primary" onclick="scores.gameDesk()">Game updates</button></div>`);return}
@@ -3883,6 +3982,7 @@ function ticket(i,side){
  <div id="estimate"></div>
  <p class="muted">${g.auction?'Your bid becomes your investment at the IPO price. A higher computer bid wins the athlete. Losing costs nothing.':buy?'Exclusive ownership starts at $1M. New purchases can bring a position up to 30% of portfolio value. We reserve $1M for each unfilled starting slot.':'Selling all your shares releases this athlete to the league. Partial sales keep at least $1M in the position.'}</p>
  <div class="actions"><button class="soft" type="button" onclick="detail(${i},fromResults)">Cancel</button><button id="confirmOrder" class="${buy?'primary':'danger'} wide">${g.auction?'Submit bid':buy?'Confirm buy':'Confirm sale'}</button></div></form>`)
+ rosterBack197.put(modal,via197)
  updateOrder()
 }
 function setAmt(n,full=false){order.full=full;$('#amt').value=n;updateOrder()}
@@ -3925,9 +4025,20 @@ function autofill(){
  fillFive(g,self,list);save();refresh();modal.close();announce('Starting positions filled')}
 }
 function teamInfo(n){
+ const via197=rosterBack197.get(modal,g)
  const t=g.teams[n]
+ const previous=modal.open?modal.querySelector('#public-team[data-index="'+n+'"]'):null
+ const scroll=previous?modal.scrollTop:0,history=previous?.querySelector('details')?.open
+ const selected=previous&&document.activeElement?.dataset?.member196
  show('Franchise profile',`<div id="public-team" data-index="${n}" class="pane"><div class="identity">${emblem(t.logo,64)}<div><h3>${E(t.name)}</h3><small>${role(g,n)} · ${record(t)}</small></div></div>
- ${pair('Portfolio',compact(value(g,t)))}${pair('This week',trend(weekly(g,t)))}${pair('Buying power',compact(t.cash))}<h3>Positions</h3>${owned(t).map(i=>`<button class="row activity" onclick="detail(${i})">${person(i,'',true)}<b>${compact(holding(g,t,i))}</b></button>`).join('')||'<p>No positions yet.</p>'}<details><summary>Trade history</summary>${ledger(n)}</details></div>`)
+ ${pair('Portfolio',compact(value(g,t)))}${pair('This week',trend(weekly(g,t)))}${pair('Buying power',compact(t.cash))}${scores.calendar15.rosterPositions196(g,t)}<details><summary>Trade history</summary>${ledger(n)}</details></div>`)
+ scores.calendar15.watchRoster196(modal)
+ rosterBack197.restore(modal,via197,n)
+ if(previous){
+  if(history)modal.querySelector('#public-team details').open=true
+  if(selected)modal.querySelector('[data-member196="'+selected+'"]')?.focus({preventScroll:true})
+  modal.scrollTop=scroll
+ }
 }
 function matchup(){
  const a=weekStart(g),b=g.day+Number(partial(g))
@@ -5604,10 +5715,47 @@ const calendar15=(()=>{
   const prefix=(phase==='plan'&&(unverified||retry.get(code+asDay(t))>now))?'Saved · ':''
   return [prefix+when+' · '+time+' '+opponent+(f&2?' · Spring':''),isToday?'today':'next']
  }
+
+ // Both team dialogs use the same league-independent team schedules as Holdings.
+ // The authenticated room decides which positions and dollar values are visible.
+ function rosterPositions196(x,t,online=false,finals=null){
+  const ids=owned(t),code=x.sport
+  if(!ids.length)return '<h3>Positions</h3><p>No positions yet.</p>'
+  const rows=ids.map(i=>{
+   const p=livePlayer(code,i),posted=finals?.[p.team]||''
+   return `<button type="button" class="row activity member196" data-member196="${i}" onclick="${online?'arena191.':''}detail(${i},false,this)">
+    ${jersey(p,code)}<span class="player196"><b>${E(p.name)}</b><small>${E(p.team)} · ${E(p.pos)}</small></span>
+    <b class="amount196">${compact(holding(x,t,i))}</b>
+    <small class="tip15" data-code="${code}" data-tip15="${i}" data-posted192="${E(posted)}">Checking schedule…</small>
+   </button>`
+  }).join('')
+  return `<section class="positions196" data-sport196="${code}"><div class="heading196"><h3>Positions</h3><small>Team games · Local time</small></div>${rows}</section>`
+ }
+ let rosterTimer196
+ function watchRoster196(dialog){
+  clearTimeout(rosterTimer196)
+  const list=dialog.querySelector('.positions196')
+  if(!list)return
+  const tags=[...list.querySelectorAll('[data-tip15]')]
+  function tick196(){
+   if(!dialog.open||!list.isConnected)return
+   if(!document.hidden)refreshCode(list.dataset.sport196,tags,true)
+   rosterTimer196=setTimeout(tick196,25000)
+  }
+  tick196()
+ }
+ function playerForTag196(tag,code){
+  const i=+tag.dataset.tip15,p=rosters[code]?.[i]
+  if(!p)return null
+  return tag.closest('.profile14,.positions196')?livePlayer(code,i):p
+ }
+
+
  function draw(){
   const now=Date.now()
   for(const tag of document.querySelectorAll('[data-tip15]')){
-   const code=tag.dataset.code||g.sport,i=+tag.dataset.tip15,p=tag.closest('.profile14')&&rosters[code][i]?livePlayer(code,i):rosters[code][i]
+   if(tag.closest('dialog:not([open])'))continue
+   const code=tag.dataset.code||g.sport,p=playerForTag196(tag,code)
    if(!p)continue
    const [label,kind]=next(code,p.team,now,tag.dataset.posted192)
    tag.className='tip15 '+kind
@@ -5623,8 +5771,8 @@ const calendar15=(()=>{
   if(boards.size>16)boards.delete(boards.keys().next().value)
   retry.delete(code+d)
   forecast195.changed(code,d)
+  if(g?.sport===code||document.querySelector('dialog[open] .positions196'))draw()
   if(g?.sport===code){
-   draw()
    if(modal.open&&$('#next-opponent')&&athletes[selection])$('#next-opponent').textContent=next(code,athletes[selection].team,Date.now())[0]
   }
  }
@@ -5664,17 +5812,17 @@ const calendar15=(()=>{
  }
  function refreshRows(){
   if(document.hidden)return
-  const tags=[...document.querySelectorAll('[data-tip15]')]
+  const tags=[...document.querySelectorAll('[data-tip15]')].filter(tag=>!tag.closest('dialog:not([open])'))
   for(const code of new Set(tags.map(t=>t.dataset.code||g.sport)))refreshCode(code,tags.filter(t=>(t.dataset.code||g.sport)===code))
  }
- function refreshCode(code,tags){
+ function refreshCode(code,tags,roster=false){
   const signal=new AbortController().signal,now=Date.now(),d=asDay(now),days=[d]
-  const clubs=[...new Set(tags.map(tag=>rosters[code][+tag.dataset.tip15]?.team).filter(t=>t&&t!=='FA'))]
+  const clubs=[...new Set(tags.map(tag=>playerForTag196(tag,code)?.team).filter(t=>t&&t!=='FA'))]
   if(ymd(now)!==d)days.push(ymd(now))
-  if(now-Date.parse(d+'T00:00:00Z')<9*3600000&&!days.includes(add(d,-1)))days.push(add(d,-1))
+  if(now-Date.parse(d+'T00:00:00Z')<(roster?11:9)*3600000&&!days.includes(add(d,-1)))days.push(add(d,-1))
   for(const dt of days){
    const k=code+dt
-   if(now-(boards.get(k)?.at||0)>45000)unique(k,async()=>{const events=await scheduleFor(code,dt,signal,true);note(code,dt,events,now)})
+   if(now-(boards.get(k)?.at||0)>(roster?23000:45000))unique(k,async()=>{const events=await scheduleFor(code,dt,signal,true);note(code,dt,events,now)})
   }
   pool(clubs,signal,team=>loadClub(code,team,signal))
   draw()
@@ -5690,7 +5838,7 @@ const calendar15=(()=>{
    note(code,d,list,at)
   })
  }
- return {refreshRows,note,next,forClub,peek195,read195}
+ return {refreshRows,note,next,forClub,peek195,read195,rosterPositions196,watchRoster196}
 })()
 
 
@@ -6477,6 +6625,8 @@ function makeArena191(shared){
    total:hist?.total||r.plan183?.ends?.length||14,auction:!!host.draft,feedStart:feed&&r.date?shared.add(r.date,-day):null,
    dates:hist?.dates||[],marketBook:(hist?.finals||[]).map(([id,day,ids,values])=>({id,day,ids,values})),
    report:(r.report||[]).map(m=>[m]),events:hist?.events||[],full:!!hist||!day}
+  const roster=modal.open&&modal.querySelector('#public-team')
+  if(roster&&g.teams[+roster.dataset.index])teamInfo(+roster.dataset.index)
  }
  function resetFields(){
   search='';group=position=scope14=risk14='All';sortBy='Value';limit14=40
@@ -7108,7 +7258,7 @@ function ledger(n){
  return (g.events.length>=32?'<p class="muted">Showing the league’s latest 32 trades.</p>':'')+(g.events.filter(x=>x.n===n).reverse().map(x=>{
   const title=x.reason==='Carryover'?'Opening holding':x.side==='buy'?'Bought':'Sold'
   const stamp=x.at?' · '+new Date(x.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''
-  return `<button class="row activity trade13" onclick="arena191.detail(${x.i})">${person(x.i,pretty(x.day)+stamp+'<br>'+plain(x.shares)+' shares at '+usd(x.price),true)}
+  return `<button class="row activity trade13" data-trade197="${E([x.i,x.day,x.side,x.at,x.amount].join('-'))}" onclick="arena191.detail(${x.i},false,this)">${person(x.i,pretty(x.day)+stamp+'<br>'+plain(x.shares)+' shares at '+usd(x.price),true)}
   <span><b class="${x.side==='buy'?'lime':'purple'}">${title} ${compact(x.amount)}</b>
   ${x.side==='sell'?`<small class="${tone(x.amount-x.basis)}">${signedCash(x.amount-x.basis)} realized</small>`:x.reason?`<small>${E(x.reason)}</small>`:''}</span></button>`
  }).join('')||empty('No trades yet'))
@@ -7215,7 +7365,9 @@ function renewDetail15(){
  if(range&&$('#athlete-chart'))athleteRange(range)
  modal.scrollTop=top
 }
-function detail(i,results=false){
+function detail(i,results=false,row197){
+ const via197=results?null:rosterBack197.take(modal,g,i,row197)
+ const focus197=!!row197||!!modal.querySelector('.rosterBack197:focus')
  if(!athletes[i])return;order=null;fromResults=results
  selection=i
  const p=athletes[i],s=g.stocks[i],h=me.hold[i],who=owner(g,i),v=holding(g,me,i),w=me.watch.includes(i),mark=price(g,i)
@@ -7247,6 +7399,7 @@ function detail(i,results=false){
 
 
  <div class="dialogactions">${actions(i)}</div>`,'stockdetail')
+ rosterBack197.put(modal,via197,teamInfo,focus197)
  shared.engine191.forecast195.attach(modal,g,i,p,{
   joined:room.joined,ended:room.ended,locked:!!room.locks?.[i],pending:room.sync192?.pending,
   final:e=>finalNotice195(i,e)
@@ -7498,6 +7651,7 @@ const research15=(()=>{
   })
  }
  function compare(i,j){
+  const via197=rosterBack197.take(modal,g,i)
   const p=athletes[i],type=groupKey(g.sport,p)
   const rank=k=>(groupKey(g.sport,k)===type?20:0)+(p.pos===k.pos?5:0)+(k.team===p.team?10:0)+(owner(g,k.id)===self?1:0)
   const all=athletes.filter(k=>k.id!==i).map(k=>({k,v:rank(k)})).sort((a,b)=>b.v-a.v||price(g,b.k.id)-price(g,a.k.id))
@@ -7506,6 +7660,7 @@ const research15=(()=>{
    <label class="search">${icon('search',18)}<input id="find15" aria-label="Search for another player" type="search" placeholder="Find another player"></label>
    <select id="compare-choice" aria-label="Compare with"></select>
    <div id="compare-rows"></div><button class="soft" onclick="arena191.detail(${i})">Back to ${E(p.name)}</button></div>`)
+  rosterBack197.put(modal,via197)
   const input=$('#find15'),select=$('#compare-choice')
   function choices(){
    const query=normalize(input.value.trim()).replace(/[^a-z0-9]/g,'')
@@ -7534,6 +7689,7 @@ const research15=(()=>{
 })()
 function compareAthlete(i,j){research15.compare(i,j)}
 function ticket(i,side){
+ const via197=rosterBack197.take(modal,g,i)
  if(side==="buy")scores.injuries14(g.sport)
  const lock=scores.tradeLock(g,i)
  if(lock){show('Trading paused',`<div class="pane">${person(i)}<p>${E(lock)}. Trading opens at the verified price after the final.</p><button class="primary" onclick="arena191.scores.gameDesk()">Game updates</button></div>`);return}
@@ -7548,6 +7704,7 @@ function ticket(i,side){
  <div id="estimate"></div>
  <p class="muted">${g.auction?'Your bid becomes your investment at the IPO price. A higher computer bid wins the athlete. Losing costs nothing.':buy?'Exclusive ownership starts at $1M. New purchases can bring a position up to 30% of portfolio value. We reserve $1M for each unfilled starting slot.':'Selling all your shares releases this athlete to the league. Partial sales keep at least $1M in the position.'}</p>
  <div class="actions"><button class="soft" type="button" onclick="arena191.detail(${i})">Cancel</button><button id="confirmOrder" class="${buy?'primary':'danger'} wide">${g.auction?'Submit bid':buy?'Confirm buy':'Confirm sale'}</button></div></form>`)
+ rosterBack197.put(modal,via197)
  updateOrder()
 }
 function setAmt(n,full=false){order.full=full;$('#amt').value=n;updateOrder()}
@@ -7569,9 +7726,20 @@ function updateOrder(){
  $('#estimate').innerHTML=error?`<p class="neg" role="alert">${error}</p>`:pair('Fractional shares',plain(amt/q))+pair(order.full&&!buy?'Full position':'Trade value',money(amt))+pair('Cash after trade',money(me.cash+amt*(buy?-1:1)))
 }
 function teamInfo(n){
+ const via197=rosterBack197.get(modal,g)
  const t=g.teams[n]
+ const previous=modal.open?modal.querySelector('#public-team[data-index="'+n+'"]'):null
+ const scroll=previous?modal.scrollTop:0,history=previous?.querySelector('details')?.open
+ const selected=previous&&document.activeElement?.dataset?.member196
  show('Franchise profile',`<div id="public-team" data-index="${n}" class="pane"><div class="identity">${emblem(t.logo,64)}<div><h3>${E(t.name)}</h3><small>${role(g,n)} · ${record(t)}</small></div></div>
- ${pair('Portfolio',compact(value(g,t)))}${pair('This week',trend(weekly(g,t)))}${pair('Buying power',compact(t.cash))}<h3>Positions</h3>${owned(t).map(i=>`<button class="row activity" onclick="arena191.detail(${i})">${person(i,'',true)}<b>${compact(holding(g,t,i))}</b></button>`).join('')||'<p>No positions yet.</p>'}<details><summary>Trade history</summary>${ledger(n)}</details></div>`)
+ ${pair('Portfolio',compact(value(g,t)))}${pair('This week',trend(weekly(g,t)))}${pair('Buying power',compact(t.cash))}${shared.calendar15.rosterPositions196(g,t,true,room.sync192?.finals)}<details><summary>Trade history</summary>${ledger(n)}</details></div>`)
+ shared.calendar15.watchRoster196(modal)
+ rosterBack197.restore(modal,via197,n)
+ if(previous){
+  if(history)modal.querySelector('#public-team details').open=true
+  if(selected)modal.querySelector('[data-member196="'+selected+'"]')?.focus({preventScroll:true})
+  modal.scrollTop=scroll
+ }
 }
 function matchup(){
  const a=weekStart(g),b=g.day+Number(partial(g))
@@ -8256,7 +8424,7 @@ function relayHome193(r){
   for(const chart of root.querySelectorAll('[data-chart]'))charts.delete(+chart.dataset.chart)
   const y=keep?window.scrollY:0
   page=name
-  if(name==='game')body+='<small style="text-align:center">Franchise 1.9.5 Beta</small>'
+  if(name==='game')body+='<small style="text-align:center">Franchise 1.9.7 Beta</small>'
   if(name==='lobby'||name==='error'||name==='account')body+='<button class="soft wide" onclick="online17.leave()">Back to local leagues</button>'
   const field=keep&&root.contains(document.activeElement)&&document.activeElement.type==='search'?document.activeElement:null
   const caret=field&&[field.selectionStart,field.selectionEnd]
