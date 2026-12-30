@@ -1968,13 +1968,60 @@ body.online183 #top,body.online183 #app{display:none!important}
 .dialogbar .rosterBack197:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 
 
+
+#modal.devSheet199{background:#0a100e;width:min(100%,540px);max-width:100%;max-height:94dvh;overscroll-behavior:contain}
+#modal.devSheet199 .dialogbar{background:#0a100ef7;border-color:#1e2b25;backdrop-filter:blur(10px)}
+#modal #dev199{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:10px clamp(13px,4.4vw,24px) calc(24px + env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+#dev199 button{min-width:0;min-height:40px;margin:0;cursor:pointer}
+#dev199 small,.card199 span{font-size:.8rem;color:#a5b5ad;line-height:1.45}
+#dev199[aria-busy=true] [data-reload]{opacity:.45}
+.top199,.top199 span,.control199,.line199,.axis199,.privacy199{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top199 span{color:var(--lime);font-weight:620;font-size:.9rem;gap:8px}
+.top199 i{width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 0 4px #41f48b12}
+.top199 button{font-size:.8rem;color:#bccfc4}
+.control199{background:#141e19;border-radius:14px;padding:4px;gap:4px}
+.control199 button{flex:1;font-size:.9rem;border-radius:10px;color:#b7c8be;font-weight:580}
+.main199 button[aria-pressed=true]{color:#032411;background:var(--lime);font-weight:700}
+.days199{background:transparent;padding:0;border-bottom:1px solid #223329;border-radius:0}
+.days199 button{font-size:.845rem;border-bottom:2px solid transparent;border-radius:0}
+.days199 button[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
+.grid199{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel199,.card199{padding:16px;background:#121b17;border-radius:18px;border:1px solid #223329;display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+#dev199 h3{margin:0;font-size:1.04rem;padding:0 0 3px}
+.card199{gap:5px;padding:13px 14px}
+.card199 strong,.totals199 strong{font-size:clamp(1.22rem,5.5vw,1.52rem);letter-spacing:-.8px}
+#dev199 .hero199{background:linear-gradient(150deg,#193024 0,#101e17 55%,#0f1b16);gap:6px;padding:15px 14px 12px}
+#dev199 .totals199{gap:6px;margin-bottom:8px}
+#dev199 .totals199 button{display:flex;align-items:flex-start;flex-direction:column;flex:1;gap:3px;color:#c4d0c8;padding:2px 0 7px;border-bottom:2px solid transparent;overflow-wrap:anywhere}
+#dev199 .totals199 span{font-size:clamp(.72rem,3.2vw,.84rem)}
+#dev199 .totals199 button[aria-pressed=true]{color:var(--lime);border-color:currentColor}
+#dev199 .eyebrow199{font-size:.68rem;text-transform:uppercase;letter-spacing:1px}
+.line199{font-size:.875rem;color:#b1bfb7;line-height:1.4}
+.line199 b{text-align:right;max-width:62%;color:#ecf5ef;font-weight:570}
+.axis199{font-size:.73rem;color:#b1bfb7;padding-right:9%}
+.selected199{margin:2px 0 10px}
+.selected199 b,.health199{color:var(--lime)}
+#dev199 .hero199 input[type=range]{appearance:auto;height:26px;min-height:26px;accent-color:var(--lime);border:0;margin:0;padding:0;width:91%;background:none}
+.rank199{display:grid;align-items:center;grid-template-columns:5fr 6fr 3fr 3fr;gap:6px;font-size:.83rem}
+.rank199 b,.rank199 small{text-align:right}
+.rank199>div{background:#25372f;height:6px;border-radius:8px;overflow:hidden}
+.rank199 i{display:block;height:100%;background:var(--lime);border-radius:8px}
+#dev199 details summary{font-weight:600;cursor:pointer}
+#dev199 details small{display:block;padding-top:10px}
+#dev199 .foot199{text-align:center;font-size:.73rem}
+#modal .privacy199{flex-direction:row;min-height:48px;padding:6px 0}
+#modal .privacy199 input{appearance:auto;accent-color:var(--lime);width:22px;height:22px;min-height:22px;min-width:22px}
+#open199[hidden]{display:none!important}
+@media(max-width:355px){#modal.devSheet199 #dialog-title{font-size:1.06rem}.panel199,.card199{padding:11px}.rank199{font-size:.75rem}}
+
+
 </style></head>
 <body>
 <div id="launch" aria-hidden="true">
  <div class="launch-lockup">
   <div class="launch-art"></div>
   <div class="loading"><i></i></div>
-  <div class="release">VERSION <span id="app-version">1.9.7 Beta</span></div>
+  <div class="release">VERSION <span id="app-version">1.9.9 Beta</span></div>
  </div>
 </div>
 <script>
@@ -3327,7 +3374,7 @@ function save(){
   const raw=encode14(g)
   leagueStore15.write(g.id,raw);raw14=raw;leagueStore15.activate(g.id)
   storageOK=true
- }catch{storageOK=false}
+ }catch{storageOK=false;insights199.issue('storage')}
 }
 function saved(liveOnly=false){
  const a=[g]
@@ -3479,6 +3526,7 @@ function startGame(x){
 function currentText(){return finished(g)?'Final':g.auction?'Draft':`Week ${week(g)} · ${scores.weekday(g.day).slice(0,3)}<span class="suffix">${scores.weekday(g.day).slice(3)}</span>`}
 function refresh(){
  bind()
+ if(!online17.here())insights199.observe(g.auction?'Draft':view,g.sport)
  const activeCharts=new Set(Array.from(document.querySelectorAll('#modal [data-chart],#o17 [data-chart],#online-player191 [data-chart]'),el=>+el.dataset.chart))
  for(const k of charts.keys())if(!activeCharts.has(k))charts.delete(k)
  $('#top').innerHTML=`<div class="headerinner"><button class="brand" aria-label="Franchise home" onclick="nav('Overview')"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word" aria-hidden="true"></span></button>
@@ -4125,11 +4173,12 @@ window.addEventListener('storage',e=>{
 
 function leagueMenu(){
  const items=saved()
- show('Your leagues',`<div class="pane">${alerts194.entry()}${online17.directList()}${online17.entry()}<p>Saved on this device</p>
+ show('Your leagues',`<div class="pane">${insights199.entry()}${alerts194.entry()}${online17.directList()}${online17.entry()}<p>Saved on this device</p>
  ${items.map((x,j)=>`<div class="row savedline"><button class="identity openleague" data-n="${j}">${ball(x.sport)}<span><b>${E(x.title)}</b><small>${liveLeague(x)?'Live ':x.feed?'Imported ':'Sim '}${x.sport} · Week ${week(x)} · ${E(x.teams[x.current].name)}</small></span>${x.id===g.id?icon('check'):''}</button>${trash192(x,'data-n="'+j+'"')}
 </div>`).join('')}
  <button class="primary wide" onclick="createForm()">${icon('plus')}New league</button>
  <button class="soft" onclick="profile()">Profile & backups</button></div>`)
+ void insights199.eligibility()
  modal.querySelectorAll('.openleague').forEach(el=>el.onclick=()=>{const x=items[el.dataset.n];if(online17.here())online17.leave();if(x.id===g.id)modal.close();else {const current=getGame(x.id);if(current)startGame(current);else leagueMenu()}})
  modal.querySelectorAll('.trash192').forEach(el=>el.onclick=()=>deleteLocal192(items[el.dataset.n],items.length===1))
 
@@ -4183,7 +4232,7 @@ function createForm(){
 function profile(){
  draftLogo=me.logo
  const logos=teamNames.map((_,i)=>`<button aria-label="Team emblem ${i+1}" type="button" class="logopick" aria-pressed="${i===me.logo}" onclick="setLogo(${i},this)">${emblem(i,50)}</button>`).join('')
- show('Profile & settings',`<div class="pane">${alerts194.entry()}${shortcuts14()}${online17.entry()}${cloud16.entry()}<details class="details14"><summary>Edit franchise ${icon('down',15)}</summary><form id="teamSettings" class="stack"><label>Franchise name<input name="manager" required maxlength="24" value="${E(me.name)}"></label><legend>Team emblem</legend>
+ show('Profile & settings',`<div class="pane">${insights199.entry()}${alerts194.entry()}${shortcuts14()}${online17.entry()}${cloud16.entry()}<details class="details14"><summary>Edit franchise ${icon('down',15)}</summary><form id="teamSettings" class="stack"><label>Franchise name<input name="manager" required maxlength="24" value="${E(me.name)}"></label><legend>Team emblem</legend>
  <div class="logoChoices">${logos}</div><button class="primary">Save profile</button></form></details>
  <details class="details14"><summary>Rosters & data ${icon('down',15)}</summary>
  <p id="roster-status">${E(scores.rosterText14(g.sport))}</p>
@@ -4192,8 +4241,9 @@ function profile(){
  <p>Scores, rosters and injury reports use ESPN’s unofficial feed. Coverage and updates can vary. Reports can change before a game. Team times on Home, Market and Portfolio use your local clock. They do not confirm an appearance. Historical stats and depth charts are for research only. Player estimates use Franchise inputs, ESPN season data and MLB Stats API records. Simulation outcomes are independent of real injuries.</p></details>
  <h3>League backup</h3><p>Progress saves on this device. Cloud backups are optional. Import opens a separate copy.</p>
  <div class="actions"><button class="soft" onclick="download(g,'Franchise-'+g.sport+'-W'+week(g)+'.json')">Export save</button><button class="soft" onclick="chooseFile(false)">Import save</button></div>
- <div class="profile-brand"><span class="brand-mark"></span><div><b>Franchise ${FRANCHISE_VERSION}</b><small>Own the market. Build your dynasty.</small></div></div>
+ ${insights199.privacy()}<div class="profile-brand"><span class="brand-mark"></span><div><b>Franchise ${FRANCHISE_VERSION}</b><small>Own the market. Build your dynasty.</small></div></div>
  <small>All money is virtual. Simulation results and price projections are illustrative.</small></div>`)
+ void insights199.eligibility()
  $('#teamSettings').onsubmit=e=>{
   e.preventDefault()
   const val=new FormData(e.target).get('manager').trim();if(val)me.name=val
@@ -6300,7 +6350,7 @@ const cloud16=(()=>{
   if(err?.code==='email_not_confirmed')return 'Confirm your email first, then sign in.'
   if(err?.code==='invalid_credentials')return 'Check your email and password and try again.'
   if(err?.code==='weak_password'||err?.code==='same_password')return 'Choose a different, stronger password with at least 8 characters.'
-  if(err?.code==='email_address_not_authorized'||err?.code==='unexpected_failure'&&/email/i.test(err.message))return 'The email service is restricted. In testing, use the project team email.'
+  if(err?.code==='email_address_not_authorized'||err?.code==='unexpected_failure'&&/email/i.test(err.message))return 'Sign-up emails are unavailable. Let the beta organizer know so they can check email delivery.'
   if(err?.code==='email_address_invalid')return 'Enter a valid email address.'
   if(err?.code==='user_already_exists')return 'Try signing in with this address.'
   if(err?.status===401||err?.code==='PGRST301')return 'Your session expired. Sign out and sign back in.'
@@ -6312,6 +6362,7 @@ const cloud16=(()=>{
   if(!client){
    client=globalThis.franchiseClient16(config.url,config.key,{auth:{storageKey:authKey,flowType:'pkce',persistSession:true,detectSessionInUrl:false,autoRefreshToken:true}})
    client.auth.onAuthStateChange((event,session)=>{
+    insights199.auth(session)
     if(event==='SIGNED_OUT'||session?.user?.id){online17.signChange(session?.user?.id);alerts194.account(session?.user?.id)}
     if(owner&&((event==='SIGNED_OUT')||(session?.user?.id&&session.user.id!==owner))){
      clear()
@@ -6374,7 +6425,12 @@ const cloud16=(()=>{
      if(ok())login('in','If an account exists, open the reset email in this browser.',email)
      return
     }
-    const data=unwrap(up?await auth.signUp({email,password,options:{emailRedirectTo:home}}):await auth.signInWithPassword({email,password}))
+    let data
+    try{data=unwrap(up?await auth.signUp({email,password,options:{emailRedirectTo:home}}):await auth.signInWithPassword({email,password}))}
+    catch(e){
+     insights199.issue(e?.status===429?'limit':e?.code==='email_address_not_authorized'?'email':up?'sign_up':'login')
+     throw e
+    }
     if(!ok())return
     if(!data.session){login('in','Check your inbox for a confirmation link. After confirming, sign in here.',email);return}
     open()
@@ -6729,8 +6785,8 @@ function makeArena191(shared){
    const event=g.marketBook.find(m=>m.day===row.day&&m.ids.includes(i))
    const archive=sync?.recovered?.includes(event?.id)
    const source=room.relay193?.log.find(v=>v.id===event?.id)?.state
-   const origin=source==='unconfirmed'?'Host device · Unconfirmed':source==='host'?'Host device · Server check pending':source==='verified'?'Host device · Verified by server':
-    source==='conflict'?'Host device · Stats differ from server':archive?'Official box score':'League result'
+   const origin=source==='pair'?'Both phones agree · Server check pending':source==='unconfirmed'?'Phone stats · Unconfirmed':source==='host'?'Host device · Server check pending':source==='verified'?'Phone stats · Verified by server':
+    source==='conflict'?'Phone stats · Differ from server':archive?'Official box score':'League result'
    const diff=round(s.prices[row.day+1]-s.prices[row.day])
    const label=waiting?'Previous league update':'Last league update'
    html+=`<section class="price192"><div class="row"><b>${label}</b><small>${pretty(row.day)}</small></div>
@@ -7931,7 +7987,7 @@ const online17=(()=>{
   const d=room.draft19
   const until=d.current?.until||(d.state==='scheduled'?d.startsAt:0)
   const gap=until?until-now19():Infinity
-  const rate=d.state==='scheduled'&&gap>15000?7500:d.current?700:950
+  const rate=d.state==='scheduled'&&gap>15000?12000:d.current?(gap<3500?700:1050):2300
   const retry=refresh19?Math.min(6000,800*refresh19):0
   return Math.max(retry,Math.max(90,Math.min(rate,gap+100)))
  }
@@ -8205,7 +8261,7 @@ const online17=(()=>{
  const short=name=>name.length>15?name.slice(0,14)+'…':name
  const sleepError=(msg,status=0)=>Object.assign(new Error(msg),{showUser:true,status})
 
-// Run only in an open, visible host league. Do not block the market while
+// Check finals only in a visible, joined league. Do not block the market while
 // fetching a report. A subsequent room change invalidates stale game requests.
 const attempts193=new Map()
 let phoneTimer193=0,controller193=null,last193=''
@@ -8216,7 +8272,7 @@ function cancel193(){
  last193=''
 }
 function phoneRoom193(){
- return here()&&page==='game'&&room?.joined&&room.pos===0&&room.mode==='live'&&
+ return here()&&page==='game'&&room?.joined&&(room.pos===0||room.relay193?.pair199)&&room.mode==='live'&&
   !room.ended&&!drafting19(room)&&!document.hidden&&navigator.onLine!==false&&room.relay193?.jobs.length
 }
 const retryKey193=(id,game)=>id+'.'+game
@@ -8314,6 +8370,11 @@ async function syncPhone193(){
  }
 }
 function relayText193(r){
+ if(r.relay193?.pair199){
+  if(r.relay193.disputed)return 'The phones reported different stats. Waiting for a server result.'
+  if(r.relay193.waiting&&!r.relay193.jobs.length)return 'Waiting for the second phone or an official server result.'
+  return last193||'Both phones can check the final automatically.'
+ }
  if(r.pos!==0)return 'The host’s device checks ESPN when the league is open.'
  return last193||'This device checks ESPN automatically.'
 }
@@ -8324,18 +8385,19 @@ function relayHome193(r){
  const conflict=s.log.find(v=>v.state==='conflict')
  if(conflict)return '<div class="hint191"><small>Stats differ for '+E(conflict.clubs.join(' at '))+'. The league kept the original price. Review the game with your opponent.</small></div>'
  if(s.pending.length)return '<div class="hint191"><small data-relay193>'+E(relayText193(r))+'</small></div>'
+ if(s.log.some(v=>v.state==='pair'&&Date.now()-v.at<86400000))return '<div class="hint191"><small>Both phones agree · Server check pending</small></div>'
  const n=s.log.filter(v=>v.state==='host'&&Date.now()-v.at<86400000).length
  if(n)return '<div class="hint191"><small>'+n+(n===1?' final':' finals')+' from the host’s device · Server check pending</small></div>'
  return ''
 }
 
- let root,uid='',timer,runId=0,pending=false,room=null,rooms=[],page='',tab=0,lastSuccess=0
+ let root,uid='',timer,runId=0,pending=false,room=null,rooms=[],page='',tab=0,lastSuccess=0,fail199=0
  function here(){return root&&root.isConnected&&root===$('#o17')}
  function stop(){
   cancel193()
   attempts193.clear()
   arena191.stop()
-  clearInterval(pulse19);reset19();refresh19=0
+  clearInterval(pulse19);reset19();refresh19=0;fail199=0
   document.getElementById('main183')?.remove()
   document.body.classList.remove('online183')
   clearTimeout(timer);runId++;uid='';room=null;rooms=[];pending=false;root=null
@@ -8380,6 +8442,10 @@ function relayHome193(r){
    recordTime19(data,start)
    if(!data.room&&!Array.isArray(data.rooms)&&!data.unchanged&&!data.removed)throw sleepError('Check the league server setup.')
    return data
+  }catch(e){
+   if(e.status===429)insights199.issue('limit')
+   else if(!e.status||e.status>=500)insights199.issue(navigator.onLine===false?'network':'sync')
+   throw e
   }finally{clearTimeout(timeout)}
  }
  function msg(text='',bad=false){
@@ -8395,7 +8461,7 @@ function relayHome193(r){
  function plan(){
   clearTimeout(timer)
   watch19()
-  if(!here()||!room||room.ended||document.hidden||!['wait','game'].includes(page))return
+  if(!here()||!room||room.ended||document.hidden||navigator.onLine===false||!['wait','game'].includes(page))return
   arm193()
   if(page==='game'&&drafting19(room)){
    timer=setTimeout(poll19,nextPoll19())
@@ -8405,12 +8471,15 @@ function relayHome193(r){
    timer=setTimeout(()=>refreshRoom(true),1000)
    return
   }
-  timer=setTimeout(()=>refreshRoom(true),room.joined?(room.feed==='Catching up on finals'&&!room.market192?.delayed?2200:12000):6500)
+  const delay=!room.joined?9000:room.feed==='Catching up on finals'&&!room.market192?.delayed?4000:
+   room.ready?.some(Boolean)?8000:room.mode==='live'&&tab===4?18000:25000
+  const pause=fail199?Math.min(90000,12000*(2**fail199)):delay
+  timer=setTimeout(()=>refreshRoom(true),pause+Math.floor(Math.random()*1000))
  }
  function resume(){
   if(!here())return
   if(document.hidden){cancel193();clearTimeout(timer);clearInterval(pulse19);return}
-  if(pending||!room||!['game','wait'].includes(page))return
+  if(pending||!room||navigator.onLine===false||!['game','wait'].includes(page))return
   if(page==='game'&&drafting19(room)){clearTimeout(timer);watch19();poll19();return}
   refreshRoom(true)
  }
@@ -8424,7 +8493,7 @@ function relayHome193(r){
   for(const chart of root.querySelectorAll('[data-chart]'))charts.delete(+chart.dataset.chart)
   const y=keep?window.scrollY:0
   page=name
-  if(name==='game')body+='<small style="text-align:center">Franchise 1.9.7 Beta</small>'
+  if(name==='game')body+='<small style="text-align:center">Franchise 1.9.9 Beta</small>'
   if(name==='lobby'||name==='error'||name==='account')body+='<button class="soft wide" onclick="online17.leave()">Back to local leagues</button>'
   const field=keep&&root.contains(document.activeElement)&&document.activeElement.type==='search'?document.activeElement:null
   const caret=field&&[field.selectionStart,field.selectionEnd]
@@ -8447,7 +8516,7 @@ function relayHome193(r){
   if(!silent){msg('');root.setAttribute('aria-busy','true');status('Updating…')}
   try{
    await run(k)
-   if(active(k)){lastSuccess=Date.now();status('Synced')}
+   if(active(k)){fail199=0;lastSuccess=Date.now();status('Synced')}
   }catch(e){
    if(!active(k))return
    if([401,403].includes(e.status)){promptAccount(e.message);return}
@@ -8468,7 +8537,7 @@ function relayHome193(r){
     room=null
     paint('error',`<p>${E(reason)}</p>${btn('list','Refresh leagues','primary wide')}`)
    }else if(!silent)msg(reason,true)
-   if(!e.showUser||e.status>=500)status('Offline · retrying',true)
+   if(!e.showUser||e.status>=500||e.status===429){fail199=Math.min(4,fail199+1);status('Sync delayed · retrying',true)}
    else status('Check league',true)
   }finally{
    if(active(k)){pending=false;root.removeAttribute('aria-busy');plan()}
@@ -8532,6 +8601,7 @@ function relayHome193(r){
  }
 
  function lobby(){
+  insights199.observe('League','')
   paint('lobby',`<div class="o17hero">
    <span class="o17tag">Two managers · Weekly matchups</span>
    <h3>Head-to-head</h3><p>Start with $100M each. Draft together or go straight to the market.</p>
@@ -8649,6 +8719,7 @@ function relayHome193(r){
 
  function display(keep=false,focus=null){
   const r=room
+  insights199.observe(!r.joined?'League':drafting19(r)&&tab===0?'Draft':['Home','Market','Portfolio','League','Live'][tab],r.sport)
   if(!r.joined&&tab===0){
    const code=r.invite.match(/.{4}/g).join(' ')
    paint('wait',bar()+`<div class="o17hero"><span class="o17tag">${r.sport} · ${mode(r)} · 1 of 2</span><h3>${E(r.title)}</h3>
@@ -9051,7 +9122,7 @@ const alerts194=(()=>{
      else await reg.showNotification('Franchise alerts are on',{body:'Solo alerts work while the game is open.',icon:'./icon.png',data:{kind:'test'}})
      status('Test sent. Check your notifications.')
     }
-   }catch(e){status(hint(e),true)}
+   }catch(e){insights199.issue('push');status(hint(e),true)}
    finally{lock(false);draw()}
   }
  }
@@ -9144,6 +9215,292 @@ const alerts194=(()=>{
 
 
 ;
+
+// Usage counters stay separate from account saves and from authoritative game actions.
+// No paths, text fields, email addresses or arbitrary exception messages are sent.
+const insights199=(()=>{
+ const pref='franchise199.usage',deviceKey='franchise199.guest'
+ const names=['Home','Market','Portfolio','League','Live']
+ const chicago=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',dateStyle:'short'})
+ const today=()=>chicago.format(new Date())
+ let enabled=true,device='',user='',token='',started=false,hiddenAt=0,pulse=0,elapsed=0
+ let visit=null,location199='',activeSport='',startAt=0,soon=0,page='',sport=''
+ let accessEpoch=0,boardEpoch=0,lastIssue={}
+ try{enabled=localStorage.getItem(pref)!=='off'}catch{enabled=false}
+ const uid=()=>globalThis.crypto.randomUUID()
+ const inc=(map,k)=>{map[k]=Math.min(9999,(map[k]||0)+1)}
+ function newVisit(){
+  try{
+   if(!device){
+    device=localStorage.getItem(deviceKey)
+    if(!/^[a-f0-9-]{36}$/i.test(device||'')){device=uid();localStorage.setItem(deviceKey,device)}
+   }
+   visit={device,sid:uid(),seq:0,elapsed:0,installed:!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches),pages:{},sports:{},issues:{}}
+  }catch{visit=null;return}
+  startAt=Date.now();elapsed=0;pulse=today();location199='';activeSport=''
+  count()
+ }
+ function count(){
+  if(!visit||document.hidden||hiddenAt)return
+  if(page&&page!==location199){location199=page;inc(visit.pages,page)}
+  if(sport&&activeSport!==sport){activeSport=sport;inc(visit.sports,sport)}
+ }
+ function observe(name,code){
+  page=names.includes(name)?name:name==='Draft'?'Draft':'Home'
+  sport=['NFL','NBA','MLB','NHL'].includes(code)?code:''
+  if(started&&enabled&&visit&&page!==location199){count();queue(4500)}
+  else count()
+ }
+ function queue(ms=1200){
+  if(!soon&&enabled&&started&&!document.hidden)soon=setTimeout(()=>{soon=0;send()},ms)
+ }
+ function issue(kind){
+  if(!visit||!enabled||document.hidden||Date.now()-(lastIssue[kind]||0)<30000)return
+  lastIssue[kind]=Date.now()
+  inc(visit.issues,kind);queue()
+ }
+ function send(away=false){
+  try{
+   if(!visit||!enabled||(!away&&(document.hidden||hiddenAt)))return
+   clearTimeout(soon);soon=0
+   if(pulse!==today()&&!away)newVisit()
+   if(!visit)return
+   const now=Date.now()
+   elapsed+=Math.min(75000,Math.max(0,now-startAt));startAt=now
+   visit.elapsed=Math.floor(elapsed/1000)
+   visit.visible=!away;visit.seq++
+   const {url,key}=cloud16.config
+   const headers={apikey:key,'Content-Type':'application/json',Prefer:'return=minimal'}
+   if(token)headers.Authorization='Bearer '+token
+   const body=JSON.stringify({v:visit})
+   fetch(url+'/rest/v1/rpc/franchise_visit199',{method:'POST',headers,body,cache:'no-store',
+    keepalive:away,referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)}).catch(()=>{})
+  }catch{}
+ }
+ function pause(){
+  if(hiddenAt)return
+  if(visit)send(true)
+  hiddenAt=Date.now()
+ }
+ function resume(){
+  if(document.hidden||!started||!enabled)return
+  const last=hiddenAt;hiddenAt=0
+  if(visit&&!last)return
+  if(!visit||Date.now()-last>=30000||pulse!==today())newVisit()
+  else{startAt=Date.now();count()}
+  send()
+ }
+ function setEnabled(value){
+  enabled=value
+  try{
+   localStorage.setItem(pref,enabled?'on':'off')
+   if(!enabled)localStorage.removeItem(deviceKey)
+  }catch{}
+  if(enabled)resume()
+  else{visit=null;device='';clearTimeout(soon);soon=0}
+ }
+ function privacy(){
+  return `<details class="details14"><summary>Usage &amp; privacy ${icon('down',15)}</summary>
+    <label class="privacy199"><span>Share beta usage</span><input type="checkbox" ${enabled?'checked':''} onchange="insights199.setEnabled(this.checked)"></label>
+    <p>Help improve Franchise by sharing app opens, time on screen, tabs, sports and error types. Visits use a random browser ID and your account ID when signed in. They expire after 90 days. Only the developer can see the summary.</p>
+    <p>Turn this off on this device to stop sending visit data. League updates and service health checks still run.</p></details>`
+ }
+ function auth(session){
+  const next=session?.user?.id||''
+  if(user!==next){
+   accessEpoch++;boardEpoch++
+   const link=document.getElementById('open199')
+   if(link)link.hidden=true
+   if(modal.open&&modal.querySelector('#dev199')){modal.close();modal.replaceChildren()}
+   if(user&&visit){send(true);visit=null}
+   user=next
+   if(next&&link)setTimeout(()=>eligibility(),0)
+  }
+  token=session?.access_token||''
+  if(enabled&&started&&!document.hidden&&!visit)resume()
+ }
+ function start(){
+  if(started)return
+  started=true
+  window.addEventListener('error',ev=>{if(ev.error||ev.message)issue('script')})
+  window.addEventListener('unhandledrejection',()=>issue('promise'))
+  window.addEventListener('storage',e=>{if(e.key===pref&&enabled!==(e.newValue!=='off'))setEnabled(e.newValue!=='off')})
+  window.addEventListener('pagehide',pause)
+  document.addEventListener('visibilitychange',()=>document.hidden?pause():resume())
+  window.addEventListener('pageshow',resume)
+  window.addEventListener('online',()=>send())
+  setInterval(()=>{if(started&&enabled&&!document.hidden&&visit)send()},45000)
+  cloud16.api().auth.getSession().then(({data})=>{auth(data.session);resume()}).catch(()=>resume())
+ }
+ function entry(){
+  return `<button class="c16entry" id="open199" hidden onclick="insights199.open()"><span class="c16mark">${icon('Overview',22)}</span><span class="c16label"><b>Developer dashboard</b><small>Audience &amp; server health</small></span>${icon('chev',18)}</button>`
+ }
+ async function eligibility(){
+  const el=document.getElementById('open199'),epoch=++accessEpoch
+  if(!el)return
+  try{
+   const api=cloud16.api()
+   const {data}=await api.auth.getSession()
+   if(!data?.session?.user?.id||epoch!==accessEpoch)return
+   const response=await api.rpc('franchise_access199')
+   if(el.isConnected&&modal.open&&epoch===accessEpoch&&response.data===true&&!response.error)el.hidden=false
+  }catch{}
+ }
+
+ const fmt=n=>Math.round(Number(n)||0).toLocaleString('en-US')
+ const pct=(n,total)=>total?Math.round(n*100/total)+'%':'—'
+ const ago=(v,at)=>{
+  if(!v)return 'No checks yet'
+  const m=Math.max(0,Math.floor((Date.parse(at)-Date.parse(v))/60000))
+  return m<1?'Just now':m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':Math.floor(m/1440)+'d ago'
+ }
+ const sample=d=>d.history.filter(row=>row.day>=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(new Date(d.since)))
+ const when=x=>new Date(x+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})
+ const card=(label,value,note='')=>`<div class="card199"><small>${label}</small><strong>${value}</strong>${note?'<span>'+note+'</span>':''}</div>`
+ const stat=(label,value)=>`<div class="line199"><span>${label}</span><b>${value}</b></div>`
+ const errors={script:'App errors',promise:'Unhandled requests',sign_up:'Sign-up failures',email:'Email delivery',network:'Network errors',sync:'League sync',push:'Notification setup',storage:'Device storage',login:'Sign-in failures',limit:'Rate limits'}
+ const operations={api:'League server errors',worker:'Worker errors',cache:'Stats store errors',retry:'Push retries',expired:'Expired devices',push_failed:'Failed pushes',collision:'Concurrent updates',conflict:'Postgame conflicts',dispute:'Phone disagreements'}
+ function rank(values,title){
+  const entries=Object.entries(values||{}).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1])
+  const total=entries.reduce((n,x)=>n+x[1],0)
+  return `<section class="panel199"><h3>${title}</h3>${entries.map(([key,n])=>`<div class="rank199"><span>${E(key)}</span><div><i style="width:${100*n/entries[0][1]}%"></i></div><b>${fmt(n)}</b><small>${pct(n,total)}</small></div>`).join('')||'<small>Waiting for traffic</small>'}</section>`
+ }
+ function chart(d,key,days,cursor){
+  const rows=sample(d).slice(-days),n=rows.length
+  if(!n)return '<small>Waiting for the first visit</small>'
+  const max=Math.max(1,...rows.map(r=>r[key])),peak=Math.ceil(max/2)*2
+  const pts=rows.map((r,i)=>[n===1?158:6+302*i/(n-1),103-94*r[key]/peak])
+  const path=pts.map(p=>p.join(',')).join(' ')
+  const k=cursor<0?n-1:Math.min(n-1,cursor),row=rows[k],point=pts[k]
+  const dots=pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${k===i?4.3:n<=7?2.5:1.5}" fill="#50f69a"/>`).join('')
+  return `<div class="line199 selected199"><span>${when(row.day)}</span><b>${fmt(row[key])} ${key==='users'?'visitors':key}</b></div>
+   <svg viewBox="0 0 344 113" aria-hidden="true" style="display:block;width:100%;overflow:visible">
+    <defs><linearGradient id="fade199" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38eb91" stop-opacity=".28"/><stop offset="1" stop-color="#38eb91" stop-opacity="0"/></linearGradient></defs>
+    ${[0,.5,1].map(k=>`<path d="M5 ${103-k*94}H309" stroke="#2c3e35" stroke-dasharray="3 4"/><text x="344" y="${107-k*94}" fill="#9aafa4" text-anchor="end" font-size="11">${fmt(k*peak)}</text>`).join('')}
+    ${n>1?`<polygon points="6,103 ${path} 308,103" fill="url(#fade199)"/><polyline points="${path}" fill="none" stroke="#4bef95" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`:''}
+    <path d="M${point[0]} 8V103" stroke="#51ed97" opacity=".45"/>
+    <circle cx="${point[0]}" cy="${point[1]}" r="9" fill="#52e68d" opacity=".19"/>${dots}</svg>
+    <div class="axis199">${n===1?'<span>First day of tracking</span>':'<span>'+when(rows[0].day)+'</span><span>'+when(rows[n-1].day)+'</span>'}</div>`
+ }
+ const button=(kind,value,label,active)=>`<button type="button" data-${kind}="${value}" aria-pressed="${value===active}">${label}</button>`
+ function draw(box,d,mode,days,series){
+  const s=d.spans[days],o=s.ops||{},h=d.health||{}
+  const count=Object.values(s.issues||{}).reduce((a,b)=>a+b,0)
+  const seconds=s.opens?Math.round(s.seconds/s.opens):0
+  const duration=!s.opens?'—':seconds<60?seconds+'s':Math.floor(seconds/60)+'m '+seconds%60+'s'
+  const date=new Date(d.asof).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})
+  const total=(map,labels)=>Object.keys(labels).filter(k=>map?.[k]).map(k=>stat(labels[k],fmt(map[k]))).join('')
+  const rows=sample(d).slice(-Math.max(7,days))
+  box.innerHTML=`<div class="top199"><span><i></i>${fmt(d.online)} online</span><button aria-label="Refresh dashboard" data-reload>${E(date)} CT ${icon('sync',16)}</button></div>
+   <div class="control199 main199">${['Audience','Server'].map(label=>button('mode',label,label,mode)).join('')}</div>
+   <div class="control199 days199">${[1,7,30].map(v=>button('days',v,v===1?'Today':v+' days',days)).join('')}</div>
+   ${mode==='Audience'?`
+   <section class="panel199 hero199">
+    <div class="line199 totals199">
+    ${[['users','Visitors'],['opens','App opens'],['trades','Trades']].map(([key,label])=>button('series',key,'<span>'+label+'</span><strong>'+fmt(key==='trades'?o.trade:s[key])+'</strong>',series)).join('')}
+    </div>
+    <small class="eyebrow199">Daily trend · ${Math.max(7,days)} days</small>
+    <div class="plot199">${chart(d,series,Math.max(7,days),-1)}</div>
+    ${rows.length>1?`<input type="range" aria-label="Explore daily totals" min="0" max="${rows.length-1}" value="${rows.length-1}">`:''}
+   </section>
+   <div class="grid199">
+    ${card('Avg. time open',duration)}${card('Opens per visitor',s.users?(s.opens/s.users).toFixed(1):'—')}
+    ${card('Returning',pct(s.returning,s.users),fmt(s.returning)+' prior visitors')}${card('New accounts',fmt(s.new),'Verified sign-ups')}
+   </div>
+   <section class="panel199"><h3>Players</h3>
+    ${stat('Signed-in visitors',fmt(s.accounts))}${stat('Home Screen opens',fmt(s.installed))}
+    ${stat('Active leagues now',fmt(d.active))}${stat('Drafts completed',fmt(o.draft))}
+    ${stat('Verified accounts to date',fmt(d.users))}
+   </section>
+   ${rank(s.sports,'Sports opened')}${rank(s.pages,'Tab visits')}
+   <section class="panel199"><h3>Retention</h3>
+    ${[7,30].map(age=>{const c=d.cohorts?.[age];return stat('Day '+age,c?.size?pct(c.retained,c.size)+' · '+fmt(c.retained)+' of '+fmt(c.size):'Collecting data')}).join('')}
+    <small>Share of new visitors who returned exactly 7 or 30 days later. Uses the latest seven groups with a full day of results.</small>
+   </section>
+   <details class="panel199"><summary>How we count visits</summary><small>Visitor counts use account IDs for signed-in players and browser IDs for guests. Opens count page launches and returns after at least 30 seconds away. Time counts only the visible app. Online means seen in the last two minutes. Returning visitors first appeared before this period. Counts are estimates and exclude opted-out visits.</small>
+   <small>Sports count switches and first opens. Trades count completed individual multiplayer buys and sells. Active leagues have two members and an unfinished season. Dates use Central time. Visit history lasts 90 days.</small></details>
+   `:`
+   <section class="panel199"><h3>Background checks</h3>
+    <b class="health199">${E(h.status||'No worker report')}</b>
+    ${stat('Worker version',E(h.worker_version||'Waiting'))}
+    ${stat('NFL backup',E(h.nfl_test||'Waiting'))}
+    ${stat('Last check',ago(h.completed_at,d.asof))}${stat('Live leagues',fmt(h.active_leagues))}
+    ${stat('Checked last run',fmt(h.last_rooms))}${stat('Finals last run',fmt(h.last_finals))}
+    ${stat('Last source',E(h.last_source||'—'))}${stat('Stored finals',fmt(d.cache))}
+    ${h.last_obstacle?`<small>Last feed issue · ${ago(h.last_obstacle_at,d.asof)}<br>${E(h.last_obstacle)}</small>`:''}
+    ${h.backup_note?`<small>${E(h.backup_note)}</small>`:''}
+   </section>
+   <section class="panel199"><h3>Notifications</h3>
+    ${stat('Stock alerts enabled',fmt(h.stock_devices)+' devices')}
+    ${stat('Accepted by push service',fmt(o.accepted))}${stat('Pending now',fmt(h.pending_alerts))}
+    ${stat('Waiting over 5 min',fmt(d.stalled))}
+    <small>Push acceptance cannot confirm what appeared on a phone.</small>
+   </section>
+   <section class="panel199"><h3>Server events</h3>${total(o,operations)||'<small>No issues reported for this period.</small>'}</section>
+   <section class="panel199"><h3>App reports · ${fmt(count)}</h3>${total(s.issues,errors)||'<small>No app errors reported for this period.</small>'}
+    <small>Reports group errors by type. A phone that loses its connection or closes unexpectedly may miss a report.</small>
+   </section>
+   `}
+   <small class="foot199">Private · Tracking since ${when(new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(new Date(d.since)))}</small>`
+  const slider=box.querySelector('input[type=range]')
+  if(slider)slider.oninput=()=>{
+   const row=rows[+slider.value]
+   box.querySelector('.plot199').innerHTML=chart(d,series,Math.max(7,days),+slider.value)
+   slider.setAttribute('aria-valuetext',when(row.day)+' · '+row[series])
+  }
+ }
+
+
+ function open(){
+  const epoch=++boardEpoch,owner=user
+  show('Developer dashboard','<div id="dev199" class="pane" aria-live="polite"></div>','devSheet199')
+  const box=document.getElementById('dev199')
+  let mode='Audience',days=1,series='users',data,loading=false
+  const active=()=>epoch===boardEpoch&&box.isConnected&&modal.open&&owner&&user===owner
+  const paint=()=>{if(active())draw(box,data,mode,days,series)}
+  async function load(){
+   if(loading)return
+   loading=true
+   const y=modal.scrollTop
+   if(!data)box.innerHTML='<p>Checking access…</p>'
+   box.setAttribute('aria-busy','true')
+   try{
+    const api=cloud16.api()
+    const session=(await api.auth.getSession()).data?.session
+    if(!owner||session?.user?.id!==owner)throw Error()
+    const response=await api.rpc('franchise_dashboard199').abortSignal(AbortSignal.timeout(12000))
+    if(!active())return
+    if(response.error||!response.data?.spans)throw Error()
+    data=response.data
+    paint()
+    modal.scrollTop=y
+   }catch{
+    if(epoch===boardEpoch&&box.isConnected&&modal.open){
+     data=null
+     box.innerHTML='<p>Dashboard unavailable. Check your developer account, connection and setup.</p><button class="soft" data-reload>Try again</button>'
+    }
+   }finally{box.removeAttribute('aria-busy');loading=false}
+  }
+  box.onclick=e=>{
+   const btn=e.target.closest('button')
+   if(!btn)return
+   if(btn.hasAttribute('data-reload'))return load()
+   if(!data||!active())return
+   if(btn.dataset.mode)mode=btn.dataset.mode
+   if(btn.dataset.series)series=btn.dataset.series
+   if(btn.dataset.days)days=+btn.dataset.days
+   paint()
+   if(btn.dataset.mode)modal.scrollTop=0
+  }
+  void load()
+ }
+ modal.addEventListener('close',()=>{
+  if(!modal.open&&modal.querySelector('#dev199')){boardEpoch++;modal.replaceChildren()}
+ })
+ return {auth,start,open,eligibility,entry,observe,issue,privacy,setEnabled}
+})()
+
+
 try{g=getGame(leagueStore15.active()||'practice')}catch{}
 if(!g){g=practice();save()}else{try{raw14=leagueStore15.read(g.id)}catch{storageOK=false}}
 if(g.day>0)readDay=-1
@@ -9161,6 +9518,7 @@ window.addEventListener('online',scores.startPolling)
 window.addEventListener('pageshow',event=>{if(event.persisted)scores.startPolling()})
 void cloud16.start()
 alerts194.start()
+insights199.start()
 
 </script>
 </body>
